@@ -1,4 +1,4 @@
-# Video Hàng Loạt — Giai đoạn 2 & 3 (tự host)
+# Video Hàng Loạt — công cụ tự host
 
 Video Hàng Loạt là ứng dụng Python/FastAPI tự host để tạo video hàng loạt từ CSV, ảnh và âm thanh. Engine có hàng đợi nhiều worker, VieNeu TTS tiếng Việt, phụ đề karaoke căn theo timestamp Whisper, ducking nhạc, logo/intro/outro; Web UI có xem trước và duyệt, tiến độ theo đợt, tải từng video hoặc ZIP, Telegram tùy chọn, giới hạn tệp và tự dọn dữ liệu sau 24 giờ. Dự án chạy local hoặc trên Ubuntu/VPS do chủ máy quản lý.
 
@@ -7,6 +7,25 @@ Video Hàng Loạt là ứng dụng Python/FastAPI tự host để tạo video h
 ![Studio Video Hàng Loạt trên máy tính](reports/stage3-batch20/ui-evidence/studio-desktop.png)
 
 ![Studio Video Hàng Loạt trên điện thoại](reports/stage3-batch20/ui-evidence/studio-mobile.png)
+
+## Cài nhanh trên Ubuntu
+
+Trên Ubuntu có quyền `sudo`, chạy một lệnh để tải mã nguồn, cài FFmpeg, tạo Python virtualenv, cài VieNeu-TTS, biên dịch whisper.cpp và tải model đã xác minh checksum:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Ligosusu/video-hang-loat/main/scripts/install-ubuntu.sh | sudo bash
+```
+
+Installer có thể chạy lại; cấu hình `.env` hiện có được giữ nguyên. Sau khi cài, đặt `VIDEO_APP_PASSWORD` trong `~/video-hang-loat/.env` trước khi mở ứng dụng ra mạng hoặc qua Tunnel, rồi chạy:
+
+```bash
+cd ~/video-hang-loat
+nano .env
+scripts/background-app.sh start
+scripts/background-app.sh status
+```
+
+Dừng ứng dụng bằng `scripts/background-app.sh stop`. Nếu `supervise.sh` hoặc process keeper khác quản lý vòng đời, dùng lệnh foreground `scripts/background-app.sh run`. Ứng dụng mặc định bind `127.0.0.1:8000`; không cần systemd hoặc cron. Xem hướng dẫn [Cloudflare Tunnel](docs/cloudflare-tunnel.md) để ánh xạ hostname công khai an toàn. Có thể chạy `scripts/install-ubuntu.sh` từ bản clone đã có; dùng `VIDEO_APP_DIR` để chọn thư mục cài khác.
 
 ## TTS được chọn
 

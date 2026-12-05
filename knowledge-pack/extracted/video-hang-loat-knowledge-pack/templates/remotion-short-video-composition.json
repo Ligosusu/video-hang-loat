@@ -1,0 +1,58 @@
+{
+  "title": "Công thức composition video ngắn cấu hình hóa",
+  "source_name": "50 Free Remotion Templates — RenderComp / Trimora Inc.",
+  "source_url": "https://github.com/RenderComp/free-remotion-templates",
+  "license_url": "https://github.com/RenderComp/free-remotion-templates/blob/main/LICENSE",
+  "license_name": "MIT License (Copyright (c) 2026 Trimora Inc.)",
+  "parts_used": "README.md (composition, props, preview/render, Social & UI); src/components/social-reel/ (chỉ ý tưởng cấu trúc beat/timeline và nhóm tham số); ASSETS.md (chỉ xác nhận phạm vi, không lấy tài nguyên).",
+  "license_verified": true,
+  "destination": "templates/remotion-short-video-composition",
+  "distilled_json": {
+    "id": "remotion-short-video-composition",
+    "title": "Công thức composition video ngắn cấu hình hóa",
+    "kind": "workflow",
+    "workflow": [
+      "Chọn tỉ lệ, độ phân giải, FPS, thời lượng; quy đổi giây sang frame.",
+      "Chia nội dung thành beat: mở, giải thích, bằng chứng/chi tiết, CTA và kết.",
+      "Tách văn bản/nhãn/màu/cấu hình thành đầu vào có kiểu và mặc định an toàn.",
+      "Tổ chức lớp nền, nội dung, thông tin phụ, tiến độ trên timeline chung.",
+      "Tạo chuyển động xác định theo frame, ưu tiên khả năng đọc.",
+      "Thử nội dung dài/rỗng, Unicode, tương phản và biên thời gian.",
+      "Preview theo beat, đăng ký composition, render và kiểm tra đầu ra/tài nguyên."
+    ],
+    "parameters": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationSeconds": 15,
+      "beats": "Mảng đoạn có mục tiêu, nội dung, startRatio, endRatio phủ timeline 0–1.",
+      "headline": "string",
+      "supportingText": "string",
+      "cta": "string",
+      "brandLabel": "optional string",
+      "handle": "optional string",
+      "caption": "optional string",
+      "accentColor": "string",
+      "backgroundColors": "palette with contrast",
+      "safeArea": "object",
+      "fontScale": 1,
+      "motionIntensity": "low-to-medium",
+      "transitionFrames": 12,
+      "progressIndicator": true
+    },
+    "checks": [
+      "Tổng frame bằng durationSeconds × fps; beat nằm trong timeline.",
+      "Không có khoảng trống/chồng lấn ngoài ý muốn; lớp đồng bộ.",
+      "Chữ trong safe area, dễ đọc, hỗ trợ Unicode và không tràn.",
+      "Thử trường rỗng, nền sáng/tối, giá trị lớn và frame đầu/cuối.",
+      "Render nhất quán; xác minh đầu ra và quyền tài nguyên dự án."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng thành công thức mới; không sao chép code, câu chữ, hình, font, nhạc, clip, ảnh xem trước hay asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/RenderComp/free-remotion-templates",
+    "license_url": "https://github.com/RenderComp/free-remotion-templates/blob/main/LICENSE",
+    "license_name": "MIT License (Copyright (c) 2026 Trimora Inc.)",
+    "parts_used": "README.md (composition, props, preview/render, Social & UI); src/components/social-reel/ (chỉ ý tưởng cấu trúc beat/timeline và nhóm tham số); ASSETS.md (chỉ xác nhận phạm vi, không lấy tài nguyên)."
+  }
+}

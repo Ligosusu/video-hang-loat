@@ -1,0 +1,94 @@
+{
+  "title": "Thẻ công thức video-look: sắc ấm dịu, giữ chi tiết",
+  "source_name": "Video Effect Reel — moshspro-dev",
+  "source_url": "https://github.com/moshspro-dev/video-effect-reel",
+  "license_url": "https://github.com/moshspro-dev/video-effect-reel/blob/main/LICENSE",
+  "license_name": "MIT License",
+  "parts_used": "README.md; library/EFFECTS.md; CONTRIBUTING.md; integrations/editing-skill-snippet.md. Chỉ ý tưởng phân loại, cấu trúc thẻ, quy trình áp dụng/kiểm tra/tích hợp.",
+  "license_verified": true,
+  "destination": "presets/video-look-and-effect-recipe-cards",
+  "distilled_json": {
+    "id": "video-look-warm-soft-detail",
+    "title": "Sắc ấm dịu, giữ chi tiết",
+    "kind": "video-look-and-effect-recipe-card",
+    "workflow": [
+      "Chọn cảnh thử có sáng/tối/chủ thể và chốt ý đồ.",
+      "Cân bằng trắng/phơi sáng trước khi tạo look.",
+      "Tăng nhiệt độ nhẹ, tương phản vừa, giảm bão hòa nhẹ.",
+      "Bảo vệ vùng sáng; vignette/grain chỉ khi có chủ đích.",
+      "So sánh trước/sau ở cảnh sáng/tối/chuyển động; ghi engine/version.",
+      "Khi đổi engine, ánh xạ đơn vị và kiểm tra lại."
+    ],
+    "parameters": {
+      "look_intent": "ấm dịu, da tự nhiên",
+      "exposure_offset_ev": {
+        "default": 0.0,
+        "suggested_range": [
+          -0.3,
+          0.3
+        ],
+        "unit": "EV"
+      },
+      "temperature_delta_k": {
+        "default": 250,
+        "suggested_range": [
+          -400,
+          400
+        ],
+        "unit": "K relative to corrected white balance"
+      },
+      "contrast_multiplier": {
+        "default": 1.05,
+        "suggested_range": [
+          0.95,
+          1.1
+        ]
+      },
+      "saturation_multiplier": {
+        "default": 0.92,
+        "suggested_range": [
+          0.8,
+          1.05
+        ]
+      },
+      "highlight_protection": {
+        "default": 0.25,
+        "range": [
+          0,
+          1
+        ]
+      },
+      "vignette_strength": {
+        "default": 0,
+        "range": [
+          0,
+          1
+        ],
+        "optional": true
+      },
+      "grain_strength": {
+        "default": 0,
+        "range": [
+          0,
+          1
+        ],
+        "optional": true
+      },
+      "target_engine": "điền ứng dụng và phiên bản"
+    },
+    "checks": [
+      "Không mất chi tiết sáng/tối.",
+      "Tông da không lệch ngoài ý đồ.",
+      "Màu/phơi sáng ổn định trong chuyển động.",
+      "So sánh footage gốc ở ít nhất hai điều kiện sáng.",
+      "Ghi engine, phiên bản và chỉnh sửa thủ công."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng tổ chức và áp dụng công thức mới; không sao chép code, câu chữ mẫu hoặc tài nguyên."
+  },
+  "provenance": {
+    "source_url": "https://github.com/moshspro-dev/video-effect-reel",
+    "license_url": "https://github.com/moshspro-dev/video-effect-reel/blob/main/LICENSE",
+    "license_name": "MIT License",
+    "parts_used": "README.md; library/EFFECTS.md; CONTRIBUTING.md; integrations/editing-skill-snippet.md. Chỉ ý tưởng phân loại, cấu trúc thẻ, quy trình áp dụng/kiểm tra/tích hợp."
+  }
+}

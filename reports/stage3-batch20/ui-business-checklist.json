@@ -1,0 +1,47 @@
+[
+  {
+    "item": "Tiếng Việt, điều hướng và chọn mẫu",
+    "passed": true,
+    "evidence": "Chromium: nhãn được render là Thẻ sản phẩm (không lộ product_card); bốn route /, /intro, /guide, /credits HTTP 200 với lang=vi; tiêu đề credits khớp yêu cầu."
+  },
+  {
+    "item": "Responsive desktop và mobile",
+    "passed": true,
+    "evidence": "Đo DOM Chromium tại studio 1440px, mobile 390px/320px và credits mobile 390px: không tràn ngang hoặc phần tử vượt rìa; ảnh studio-mobile.png và credits-mobile.png lưu kèm."
+  },
+  {
+    "item": "Nạp file, empty/loading, giới hạn và lỗi",
+    "passed": true,
+    "evidence": "Chromium: 4 giới hạn file hiển thị sau catalog, trạng thái chưa chọn/tải danh mục có nội dung; bấm preview khi thiếu CSV báo lỗi tiếng Việt cụ thể. Unit test xác nhận file vượt hạn bị HTTP 413 và xóa file tạm."
+  },
+  {
+    "item": "Chọn mẫu và thiết lập batch",
+    "passed": true,
+    "evidence": "Catalog/API và giao diện Chromium: Nhẹ/Chuẩn/Tối đa cùng ô tùy chỉnh; nhãn mẫu bằng tiếng Việt; cấu hình lưu localStorage; ETA tính theo số dòng CSV và luồng."
+  },
+  {
+    "item": "Preview và duyệt bắt buộc",
+    "passed": true,
+    "evidence": "Chromium: preview rỗng hiển thị, checkbox duyệt chỉ xuất hiện sau render và nút chạy mẻ bị khóa mặc định; regression test buộc backend ghi nhận approval."
+  },
+  {
+    "item": "Tiến độ, empty/loading và lỗi theo video",
+    "passed": true,
+    "evidence": "DOM có placeholder khởi tạo, progressbar, danh sách từng batch/video và role=alert; TestClient xác minh job/batch trạng thái running/queued cùng trường lỗi."
+  },
+  {
+    "item": "Tải từng video và ZIP batch sớm",
+    "passed": true,
+    "evidence": "Frontend chỉ hiện link khi có download_url/zip_url; regression TestClient và QA 20 video gọi endpoint thật, kiểm HTTP 200 cùng đủ 10 MP4 khi job running và batch 2 queued."
+  },
+  {
+    "item": "Telegram trống và kiểm tra đủ cặp",
+    "passed": true,
+    "evidence": "Chromium: Bot Token/Chat ID trống; thông báo yêu cầu điền cả hai hoặc để trống cả hai; không ghi Telegram vào localStorage/DB; ảnh preview-telegram-mobile.png lưu kèm."
+  },
+  {
+    "item": "Bản quyền & Nguồn tài nguyên công khai",
+    "passed": true,
+    "evidence": "Trang /credits tải động 4 nguồn từ LICENSES.md, CREDITS.md của ứng dụng và knowledge-pack; API trả đủ nguồn; Chromium desktop/mobile không tràn ngang."
+  }
+]

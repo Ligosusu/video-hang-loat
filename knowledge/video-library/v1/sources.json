@@ -1,0 +1,608 @@
+{
+  "source_occurrences": 55,
+  "unique_sources": 54,
+  "sources": [
+    {
+      "title": "Add custom thumbnails on YouTube — YouTube Help",
+      "url": "https://support.google.com/youtube/answer/72431?hl=en",
+      "license": "Không rõ/chưa xác minh; trang trợ giúp không nêu giấy phép mở hoặc quyền tái sử dụng nội dung.",
+      "license_evidence": "Đã mở trang trợ giúp chính thức. Trang khuyến nghị thumbnail video theo tỉ lệ 16:9, thumbnail Shorts theo tỉ lệ 9:16, và ảnh danh sách podcast theo tỉ lệ 1:1. Trang không hiển thị tuyên bố cấp phép tái sử dụng; chỉ dùng thông tin tỉ lệ để định hướng tương thích, không xem nội dung công khai là mặc nhiên có giấy phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ dùng quy cách tỉ lệ khung hình trên YouTube để chọn tỉ lệ cho một số mẫu; không dùng lại văn bản hay hình ảnh của trang.",
+      "groups": [
+        "thumbnail"
+      ]
+    },
+    {
+      "title": "Add end screens to videos - YouTube Help",
+      "url": "https://support.google.com/youtube/answer/6388789?hl=en",
+      "license": "Không rõ/chưa xác minh giấy phép tái sử dụng; trang trợ giúp không nêu giấy phép mở. Không coi nội dung công khai là nội dung được cấp phép mở.",
+      "license_evidence": "Đã mở trực tiếp tài liệu chính thức. Trang nêu end screen có thể đặt ở 5–20 giây cuối, có yếu tố video/playlist/subscribe/link và video cần tối thiểu 25 giây; không tìm thấy tuyên bố giấy phép tái sử dụng trong tài liệu đã xem.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ dùng thông tin tính năng/timing của YouTube làm lưu ý nền tảng cho CTA xem video khác/theo dõi; không sao chép nội dung tài liệu. Các CTA nền tảng khác vẫn cần kiểm tra quy định hiện hành của từng nền tảng.",
+      "groups": [
+        "cta"
+      ]
+    },
+    {
+      "title": "AI-Powered-Video-Tutorial-Generator",
+      "url": "https://github.com/AkshitIreddy/AI-Powered-Video-Tutorial-Generator",
+      "license": "MIT License",
+      "license_evidence": "README gắn nhãn MIT và liên kết LICENSE; tệp LICENSE trực tiếp ghi “MIT License”, bản quyền Akshit Ireddy, 2026: https://raw.githubusercontent.com/AkshitIreddy/AI-Powered-Video-Tutorial-Generator/main/LICENSE",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Mượn ý tưởng cấu trúc quy trình học liệu có mục tiêu/người học, dàn ý, kịch bản và phân cảnh; đồng thời rà soát căn cứ cho phát biểu trước khi đưa vào nội dung. Ba prompt bên dưới là nội dung tiếng Việt tự viết, không sao chép văn bản nguồn.",
+      "groups": [
+        "education"
+      ]
+    },
+    {
+      "title": "Best practices for Video Shopping Ads with TikTok Shop",
+      "url": "https://ads.tiktok.com/resources/help/article/best-practices-for-video-shopping-ads-with-tiktok-shop?lang=en",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Trang trợ giúp chính thức của TikTok nêu khuyến nghị nội dung sáng tạo phù hợp với sản phẩm quảng bá và có thể nhấn mạnh chương trình ưu đãi có thời hạn; không thấy giấy phép tái sử dụng được nêu trên trang. Không xem nội dung công khai là giấy phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo nguyên tắc khớp nội dung video với đúng sản phẩm và chỉ đưa ưu đãi có thật vào lời thoại/hình chữ. Biến ý tưởng thành ràng buộc prompt mới; không lặp lại khuyến nghị vận hành quảng cáo hay khẳng định hiệu quả.",
+      "groups": [
+        "fashion"
+      ]
+    },
+    {
+      "title": "Character & Face Consistency — ai-creator-academy",
+      "url": "https://github.com/Anil-matcha/ai-creator-academy/blob/main/tracks/01-ai-video-ads-ugc/02-character-consistency.md",
+      "license": "MIT (repository)",
+      "license_evidence": "https://raw.githubusercontent.com/Anil-matcha/ai-creator-academy/main/LICENSE — LICENSE gốc đã mở trực tiếp, MIT License, Copyright (c) 2026 Anil Matcha. Không suy rộng tới hình minh họa, dịch vụ/model bên ngoài.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ảnh neo và rà drift; seed chỉ là hỗ trợ. Không dùng lại lời văn, ảnh hay ví dụ.",
+      "groups": [
+        "character"
+      ]
+    },
+    {
+      "title": "Character Consistency AI — wonderstone843",
+      "url": "https://github.com/wonderstone843/character-consistency-ai",
+      "license": "MIT cho repository",
+      "license_evidence": "https://raw.githubusercontent.com/wonderstone843/character-consistency-ai/main/LICENSE — mở trực tiếp, MIT License, Copyright (c) 2026 Joshua Penn. Số liệu hiệu quả README không được dùng làm cam kết.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Phân nhóm thuộc tính mặt, vóc dáng, quần áo, palette, dấu hiệu; so đầu ra với reference, không dùng mã hay số liệu nguồn.",
+      "groups": [
+        "character"
+      ]
+    },
+    {
+      "title": "code2video templates — vargHQ",
+      "url": "https://github.com/vargHQ/code2video-templates",
+      "license": "MIT License",
+      "license_evidence": "Repo README nêu MIT và liên kết tệp LICENSE. Tệp LICENSE trực tiếp: https://github.com/vargHQ/code2video-templates/blob/master/LICENSE ; tiêu đề ‘MIT License’, bản quyền © 2026 vargai Inc.; cấp quyền dùng, sao chép, sửa đổi, hợp nhất, xuất bản, phân phối, cấp phép lại và bán phần mềm/tài liệu, với điều kiện giữ thông báo bản quyền và giấy phép. Đây là giấy phép cho repo; không áp dụng như giấy phép cho các nguồn khác.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo ý tưởng chia video thành cảnh/nhóm cảnh, xác định mạch kể và giữ nhất quán chủ thể, trang phục, bối cảnh giữa các cảnh trong hướng dẫn repo; chuyển hóa thành cấu trúc prompt mới cho video thời trang, không sao chép mẫu hay văn bản repo.",
+      "groups": [
+        "fashion"
+      ]
+    },
+    {
+      "title": "ComfyUI Omnichar — README và workflow",
+      "url": "https://github.com/omnichar/ComfyUI-Omnichar",
+      "license": "GPL-3.0-or-later cho repository, ngoại trừ packages/omnichar-sdk riêng Apache-2.0 theo README",
+      "license_evidence": "https://raw.githubusercontent.com/omnichar/ComfyUI-Omnichar/main/LICENSE — mở trực tiếp, GNU GPL v3; README phân định SDK Apache-2.0, phần còn lại GPL-3.0-or-later. Không bao trùm model, ảnh hoặc dịch vụ bên ngoài.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Lưu mô tả cùng ảnh nhiều góc, phân vai và thứ tự reference. Không sao chép định dạng, mã, workflow hoặc prompt.",
+      "groups": [
+        "character"
+      ]
+    },
+    {
+      "title": "Cosmetics Labeling Claims — U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims",
+      "license": "Nội dung trang FDA thuộc phạm vi công cộng theo chính sách website FDA, trừ phần được ghi khác; chính sách không gọi đây là giấy phép Creative Commons hay giấy phép mã nguồn mở.",
+      "license_evidence": "Chính sách website FDA ghi: “Unless otherwise noted, the contents of the FDA website ... are not copyrighted. They are in the public domain and may be republished, reprinted and otherwise used freely ...”. Bằng chứng điều khoản: https://www.fda.gov/about-fda/about-website/website-policies. Trang Claims nêu thông tin/claim mỹ phẩm phải trung thực, không gây hiểu lầm; claim điều trị/phòng bệnh hoặc tác động cấu trúc/chức năng cơ thể có thể khiến sản phẩm được xem là thuốc theo luật Hoa Kỳ.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng nguyên tắc kiểm soát rủi ro: chỉ dùng thông tin sản phẩm do người dùng cung cấp, không tự tạo công dụng/số liệu và không viết claim điều trị/phòng bệnh. Đây là nguyên tắc an toàn biên tập, không phải tư vấn pháp lý; hướng dẫn FDA là bối cảnh Hoa Kỳ.",
+      "groups": [
+        "beauty"
+      ]
+    },
+    {
+      "title": "Creatify AI — video-ad-generator",
+      "url": "https://github.com/creatify-ai/video-ad-generator",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE trực tiếp ghi “MIT License” và copyright Creatify AI (2026): https://raw.githubusercontent.com/creatify-ai/video-ad-generator/main/LICENSE. README cũng hiển thị MIT và mô tả cấu trúc brief, hook, thân bài, CTA, định dạng đa nền tảng: https://github.com/creatify-ai/video-ad-generator.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cấu trúc brief → hook → thân bài → CTA, cùng việc chọn dạng nội dung theo nền tảng. Áp dụng thành ba prompt F&B mới theo nhận biết, cân nhắc và chuyển đổi; không sao chép công thức hoặc ví dụ nguyên văn.",
+      "groups": [
+        "fnb"
+      ]
+    },
+    {
+      "title": "Creatify-AI/ai-ad-prompt-guide",
+      "url": "https://github.com/Creatify-AI/ai-ad-prompt-guide",
+      "license": "MIT License",
+      "license_evidence": "Trang repository ghi MIT và liệt kê tệp LICENSE; nội dung tệp LICENSE được đọc trực tiếp tại https://github.com/Creatify-AI/ai-ad-prompt-guide/blob/main/LICENSE, nêu MIT License và Copyright (c) 2026 Creatify AI.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cấu trúc Subject–Lighting/Look–Camera–Technical, hướng dẫn diễn đạt chuyển động máy quay và nguyên tắc mô tả không gian rõ ràng trong README/SKILL. Các prompt ở đây được viết mới, không sao chép câu chữ hay mẫu của repository.",
+      "groups": [
+        "real-estate"
+      ]
+    },
+    {
+      "title": "creatify-ai/video-ad-generator",
+      "url": "https://github.com/creatify-ai/video-ad-generator",
+      "license": "MIT License",
+      "license_evidence": "Repository có mục LICENSE và README ghi MIT; văn bản tệp LICENSE trực tiếp tại https://raw.githubusercontent.com/creatify-ai/video-ad-generator/main/LICENSE nêu “MIT License” và Copyright (c) 2026 Creatify AI.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo ý tưởng tổ chức video ad thành creative brief, cấu trúc thông điệp và CTA được lựa chọn theo nhóm sản phẩm; bộ prompt ở đây tự viết tiếng Việt, không chép mẫu hay câu chữ trong repo.",
+      "groups": [
+        "cta"
+      ]
+    },
+    {
+      "title": "Creative best practices for performance ads — TikTok for Business",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Trang hướng dẫn chính thức có khuyến nghị đưa proposition vào 3 giây đầu, ưu tiên hook trong 6 giây đầu và dùng hình thức như hồi hộp hoặc bất ngờ. Trang được đọc trực tiếp nhưng nội dung trang không nêu giấy phép mở; không suy luận rằng nội dung công khai đồng nghĩa được cấp phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo định hướng nền tảng về mở đầu nhanh, thể hiện proposition sớm và dùng hình ảnh/hành động làm ngữ cảnh cho thông điệp. Khuyến nghị nền tảng không được diễn giải thành bảo đảm hiệu quả. | Tham khảo ở mức khái quát cách mở đầu thu hút, trình bày thông tin sản phẩm, kết thúc bằng CTA và tối ưu kịch bản cho khung video dọc; không sao chép câu chữ hay coi khuyến nghị nền tảng là bảo đảm hiệu quả.",
+      "groups": [
+        "hooks",
+        "mother-baby"
+      ],
+      "license_variants": [
+        {
+          "license": "Không rõ/chưa xác minh giấy phép mở; trang hướng dẫn không nêu license riêng.",
+          "evidence": "Đã mở trang hướng dẫn chính thức; trang đưa ra cấu trúc hook, nêu điểm khác biệt/đề xuất giá trị và CTA, cùng gợi ý video dọc và chữ trên màn hình. Không thấy thông báo giấy phép mở trên trang. Điều khoản TikTok tại https://www.tiktok.com/legal/page/row/terms-of-service/en nói nội dung TikTok thuộc sở hữu hoặc được cấp phép cho TikTok và hạn chế khai thác nội dung nếu không được cho phép; không xem hướng dẫn công khai là tài sản có giấy phép mở.",
+          "group": "mother-baby"
+        }
+      ]
+    },
+    {
+      "title": "Creative Codes — TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en-US/creative-codes",
+      "license": "Không rõ/chưa xác minh giấy phép riêng cho trang Creative Codes. Không coi việc trang công khai là giấy phép mở.",
+      "license_evidence": "Trang Creative Codes mô tả nguyên tắc nội dung, cấu trúc video và gợi ý sản xuất nhưng không hiển thị giấy phép mở cho nội dung trang. Điều khoản thương mại TikTok, mục 6.1(a)–(b), nói nội dung trong Commercial Products thuộc sở hữu/được cấp phép cho TikTok và quyền sử dụng trong phạm vi chức năng, mục đích dự kiến của sản phẩm; chưa xác minh điều khoản đó áp dụng trực tiếp cho mọi nội dung trên trang Creative Codes: https://ads.tiktok.com/i18n/official/policy/commercial-terms-of-service",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ mượn ý tưởng tổng quát cho video TikTok: dựng dọc, mở đầu thu hút, phần nội dung chính, lời kêu gọi hành động, hình ảnh/chuyển cảnh và âm thanh. Các kịch bản được viết mới, không chép nguyên văn; thông số/khuyến nghị nền tảng cần kiểm tra lại khi triển khai.",
+      "groups": [
+        "beauty"
+      ]
+    },
+    {
+      "title": "DAIR.AI Prompt Engineering Guide — repository",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "license": "MIT License",
+      "license_evidence": "Repository liệt kê LICENSE.md, ghi MIT License trong README. Tệp giấy phép trực tiếp: https://raw.githubusercontent.com/dair-ai/Prompt-Engineering-Guide/main/LICENSE.md; phần đầu ghi “MIT License”, Copyright (c) 2022 DAIR.AI và điều khoản MIT.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Ý tưởng cấu trúc prompt có hướng dẫn rõ, ngữ cảnh/đầu vào, giới hạn và định dạng đầu ra; làm yêu cầu cụ thể, tránh mơ hồ. Tự viết các mẫu tiếng Việt mới, không sao chép ví dụ hay câu văn trong nguồn.",
+      "groups": [
+        "voiceover"
+      ]
+    },
+    {
+      "title": "DAIR.AI Prompt Engineering Guide — repository và LICENSE.md",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "license": "MIT License",
+      "license_evidence": "Trang repository liệt kê LICENSE.md và ghi MIT License; tệp trực tiếp https://github.com/dair-ai/Prompt-Engineering-Guide/blob/main/LICENSE.md mở đầu bằng “MIT License”, nêu Copyright (c) 2022 DAIR.AI và điều kiện giữ thông báo bản quyền/giấy phép khi phân phối bản sao hoặc phần đáng kể.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Lấy ý tưởng tổ chức prompt thành chỉ dẫn, bối cảnh, dữ liệu đầu vào và dạng đầu ra từ hướng dẫn/repository; không sao chép câu chữ hay mẫu prompt.",
+      "groups": [
+        "electronics"
+      ]
+    },
+    {
+      "title": "deepset-ai/itinerary-agent — README và LICENSE",
+      "url": "https://github.com/deepset-ai/itinerary-agent",
+      "license": "MIT License",
+      "license_evidence": "README của repository nêu các vai trò lập tuyến tổng thể, lịch trình từng ngày và sắp xếp lưu trú; tệp LICENSE tại https://github.com/deepset-ai/itinerary-agent/blob/main/LICENSE mở đầu bằng “MIT License” và ghi bản quyền deepset năm 2025.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Lấy ý tưởng tổ chức hành trình theo lớp: tuyến tổng thể, hoạt động theo ngày và phần lưu trú. Chỉ tham khảo cách phân chia chủ đề; nội dung prompt được viết mới, không sao chép câu chữ hay prompt mẫu.",
+      "groups": [
+        "travel-hotel"
+      ]
+    },
+    {
+      "title": "Editing rules — social-media-skills/video-editing-skill",
+      "url": "https://github.com/social-media-skills/video-editing-skill/blob/main/skills/video-editing-skill/references/editing-rules.md",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE của đúng repository xác nhận “MIT License”, bản quyền Frank Heijdenrijk, 2026: https://github.com/social-media-skills/video-editing-skill/blob/main/LICENSE. Trang README của repository cũng hiển thị MIT license.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng kiểm tra vị trí cắt theo âm thanh và lưới khung hình, tránh cắt vụn làm nhịp gấp, giữ/chỉnh khoảng nghỉ thay vì xóa sạch, rà phụ đề và xử lý âm thanh. Các trị số gốc không được coi là quy chuẩn; checklist chỉ dùng dải gợi ý có thể đổi.",
+      "groups": [
+        "video-skills"
+      ]
+    },
+    {
+      "title": "explainer-video",
+      "url": "https://github.com/PaulLemaistre/explainer-video",
+      "license": "MIT License",
+      "license_evidence": "README ghi MIT và liên kết LICENSE; tệp LICENSE trực tiếp ghi “MIT License”, bản quyền Paul Lemaistre, 2026: https://raw.githubusercontent.com/PaulLemaistre/explainer-video/main/LICENSE",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo nguyên tắc kịch bản nói dễ nghe, câu ngắn, mỗi nhịp một ý, khớp thay đổi hình ảnh với lời dẫn; ý tưởng diễn đạt lại, không chép ví dụ hay câu chữ nguồn.",
+      "groups": [
+        "education"
+      ]
+    },
+    {
+      "title": "Get started creating YouTube Shorts — YouTube Help",
+      "url": "https://support.google.com/youtube/answer/10059070?hl=en",
+      "license": "Không rõ/chưa xác minh; trang trợ giúp không nêu giấy phép mở cho nội dung của trang.",
+      "license_evidence": "Trang trợ giúp xác nhận video Shorts tải lên có thể ở dạng dọc, thời lượng tối đa 3 phút và độ phân giải tối đa 1080p; trang không công bố giấy phép nội dung. Điều khoản YouTube mô tả quyền cấp khi người dùng tải nội dung lên nền tảng, không phải giấy phép mở cho tài liệu trợ giúp: https://www.youtube.com/t/terms (mục “Your Content and Conduct”).",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng thông tin định dạng chính thức chỉ để gợi ý Shorts dọc và nhắc đối chiếu yêu cầu nền tảng khi xuất bản; không suy diễn những thông số này sang các nền tảng khác.",
+      "groups": [
+        "education"
+      ]
+    },
+    {
+      "title": "GitHub Docs — Licensing a repository",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository",
+      "license": "Không rõ/chưa xác minh giấy phép mở của nội dung trang tài liệu; đây là tài liệu hướng dẫn chính thức của GitHub.",
+      "license_evidence": "Trang giải thích rằng repository công khai không tự động đồng nghĩa với việc có quyền sao chép, phân phối hoặc tạo tác phẩm phái sinh khi thiếu giấy phép; trang cũng mô tả vị trí thông thường của LICENSE. Dùng trang này để phân biệt công khai với quyền sử dụng, không trích nguyên văn.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Làm cơ sở ghi rõ tình trạng giấy phép dựa trên tệp LICENSE đã mở trực tiếp, không suy đoán quyền sử dụng từ việc repository có thể xem công khai.",
+      "groups": [
+        "travel-hotel"
+      ]
+    },
+    {
+      "title": "Google Flow and Veo Prompting Skill — agbelemi",
+      "url": "https://github.com/agbelemi/google-flow-scripting-skill",
+      "license": "MIT cho repository",
+      "license_evidence": "https://raw.githubusercontent.com/agbelemi/google-flow-scripting-skill/main/LICENSE — mở trực tiếp, ghi MIT License, Copyright (c) 2026 Agbelemi. README xác nhận MIT. Không cấp quyền cho Flow/Veo, model hoặc dịch vụ ngoài repo.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Handle chuẩn, manifest tài sản, storyboard phân cảnh tự đủ và audit continuity; checklist tại đây tự viết.",
+      "groups": [
+        "character"
+      ]
+    },
+    {
+      "title": "GPT Image Generation Models Prompting Guide — OpenAI Cookbook",
+      "url": "https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/image-gen-models-prompting-guide.ipynb",
+      "license": "MIT License (giấy phép repository OpenAI Cookbook)",
+      "license_evidence": "Tệp https://github.com/openai/openai-cookbook/blob/main/LICENSE ghi “MIT License”, bản quyền OpenAI (2025), với điều khoản MIT. Trang hướng dẫn trực tiếp nêu cấu trúc theo mục tiêu/bối cảnh/chủ thể/ràng buộc, cùng các chi tiết về khung hình, góc nhìn, ánh sáng, vị trí và ràng buộc không chữ; nội dung prompt ở đây được tự viết mới, không trích nguyên văn.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Sắp xếp rõ mục đích sử dụng, chủ thể, góc máy, ánh sáng, vị trí trong khung và điều kiện loại trừ; biến các ý này thành mẫu tiếng Việt riêng.",
+      "groups": [
+        "thumbnail"
+      ]
+    },
+    {
+      "title": "Health Products Compliance Guidance — Federal Trade Commission",
+      "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+      "license": "Không rõ/chưa xác minh giấy phép mở; trang hướng dẫn không nêu license sử dụng nội dung.",
+      "license_evidence": "Đã mở trang chính thức FTC. Nội dung nêu quảng cáo cần trung thực, không gây hiểu lầm và có cơ sở cho tuyên bố khách quan; trang cũng tự mô tả tài liệu là hướng dẫn kinh doanh, không có hiệu lực như luật. Không tìm thấy thông báo giấy phép mở trên trang, do đó không gán giấy phép.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo nguyên tắc thận trọng: chỉ dùng thông tin sản phẩm được cung cấp/xác nhận; không tự tạo tuyên bố về sức khỏe, an toàn, hiệu quả hay kết quả. Đây là tham khảo về cách viết, không phải tư vấn pháp lý hoặc xác nhận yêu cầu pháp luật Việt Nam.",
+      "groups": [
+        "mother-baby"
+      ]
+    },
+    {
+      "title": "IamRamgarhia/OpenAdKit-Open-Source-AI-Marketing-Tool",
+      "url": "https://github.com/IamRamgarhia/OpenAdKit-Open-Source-AI-Marketing-Tool",
+      "license": "MIT License",
+      "license_evidence": "Trang repository hiển thị MIT license và tệp LICENSE ở thư mục gốc; nội dung trực tiếp tại https://raw.githubusercontent.com/IamRamgarhia/OpenAdKit-Open-Source-AI-Marketing-Tool/main/LICENSE mở đầu “MIT License” và ghi Copyright (c) 2026 DiceCodes and OpenAdKit contributors.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cấu trúc định dạng video gồm hook/giá trị/CTA và chỉ định lời thoại cùng chữ trên màn hình. Prompt tạo đầu ra mới; không tái sử dụng nguyên văn nội dung repo.",
+      "groups": [
+        "cta"
+      ]
+    },
+    {
+      "title": "Image Generation Skill — ahmedraza28/image-generation-skill",
+      "url": "https://github.com/ahmedraza28/image-generation-skill",
+      "license": "MIT License",
+      "license_evidence": "Trang repository công khai tệp LICENSE; nội dung tại https://github.com/ahmedraza28/image-generation-skill/blob/main/LICENSE ghi “MIT License”, bản quyền Ahmed Raza (2026), cùng điều khoản cấp phép MIT. README mô tả khung gồm chủ thể, hành động, bối cảnh, bố cục, ánh sáng và phong cách; đây là ý tưởng cấu trúc được diễn giải lại, không sao chép prompt.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Khung xác định chủ thể/hành động/bối cảnh/bố cục/ánh sáng/phong cách; chuyển hóa thành trường hướng dẫn mới trong prompt cảnh quay và thumbnail.",
+      "groups": [
+        "thumbnail"
+      ]
+    },
+    {
+      "title": "Improving Lip Sync Quality — sync. labs documentation",
+      "url": "https://sync.so/docs/compatibility-and-tips/improving-lip-sync-quality",
+      "license": "Không rõ/chưa xác minh (trang tài liệu không nêu giấy phép nội dung)",
+      "license_evidence": "Đã mở trực tiếp URL tài liệu này; nội dung được đọc không nêu giấy phép. Không suy ra giấy phép từ repo hoặc sản phẩm khác.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng các chủ đề chất lượng đầu vào như mặt dễ thấy, ánh sáng ổn định, hạn chế che miệng, âm thanh sạch và so khớp thời lượng làm điểm kiểm tra; diễn đạt lại thành checklist độc lập. Đây là tài liệu của nhà cung cấp, không bảo đảm mọi công cụ có cùng tính năng.",
+      "groups": [
+        "lipsync"
+      ]
+    },
+    {
+      "title": "Instagram Help Center — Use hashtags on Instagram",
+      "url": "https://help.instagram.com/351460621611097/",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đọc trực tiếp trang trợ giúp chính thức. Trang nói hashtag có thể đặt trong caption hoặc bình luận, đồng thời ghi tối đa 5 hashtag cho một bài đăng; trang không công bố giấy phép mở cho nội dung trợ giúp, nên giấy phép được ghi là chưa xác minh.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng thông tin vị trí hashtag và giới hạn 5 hashtag ghi trên trang để prompt Reels yêu cầu tối đa 5 thẻ liên quan, không tuyên bố rằng số lượng này làm tăng phân phối.",
+      "groups": [
+        "captions"
+      ]
+    },
+    {
+      "title": "krishna-build/marketing-prompts",
+      "url": "https://github.com/krishna-build/marketing-prompts",
+      "license": "MIT License",
+      "license_evidence": "Trang repository ghi MIT License và liệt kê tệp LICENSE; đã mở trực tiếp https://raw.githubusercontent.com/krishna-build/marketing-prompts/main/LICENSE, nội dung bắt đầu bằng ‘MIT License’ và nêu điều kiện giữ thông báo bản quyền. Tệp prompts/sales-copy.md cũng đã được đọc trực tiếp.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ tham khảo ý tưởng tổ chức prompt theo mục tiêu bán hàng và các thành phần như lời mở, lợi ích/đề nghị, CTA; nội dung tiếng Việt trong các prompt được viết mới, không chép nguyên văn hay chuyển thể câu chữ từ repository.",
+      "groups": [
+        "mother-baby"
+      ]
+    },
+    {
+      "title": "Marketingskills — Video skill",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE trong repo ghi rõ “MIT License”, copyright Corey Haines (2025), cùng điều khoản cho phép sử dụng, sửa đổi, phân phối khi giữ thông báo bản quyền: https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE. Đã đọc trực tiếp skill video: https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo ý tưởng phân biệt mục tiêu video, nền tảng, thời lượng và tài sản sẵn có; lập nhịp vấn đề–giải pháp–CTA; ghi hình/khung hình và phụ đề phù hợp nền tảng. Không sao chép câu chữ hay mẫu prompt.",
+      "groups": [
+        "fnb"
+      ]
+    },
+    {
+      "title": "naakaarafr/AI-Travel-Agent-Advanced — README và LICENSE",
+      "url": "https://github.com/naakaarafr/AI-Travel-Agent-Advanced",
+      "license": "MIT License",
+      "license_evidence": "README mô tả lịch trình ngày-qua-ngày, nơi ở, ăn uống, di chuyển và cấu trúc kế hoạch; tệp LICENSE tại https://github.com/naakaarafr/AI-Travel-Agent-Advanced/blob/main/LICENSE mở đầu bằng “MIT License” và ghi bản quyền Divvyansh Kudesiaa năm 2025.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo các nhóm thông tin cần tách bạch khi tạo kịch bản tour và lưu trú như thời lượng, hoạt động, ăn uống và di chuyển. Không dùng các dữ kiện, ví dụ điểm đến, mức giá hay lời văn của repository.",
+      "groups": [
+        "travel-hotel"
+      ]
+    },
+    {
+      "title": "OpenAI API Docs — Prompt engineering",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "license": "Không rõ/chưa xác minh; trang tài liệu đã mở không nêu giấy phép mở.",
+      "license_evidence": "Đã đọc trực tiếp tài liệu; trang giải thích rằng chỉ dẫn cấp cao có thể quy định cách hành xử khi sinh nội dung, gồm giọng điệu, mục tiêu và ví dụ. Không thấy thông báo giấy phép mở trên trang được kiểm tra.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cách diễn đạt rõ vai trò, mục tiêu, giọng điệu và tiêu chí đầu ra; không sao chép đoạn văn hay ví dụ từ tài liệu.",
+      "groups": [
+        "electronics"
+      ]
+    },
+    {
+      "title": "OpenAI Whisper — Robust Speech Recognition via Large-Scale Weak Supervision",
+      "url": "https://github.com/openai/whisper",
+      "license": "MIT",
+      "license_evidence": "Đã mở trang repo và tệp LICENSE đúng repo/nhánh main: https://github.com/openai/whisper/blob/main/LICENSE — tệp nêu MIT License; README nói mã nguồn và trọng số Whisper phát hành theo MIT.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng phân biệt ASR/transcription với căn chỉnh thời gian chi tiết và lưu ý Whisper có hỗ trợ đa ngôn ngữ nhưng độ chính xác thay đổi theo ngôn ngữ; không sao chép văn bản nguồn.",
+      "groups": [
+        "lipsync"
+      ]
+    },
+    {
+      "title": "Prompt Engineering Guide — dair-ai/Prompt-Engineering-Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "license": "MIT License",
+      "license_evidence": "README của repository nêu giấy phép MIT và liên kết tới LICENSE.md. Tệp LICENSE.md ghi “MIT License”, copyright 2022 DAIR.AI, cho phép sử dụng, sao chép, sửa đổi, hợp nhất, xuất bản, phân phối, cấp phép lại và bán bản sao, với điều kiện giữ thông báo bản quyền và giấy phép: https://github.com/dair-ai/Prompt-Engineering-Guide/blob/main/LICENSE.md",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng khái quát về prompt có vai trò, nhiệm vụ, bối cảnh, đầu vào và chỉ dẫn đầu ra rõ ràng để thiết kế các mẫu có biến, cấu trúc phân cảnh và định dạng bàn giao. Không sao chép câu chữ hoặc prompt mẫu từ repository.",
+      "groups": [
+        "beauty"
+      ]
+    },
+    {
+      "title": "rediumvex/viral-hooks-skill",
+      "url": "https://github.com/rediumvex/viral-hooks-skill",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE trực tiếp tại https://raw.githubusercontent.com/rediumvex/viral-hooks-skill/main/LICENSE bắt đầu bằng “MIT License”, ghi Copyright (c) 2026 Roman Knox và nêu điều kiện phân phối lại. Tệp skill tại https://raw.githubusercontent.com/rediumvex/viral-hooks-skill/main/SKILL.md liệt kê các nhóm cấu trúc như câu hỏi, câu chuyện, phản biện và tính cụ thể.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cách phân loại hook thành nhiều nhóm tu từ để tạo lựa chọn khác nhau, chẳng hạn câu hỏi, mini-story và phản biện. Câu chữ và khuôn prompt được sáng tác mới.",
+      "groups": [
+        "hooks"
+      ]
+    },
+    {
+      "title": "scosman/videowright — kho mã nguồn Videowright",
+      "url": "https://github.com/scosman/videowright",
+      "license": "MIT License",
+      "license_evidence": "Trang repository ghi MIT license, liệt kê tệp LICENSE và README nói rõ phát hành theo MIT. Tệp giấy phép trực tiếp: https://raw.githubusercontent.com/scosman/videowright/main/LICENSE; phần đầu ghi “MIT License”, Copyright (c) 2026 Videowright Contributors, kèm điều khoản cấp phép và điều kiện giữ thông báo bản quyền.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Ý tưởng quy trình: chia lời đọc theo phân đoạn/nhịp hình, chỉnh lời đọc độc lập với nhịp dựng và khớp thời lượng hình với audio. Tự diễn đạt lại, không chép script, prompt hay câu chữ của repo.",
+      "groups": [
+        "voiceover"
+      ]
+    },
+    {
+      "title": "Social Campaign — repository GitHub",
+      "url": "https://github.com/mrsahilbeniwal/social-campaigns",
+      "license": "MIT License",
+      "license_evidence": "Trang repository công khai liệt kê tệp LICENSE và ghi MIT license. Tệp LICENSE trực tiếp: https://github.com/mrsahilbeniwal/social-campaigns/blob/main/LICENSE; phần đầu ghi “MIT License” và bản quyền Copyright (c) 2026 Sahil Beniwal, tiếp theo là điều khoản cho phép sử dụng, sao chép, sửa đổi, hợp nhất, xuất bản, phân phối, cấp phép lại và bán phần mềm/tài liệu kèm điều kiện giữ thông báo bản quyền và giấy phép.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo ý tưởng phân biệt nội dung theo nền tảng và cấu trúc caption có phần mở đầu, thông tin hữu ích, CTA trong README/SKILL của repository; viết lại thành prompt mới, không sao chép văn bản hay triển khai của repository.",
+      "groups": [
+        "captions"
+      ]
+    },
+    {
+      "title": "TikTok Creative Playbook | Fashion 2.0",
+      "url": "https://ads.tiktok.com/creative/blog/Fashion_2024",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đã đọc trang chính thức. Nội dung được trình bày như gợi ý sáng tạo/quan sát của TikTok; trang không nêu giấy phép tái sử dụng nội dung. Việc trang công khai không đồng nghĩa giấy phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo các ý tưởng định dạng thử đồ, lookbook, phối một món theo nhiều cách, giới thiệu sản phẩm, tình huống mặc theo dịp, mạch mở đầu–thông điệp–kêu gọi hành động và kết hợp hình/âm thanh. Tất cả câu chữ và prompt được viết mới; các gợi ý không được trình bày như cam kết hiệu quả.",
+      "groups": [
+        "fashion"
+      ]
+    },
+    {
+      "title": "TikTok for Business — Creative best practices for performance ads",
+      "url": "https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=en",
+      "license": "Không rõ/chưa xác minh; đây là tài liệu chính thức nhưng trang đã đọc không nêu giấy phép mở hoặc điều khoản cho phép tái sử dụng nội dung.",
+      "license_evidence": "Trang chính thức cập nhật June 2025 khuyến nghị video dọc 9:16, mở đầu thu hút, làm rõ proposition sớm, dùng phụ đề/overlay và CTA rõ. Trang được mở trực tiếp để đọc; không thấy tại trang giấy phép mở hay quyền tái sử dụng được xác nhận.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng làm tham chiếu nền tảng cho hook sớm, thông điệp dễ nắm, phụ đề và CTA. Không xem nội dung công khai là giấy phép mở, không chép nguyên văn, và không lấy gợi ý chung này làm bảo đảm hiệu quả.",
+      "groups": [
+        "fnb"
+      ]
+    },
+    {
+      "title": "TikTok for Business — Creative Codes",
+      "url": "https://ads.tiktok.com/business/en-US/creative-codes",
+      "license": "Không rõ/chưa xác minh; trang hướng dẫn chính thức không hiển thị thông báo giấy phép mở trong nội dung đã đọc.",
+      "license_evidence": "Trang trực tiếp trình bày sáu nguyên tắc sáng tạo, cấu trúc hook–body–close, nội dung dọc 9:16, footage 720p trở lên, chừa vùng UI và dùng âm thanh/voiceover. Không thấy tệp LICENSE hoặc điều khoản cấp quyền tái sử dụng trên trang này; vì vậy chỉ ghi nhận nội dung hướng dẫn, không coi là tài liệu mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Ý tưởng tạo nhịp mở–triển khai–kết/CTA, tính đến voiceover và âm thanh khi dựng, cùng lưu ý vùng giao diện nền tảng. Không tái sử dụng câu chữ của trang, không khẳng định các nguyên tắc bảo đảm hiệu quả.",
+      "groups": [
+        "voiceover"
+      ]
+    },
+    {
+      "title": "TikTok for Business — Defining ad creative",
+      "url": "https://ads.tiktok.com/business/en-US/guides/what-is-ad-creative-guide",
+      "license": "Không rõ/chưa xác minh; trang hướng dẫn không nêu giấy phép mở.",
+      "license_evidence": "Đã mở trực tiếp trang hướng dẫn; nội dung đề cập mở đầu thu hút, câu chuyện tình huống–giải pháp, video ưu tiên dọc trên di động và phụ đề. Điều khoản dịch vụ TikTok https://www.tiktok.com/legal/page/global/terms-of-service/en mô tả quyền sở hữu hoặc cấp phép đối với TikTok Content và không trao giấy phép mở chung cho nội dung đó. Tài liệu công khai không đồng nghĩa với tài liệu được cấp phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng kể chuyện ngắn có điểm mở đầu, tình huống thực tế, sản phẩm xuất hiện tự nhiên, lời kêu gọi hành động rõ và phụ đề; chuyển thành chỉ dẫn mới cho video sản phẩm.",
+      "groups": [
+        "electronics"
+      ]
+    },
+    {
+      "title": "TikTok reservation in-feed ads specifications (including Reach & Frequency)",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency?lang=en",
+      "license": "Không rõ/chưa xác minh; không coi trang công khai là giấy phép mở.",
+      "license_evidence": "Trang trợ giúp TikTok chính thức nêu thông số riêng cho Non-Spark Ads và Spark Ads Push, gồm khung dọc 9:16 tối thiểu 540×960 px, một số định dạng tệp và ghi chú safe zone. Trang không thể hiện giấy phép mở cho nội dung tài liệu; không tái sử dụng nguyên văn.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng safe zone phải xét giao diện phủ, caption và thành phần tương tác, đồng thời xem trước trên thiết bị. Các tỷ lệ/số pixel của trang chỉ được nêu là thông số quảng cáo TikTok nêu cho loại quảng cáo được chỉ định, không áp cho video hữu cơ hay nền tảng khác.",
+      "groups": [
+        "video-skills"
+      ]
+    },
+    {
+      "title": "TikTok Support — How TikTok recommends content",
+      "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đọc trực tiếp trang hỗ trợ chính thức. Trang liệt kê hashtag trong nhóm thông tin nội dung có thể ảnh hưởng đến đề xuất, cùng với nhiều yếu tố khác, và nói tương tác người dùng thường được cân nhắc nhiều hơn đối với phần lớn người dùng. Đây không phải giấy phép mở; trang không nêu license cho nội dung trợ giúp.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng sự đa yếu tố được nền tảng mô tả làm lý do tránh khẳng định hashtag bảo đảm lượt xem, đề xuất hay xu hướng; đây là nguyên tắc an toàn trong prompt, không phải dự đoán thuật toán.",
+      "groups": [
+        "captions"
+      ]
+    },
+    {
+      "title": "TikTok Support — How to share posts and hashtags",
+      "url": "https://support.tiktok.com/en/using-tiktok/exploring-videos/sharing",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đọc trực tiếp trang hỗ trợ chính thức. Trang mô tả hashtag trong phần mô tả bài đăng có thể được mở và chia sẻ như một trang hashtag; trang không nêu giấy phép mở cho nội dung trợ giúp, nên không suy đoán license.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng cách TikTok hỗ trợ truy cập hashtag từ mô tả bài đăng để yêu cầu hashtag phải mô tả đúng nội dung. Prompt không gợi ý bắt chước hashtag thịnh hành hoặc hứa hẹn được đề xuất.",
+      "groups": [
+        "captions"
+      ]
+    },
+    {
+      "title": "TikTok Terms of Service — Rest of the World",
+      "url": "https://www.tiktok.com/legal/page/row/terms-of-service/en",
+      "license": "Không rõ/chưa xác minh là giấy phép mở cho trang/điều khoản; đây là điều khoản dịch vụ, không phải giấy phép nội dung mở.",
+      "license_evidence": "Mục 6 nêu bảo vệ quyền sở hữu trí tuệ; mục 7 nói TikTok Content do TikTok sở hữu/cấp phép và hạn chế khai thác nếu không được cho phép rõ ràng; điều khoản cũng quy định quyền liên quan đến User Content được đăng. Các điều khoản này không cấp quyền chung sử dụng nhạc, ảnh hay nội dung của bên thứ ba.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng thêm cổng rà quyền sử dụng cho nhạc, footage, phông chữ và tài sản khác trước xuất bản; không trích hoặc tái sử dụng tài sản TikTok hay suy rộng giấy phép từ việc nội dung xem được công khai.",
+      "groups": [
+        "video-skills"
+      ]
+    },
+    {
+      "title": "Tìm hiểu về video Shorts dài tối đa 3 phút trên YouTube",
+      "url": "https://support.google.com/youtube/answer/15424877?hl=vi",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đã mở và đọc trực tiếp trang YouTube Trợ giúp. Nội dung nêu video vuông hoặc dọc, tối đa 3 phút, có thể được phân loại là Shorts theo điều kiện trang mô tả; trang không nêu giấy phép tái sử dụng cho nội dung hướng dẫn nên ghi Không rõ/chưa xác minh, không suy luận từ việc trang công khai.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ tham khảo thông tin định dạng nền tảng để prompt có thể nhận biến nền tảng, tỷ lệ và thời lượng; không lấy câu chữ từ trang và không suy rộng quy định này sang nền tảng khác.",
+      "groups": [
+        "real-estate"
+      ]
+    },
+    {
+      "title": "Upload YouTube Shorts — YouTube Help",
+      "url": "https://support.google.com/youtube/answer/12779649?hl=en",
+      "license": "Không rõ/chưa xác minh; không coi trang trợ giúp công khai là giấy phép mở.",
+      "license_evidence": "Trang trợ giúp chính thức nêu video tải lên dạng Short có thời lượng tối đa 3 phút và tỷ lệ hình vuông hoặc dọc; trang không nêu giấy phép mở cho tài liệu. Bản quyền/giấy phép nội dung trang chưa được xác minh.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng làm điểm kiểm tra xuất bản chỉ trong phạm vi YouTube Shorts: rà giới hạn thời lượng và tỷ lệ vuông/dọc theo trang hiện hành. Không suy ra tỷ lệ 9:16, độ phân giải, codec hoặc tốc độ khung hình từ trang này.",
+      "groups": [
+        "video-skills"
+      ]
+    },
+    {
+      "title": "Video Editing Skill — awesome-video-creation",
+      "url": "https://github.com/Serennity007/awesome-video-creation/blob/main/skills/post-production/video-editing.md",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE của repository xác nhận “MIT License”, bản quyền Liang Zhengtao, 2024: https://github.com/Serennity007/awesome-video-creation/blob/main/LICENSE.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng ý tưởng tách dựng thô và tinh, tổ chức tư liệu, dùng B-roll đúng nội dung, cân chỉnh tiếng nói/nhạc, rà màu và xem bản xuất trên thiết bị. Thông số xuất trong tài liệu không được trình bày như chuẩn nền tảng.",
+      "groups": [
+        "video-skills"
+      ]
+    },
+    {
+      "title": "VoidLight00/video-generation-prompts",
+      "url": "https://github.com/VoidLight00/video-generation-prompts",
+      "license": "MIT License",
+      "license_evidence": "Trang repository ghi MIT License và liệt kê LICENSE; nội dung tệp được đọc trực tiếp tại https://github.com/VoidLight00/video-generation-prompts/blob/main/LICENSE, nêu MIT License và Copyright (c) 2025 Video Generation Prompts Contributors. README mô tả danh mục real estate & architecture và các trường prompt như chủ thể, cảnh, chuyển động, ánh sáng, phong cách, thông số. Trang riêng của JSON mẫu bất động sản không trích xuất được; không dựa vào nội dung không kiểm tra được của mẫu đó.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo cấu trúc thành phần prompt video được mô tả trong README và việc có nhóm nội dung kiến trúc/bất động sản. Chuyển thành ba tình huống nhà ở, dự án và môi giới bằng nội dung tiếng Việt mới, không chép prompt mẫu.",
+      "groups": [
+        "real-estate"
+      ]
+    },
+    {
+      "title": "vyralcontent/content-skills — Viral Short-Form Content",
+      "url": "https://github.com/vyralcontent/content-skills",
+      "license": "MIT License",
+      "license_evidence": "Tệp LICENSE trực tiếp tại https://raw.githubusercontent.com/vyralcontent/content-skills/main/LICENSE bắt đầu bằng “MIT License”, ghi Copyright (c) 2026 Vyral và nêu điều kiện phân phối lại. Skill tại https://raw.githubusercontent.com/vyralcontent/content-skills/main/skills/viral-short-form/SKILL.md cũng khai báo license: MIT.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Tham khảo ý tưởng đa dạng hóa kiểu hook, mở thẳng vào nội dung, và giữ lời hứa của câu mở đầu khớp với phần video thực sự trình bày. Các prompt bên dưới được viết mới, không sao chép câu mẫu.",
+      "groups": [
+        "hooks"
+      ]
+    },
+    {
+      "title": "WhisperX — Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
+      "url": "https://github.com/m-bain/whisperX",
+      "license": "BSD-2-Clause",
+      "license_evidence": "Đã mở và xác minh tệp LICENSE trên đúng repo/nhánh main: https://github.com/m-bain/whisperX/blob/main/LICENSE — tệp nêu ‘BSD 2-Clause License’. Giấy phép này được xác minh cho repo WhisperX, không tự động áp dụng cho mô hình căn chỉnh/phụ thuộc bên ngoài.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng khái niệm tách nhận dạng lời nói khỏi forced alignment, mốc từ và sự phụ thuộc vào mô hình căn chỉnh theo ngôn ngữ để thiết kế quy trình kiểm tra; nội dung hướng dẫn và checklist được viết mới.",
+      "groups": [
+        "lipsync"
+      ]
+    },
+    {
+      "title": "YouTube Help — Find playlists & videos using hashtags",
+      "url": "https://support.google.com/youtube/answer/6390658?hl=en",
+      "license": "Không rõ/chưa xác minh",
+      "license_evidence": "Đọc trực tiếp trang trợ giúp chính thức. Nội dung nêu có thể thêm hashtag vào tiêu đề/mô tả video hoặc Short, tối đa ba hashtag có thể hiện cạnh tiêu đề, hashtag phải liên quan và hơn 60 hashtag bị bỏ qua. Trang trợ giúp không công bố giấy phép mở cho văn bản của trang; không suy luận giấy phép từ khả năng truy cập công khai.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng hướng dẫn về vị trí hashtag, tính liên quan và giới hạn nền tảng làm tiêu chí biên tập cho prompt Shorts và video dài; không diễn giải các quy định này thành cam kết hiệu quả.",
+      "groups": [
+        "captions"
+      ]
+    },
+    {
+      "title": "YouTube Help — Understand three-minute YouTube Shorts",
+      "url": "https://support.google.com/youtube/answer/15424877?hl=en",
+      "license": "Không rõ/chưa xác minh giấy phép mở cho nội dung trang trợ giúp; định dạng được nêu là tài liệu trợ giúp chính thức của YouTube, không phải giấy phép tái sử dụng nội dung.",
+      "license_evidence": "Trang trợ giúp chính thức nêu rằng video vuông hoặc dọc dài tối đa ba phút được phân loại là Shorts đối với kênh tiêu chuẩn khi tải lên từ 15-10-2024. Điều khoản sử dụng YouTube tại https://www.youtube.com/t/terms hạn chế việc tái sử dụng nội dung ngoài các trường hợp được cho phép; vì vậy không suy diễn trang công khai thành giấy phép mở.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Dùng thông tin định dạng Shorts để đưa YouTube Shorts vào danh sách nền tảng tùy chọn và nhắc prompt không mặc định thời lượng nếu người dùng chưa cung cấp. Không sao chép nội dung hướng dẫn.",
+      "groups": [
+        "travel-hotel"
+      ]
+    },
+    {
+      "title": "YouTube Terms of Service",
+      "url": "https://www.youtube.com/t/terms",
+      "license": "Điều khoản dịch vụ YouTube, không phải giấy phép mở đối với nội dung trên YouTube; người dùng tải lên cấp một số quyền sử dụng nội dung theo điều khoản.",
+      "license_evidence": "Điều khoản có các mục “License to YouTube” và “License to Other Users”, mô tả phạm vi quyền gắn với nội dung người dùng tải lên và việc dùng nội dung qua tính năng của dịch vụ. Đây không phải tuyên bố rằng nội dung YouTube được cấp giấy phép mở để tái sử dụng.",
+      "use_class": "tự viết mới theo ý tưởng",
+      "ideas_used": "Chỉ nhắc người tạo dùng hình ảnh, nhạc và tư liệu mà họ có quyền sử dụng; không lấy điều khoản làm nội dung quảng cáo hay sao chép câu chữ.",
+      "groups": [
+        "education"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Bản quyền & Nguồn tài nguyên",
+  "notice": "Engine và giao diện Web do dự án tạo. TTS SDK cài riêng; VieNeu weights/voices theo Apache-2.0. whisper.cpp v1.9.0 build local theo MIT; model small cài riêng và xác minh SHA-1. Không đóng gói FFmpeg binary hoặc model weights.",
+  "items": [
+    {
+      "name": "Roboto Regular font",
+      "version": "Roboto source repository (main)",
+      "license": "Apache-2.0",
+      "role": "Font tiếng Việt đóng gói; assets/fonts/Roboto-Regular.ttf",
+      "url": "https://github.com/googlefonts/roboto-2"
+    },
+    {
+      "name": "VieNeu-TTS SDK",
+      "version": "3.8.6 (pinned in requirements-tts.txt)",
+      "license": "Apache-2.0",
+      "role": "TTS tiếng Việt cục bộ; backend ONNX/CPU",
+      "url": "https://github.com/pnnbao97/VieNeu-TTS"
+    },
+    {
+      "name": "VieNeu-TTS v3 Turbo model and preset voices",
+      "version": "v3 Turbo; loaded by the VieNeu SDK and not bundled in this repository",
+      "license": "Apache-2.0; upstream model card states commercial use of preset voices and generated audio is allowed without additional fee",
+      "role": "Local Vietnamese neural speech synthesis, preset voice narration",
+      "url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo"
+    },
+    {
+      "name": "MOSS-Audio-Tokenizer-Nano",
+      "version": "Upstream dependency of VieNeu v3 Turbo",
+      "license": "Apache-2.0 per VieNeu model card",
+      "role": "Audio codec component; loaded by VieNeu runtime, not vendored",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano"
+    },
+    {
+      "name": "sea-g2p",
+      "version": "Installed as a VieNeu dependency",
+      "license": "See upstream license and notices",
+      "role": "Vietnamese/English grapheme-to-phoneme support",
+      "url": "https://github.com/pnnbao97/sea-g2p"
+    },
+    {
+      "name": "FFmpeg",
+      "version": "Ubuntu FFmpeg 6.1.1-3ubuntu5 used for verification; build has --enable-gpl and --enable-libx264. Other installations may differ.",
+      "license": "This tested binary reports GNU GPL v2 or later; external executable, not redistributed by this project. Check the license for the user's own FFmpeg build.",
+      "role": "Video/audio encoding, loudnorm, subtitle burn-in and demo asset generation",
+      "url": "https://ffmpeg.org/legal.html"
+    },
+    {
+      "name": "Python standard library",
+      "version": "Python 3.10+",
+      "license": "Python Software Foundation License; separately installed runtime",
+      "role": "CSV, CLI, process queue, JSON, temporary files",
+      "url": "https://docs.python.org/3/license.html"
+    },
+    {
+      "name": "Video Hàng Loạt engine",
+      "version": "0.2.0",
+      "license": "MIT",
+      "role": "Original project code",
+      "url": "LICENSE"
+    },
+    {
+      "name": "whisper.cpp",
+      "version": "v1.9.0, commit 86c40c3bd6fc86f1187fb751d111b49e0fc18e84",
+      "license": "MIT; upstream notice copied to third_party/whisper.cpp/LICENSE",
+      "role": "Local Vietnamese ASR and word/token timestamps from TTS audio; source/build not bundled",
+      "url": "https://github.com/ggml-org/whisper.cpp"
+    },
+    {
+      "name": "Whisper multilingual small model",
+      "version": "ggml-small.bin; SHA-1 55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+      "license": "OpenAI Whisper upstream MIT; downloaded at setup, not bundled",
+      "role": "Vietnamese speech recognition and word timing alignment",
+      "url": "https://github.com/openai/whisper/blob/main/LICENSE"
+    },
+    {
+      "name": "Web UI runtime dependencies",
+      "version": "FastAPI 0.165.2; Starlette 1.10.0; Uvicorn 0.55.0; Jinja2 3.1.6; Markdown 3.11.4; python-multipart 0.0.34",
+      "license": "MIT/BSD-3-Clause/Apache-2.0; each package is installed separately",
+      "role": "Self-hosted local/VPS API, template rendering and file upload",
+      "url": "requirements-web.txt"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Be Vietnam Pro",
+      "license": "SIL Open Font License 1.1",
+      "reason": "Allowed by the user if fully attributed; not bundled because Roboto is retained as the current Vietnamese-capable font.",
+      "url": "https://github.com/bettergui/BeVietnamPro"
+    },
+    {
+      "name": "edge-tts",
+      "license": "LGPL-3.0-only AND MIT for the upstream client components",
+      "reason": "Not selected: online service dependency, documented datacenter/IP throttling, and no equivalent clear commercial-output grant for the Edge service.",
+      "url": "https://github.com/rany2/edge-tts"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Công thức pipeline bộ lọc FFmpeg",
+  "source_name": "ffmpeg-python — kkroening",
+  "source_url": "https://github.com/kkroening/ffmpeg-python",
+  "license_url": "https://github.com/kkroening/ffmpeg-python/blob/master/LICENSE",
+  "license_name": "Apache License 2.0 (Apache-2.0)",
+  "parts_used": "README.md; examples/README.md; tài liệu API ffmpeg-python. Chỉ dùng ý tưởng về đồ thị xử lý, bộ lọc, nhánh âm thanh/video, nhập/xuất và kiểm thử.",
+  "license_verified": true,
+  "destination": "templates/ffmpeg-filter-pipeline",
+  "distilled_json": {
+    "id": "ffmpeg-filter-pipeline",
+    "title": "Công thức pipeline bộ lọc FFmpeg",
+    "kind": "template",
+    "workflow": [
+      "Khảo sát nguồn/môi trường và probe metadata cần thiết.",
+      "Biểu diễn công việc thành đồ thị nguồn → chọn luồng → biến đổi → đồng bộ/ghép nhánh → đầu ra.",
+      "Tách nhánh âm thanh/video khi cần; ghi rõ nhánh cần bảo toàn.",
+      "Áp dụng filter theo thứ tự phụ thuộc; xác minh filter/tham số được bản FFmpeg đích hỗ trợ.",
+      "Chuẩn hóa định dạng, thời gian và kích thước trước khi ghép nhiều luồng/nguồn.",
+      "Đặt container, codec, ánh xạ luồng, chất lượng và chính sách ghi tệp.",
+      "Xem lệnh, chạy thử đoạn nhỏ, xử lý đầy đủ và probe đầu ra.",
+      "Nếu lỗi, đọc stderr, khoanh vùng bước lỗi và chỉ thay đầu ra sau khi xác minh."
+    ],
+    "parameters": {
+      "inputs": "Nguồn, thời điểm bắt đầu, thời lượng, định dạng, tốc độ đọc.",
+      "streams": "Loại/chỉ mục luồng và quy tắc giữ audio/video.",
+      "filter_steps": "Filter theo thứ tự, tham số, nhánh vào/ra.",
+      "branches": "Quy tắc chia, tái sử dụng và ghép nhánh/nguồn.",
+      "sync_policy": "Timestamp, độ lệch, thời lượng chung và EOF.",
+      "output": "Đích, container, codec, pixel/sample format, chất lượng, overwrite.",
+      "execution": "Lệnh, chế độ chạy, stdout/stderr, timeout và lỗi.",
+      "validation": "Mẫu thử, metadata kỳ vọng và tiêu chí chấp nhận."
+    },
+    "checks": [
+      "FFmpeg chạy được; codec/filter có trong bản dựng.",
+      "Ánh xạ đúng luồng; không làm rơi audio/video ngoài ý muốn.",
+      "Nhánh ghép tương thích định dạng, kích thước, timestamp, thời lượng.",
+      "Lệnh đúng đích và chính sách ghi; mã thoát/probe đạt.",
+      "Đầu vào được phép truy cập và tài nguyên có giới hạn phù hợp."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng thành công thức mới; không sao chép code, câu chữ, hình, font, nhạc, clip hay asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/kkroening/ffmpeg-python",
+    "license_url": "https://github.com/kkroening/ffmpeg-python/blob/master/LICENSE",
+    "license_name": "Apache License 2.0 (Apache-2.0)",
+    "parts_used": "README.md; examples/README.md; tài liệu API ffmpeg-python. Chỉ dùng ý tưởng về đồ thị xử lý, bộ lọc, nhánh âm thanh/video, nhập/xuất và kiểm thử."
+  }
+}

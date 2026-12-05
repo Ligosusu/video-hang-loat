@@ -1,0 +1,148 @@
+{
+  "stage": "3.5",
+  "title": "QA tích hợp thư viện video GĐ3.5 vào Stage3",
+  "status": "PASS",
+  "ready_for_packaging": true,
+  "scope": {
+    "repository": "/home/ubuntu/video-hang-loat-stage2",
+    "app_url": "http://127.0.0.1:8765",
+    "server_bind": "127.0.0.1",
+    "github_push": false,
+    "legacy_stage2_report_modified": false,
+    "legacy_stage3_report_modified": false
+  },
+  "api_and_data_validation": {
+    "http_status": 200,
+    "qa_status": "PASS",
+    "counts": {
+      "groups": 16,
+      "prompts": 85,
+      "skills": 18,
+      "source_occurrences": 55,
+      "unique_sources": 54
+    },
+    "group_ids_unique": true,
+    "prompt_ids_unique_and_stable": true,
+    "skill_ids_unique_and_stable": true,
+    "group_qa_statuses_pass": true,
+    "runtime_items_qa_statuses_valid": true,
+    "declared_variables_match_real_placeholders": true,
+    "prompt_group_count_sum": 85,
+    "skill_group_count_sum": 18,
+    "character_lock_present": true,
+    "character_reference_url": "/video-library/assets/linh-an-character-reference.png",
+    "linh_an_scene_examples": 5,
+    "lip_sync_timing_rows": 5,
+    "lip_sync_example_durations_seconds": [5, 10, 15],
+    "evidence": "reports/gd35-integration/api-check.json"
+  },
+  "browser_qa": {
+    "browser": "Chromium headless via DevTools Protocol",
+    "checklist_passed": 8,
+    "checklist_total": 8,
+    "javascript_exceptions": 0,
+    "console_errors": 0,
+    "viewport_measurements": {
+      "studio_desktop": {"width": 1425, "scroll_width": 1425, "overflow_elements": 0},
+      "studio_mobile_390": {"width": 390, "scroll_width": 390, "overflow_elements": 0},
+      "studio_mobile_320": {"width": 320, "scroll_width": 320, "overflow_elements": 0},
+      "credits_desktop": {"width": 1425, "scroll_width": 1425, "overflow_elements": 0},
+      "credits_mobile_390": {"width": 390, "scroll_width": 390, "overflow_elements": 0}
+    },
+    "checks": [
+      "Nhãn tiếng Việt và đúng số nhóm/prompt/skill",
+      "Tìm kiếm bằng từ trong nội dung prompt, lọc nhóm/ngành, chọn và chèn nguyên văn, giữ xuống dòng",
+      "Biến được trích từ placeholder thật, ví dụ đầu ra và 18 skill/checklist",
+      "Ảnh tham chiếu tải thật, character_lock và đủ 5 cảnh Linh An",
+      "Bảng lip-sync 5 hàng và ví dụ 5/10/15 giây",
+      "Trạng thái loading, empty và error cùng nút thử lại",
+      "Lưu ý voiceover lấy từ CSV, preview/duyệt bắt buộc, Telegram trống mặc định",
+      "Trang credits có đủ 54 nguồn và hai liên kết tải LICENSES/CREDITS"
+    ],
+    "selected_prompt_id": "beauty-prompt-routine-skincare-gioi-thieu-mot-san-pham-trong-video-ngan",
+    "editor_content_sha256": "e609c3891702c38455ed30331ad8cae657ebbabd8156e6cb7a90a0583ce48602",
+    "screenshots_directory": "reports/gd35-integration/ui-evidence/",
+    "observations": "reports/gd35-integration/ui-evidence/browser-observations.json"
+  },
+  "smoke_render": {
+    "status": "PASS",
+    "method": "POST /api/previews qua app FastAPI/Uvicorn đang chạy; VieNeu TTS, whisper.cpp và pipeline FFmpeg thực",
+    "preview_id": "07d52170e7184e38aa16a99b5ce453bb",
+    "render_wall_seconds": 32.686,
+    "media_duration_seconds": 7.533,
+    "profile": {
+      "width": 1080,
+      "height": 1920,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "stream_count": 2,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2
+    },
+    "loudness": {
+      "measurement": "FFmpeg loudnorm input_i trên AAC thành phẩm",
+      "integrated_lufs": -15.32,
+      "ebur128_cross_check_lufs": -15.0,
+      "accepted_range_lufs": [-16, -14],
+      "pass": true
+    },
+    "subtitle_alignment": {
+      "provider": "whisper.cpp",
+      "version": "v1.9.0",
+      "model": "small",
+      "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+      "language": "vi",
+      "whisper_word_count": 30,
+      "ass_event_count": 30,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "comparison": "Parse start/end từ file ASS thực (độ phân giải centisecond) so với whisper_word_timings trong JSON thực; không dùng ước lượng ký tự."
+    },
+    "voiceover_separation": {
+      "csv": "reports/gd35-integration/smoke-input.csv",
+      "column": "loi_thoai",
+      "tts_matches_script_derived_from_csv": true,
+      "csv_dialogue_is_tts_suffix": true,
+      "prompt_id_in_editor": "beauty-prompt-routine-skincare-gioi-thieu-mot-san-pham-trong-video-ngan",
+      "editor_content_sha256": "e609c3891702c38455ed30331ad8cae657ebbabd8156e6cb7a90a0583ce48602",
+      "prompt_text_absent_from_tts": true,
+      "result": "Prompt chỉ nằm trong editor; TTS nhận hook cấu hình cùng lời thoại CSV, không đọc nội dung prompt."
+    },
+    "preview_approval_gate_remains_required": true,
+    "measurement_evidence": "reports/gd35-integration/smoke-audit.json",
+    "raw_ffprobe_evidence": "reports/gd35-integration/smoke-ffprobe.json",
+    "media_path_excluded_from_zip": "reports/gd35-integration/smoke-media/"
+  },
+  "regression_and_static_checks": {
+    "test_runner": "PYTHONPATH=. .venv/bin/python tests/test_stage3.py (unittest)",
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "python_compileall": "PASS",
+    "node_check_app_js": "PASS",
+    "node_check_chromium_qa": "PASS",
+    "bash_n_package_stage3": "PASS",
+    "note": "pytest không có trong môi trường; suite được chạy bằng unittest tích hợp sẵn trong Python."
+  },
+  "copyright_and_credits": {
+    "source_occurrences": 55,
+    "unique_sources": 54,
+    "credits_rows_visible_in_chromium": 54,
+    "prompt_skill_authorship_and_license_scope_note_present": true,
+    "license_repository_does_not_cover_external_models_services_or_assets_note_present": true,
+    "reference_image_rights_caveat_retained": true,
+    "files": ["LICENSES.md", "CREDITS.md"]
+  },
+  "preservation": {
+    "stage2_zip_sha256": "14487d6baf5f6b554b974d89a874ffbdfcc0c3576a2770e4e7c3e30752e8207f",
+    "stage2_report_sha256": "a794b8610173c7c4db0b817e39e7b26b47f8ccdf0abcc62bd7ca78cba05a0d11",
+    "values_match_inherited_baseline": true,
+    "stage2_and_stage3_historical_reports_preserved": true
+  },
+  "package_gate": {
+    "must_require_stage3_batch20_report_and_evidence": true,
+    "must_require_this_gd35_report_and_browser_evidence": true,
+    "smoke_video_ass_and_whisper_json_must_be_excluded": true,
+    "package_creation_authorized_only_after_all_gates_pass": true,
+    "stage3_zip_created_at_report_write_time": false
+  }
+}

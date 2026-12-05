@@ -1,0 +1,52 @@
+{
+  "title": "Phiên âm cục bộ thành phụ đề",
+  "source_name": "whisper.cpp — ggml-org / ggml authors",
+  "source_url": "https://github.com/ggml-org/whisper.cpp",
+  "license_url": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+  "license_name": "MIT License",
+  "parts_used": "README.md; examples/cli/README.md; models/README.md; LICENSE chỉ để xác minh giấy phép.",
+  "license_verified": true,
+  "destination": "templates/local-transcription-to-caption",
+  "distilled_json": {
+    "id": "local-transcription-to-caption",
+    "title": "Phiên âm cục bộ thành phụ đề",
+    "kind": "workflow_template",
+    "workflow": [
+      "Kiểm tra bản ghi, thời lượng, ngôn ngữ và quyền sử dụng.",
+      "Chuẩn hóa sang định dạng đã thử; WAV PCM 16-bit mono 16 kHz là cấu hình tương thích khởi đầu.",
+      "Chọn mô hình whisper.cpp theo ngôn ngữ, bộ nhớ/thời gian; thử đoạn đại diện.",
+      "Chạy CLI với âm thanh, mô hình, ngôn ngữ và xuất SRT/VTT có thời gian.",
+      "Hiệu đính transcript/tên riêng/dấu câu/ngắt dòng/thời gian bằng cách đối chiếu âm thanh.",
+      "Kiểm tra cue, thời lượng, mở bằng công cụ đích; lưu bản duyệt và log riêng."
+    ],
+    "parameters": {
+      "audio_input": "Nguồn gốc, giữ nguyên.",
+      "normalized_audio": "Tệp tạm; WAV PCM 16-bit mono 16 kHz làm điểm khởi đầu.",
+      "model_path": "Mô hình tương thích, chọn theo ngôn ngữ/tài nguyên.",
+      "language": "Ngôn ngữ rõ hoặc tự nhận diện.",
+      "subtitle_format": [
+        "srt",
+        "vtt"
+      ],
+      "output_basename": "Tên cơ sở cho đầu ra/log.",
+      "segment_limit_ms": "Tùy chọn giới hạn đoạn.",
+      "max_line_chars": "Tùy chọn, cần rà thủ công.",
+      "threads": "Tùy chọn theo máy.",
+      "device": "CPU/GPU theo binary/phần cứng."
+    },
+    "checks": [
+      "Thử định dạng trên đúng CLI; khả năng đầu vào phụ thuộc bản dùng.",
+      "Nghe đoạn đầu/cuối và đoạn nhiễu, chồng giọng, từ chuyên ngành.",
+      "Kiểm tra timestamp, cue rỗng, thời gian âm/chồng lấn, thời lượng tổng.",
+      "Xác minh giấy phép mô hình/dữ liệu/thành phần bên ngoài riêng.",
+      "Không coi transcript tự động là bản chính thức trước hiệu đính."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng phiên âm cục bộ/quy trình phụ đề; không sao chép code hay tài nguyên. Giấy phép mô hình và dữ liệu phải được kiểm tra riêng."
+  },
+  "provenance": {
+    "source_url": "https://github.com/ggml-org/whisper.cpp",
+    "license_url": "https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE",
+    "license_name": "MIT License",
+    "parts_used": "README.md; examples/cli/README.md; models/README.md; LICENSE chỉ để xác minh giấy phép."
+  }
+}

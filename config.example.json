@@ -1,0 +1,54 @@
+{
+  "preset": "9:16",
+  "fps": 30,
+  "duration_seconds": 5,
+  "slide_seconds": 2.5,
+  "workers": null,
+  "ram_reserve_gb": 2.0,
+  "ram_per_worker_gb": 1.5,
+  "audio_lufs": -15.0,
+  "audio_true_peak_db": -1.5,
+  "audio_lra": 11.0,
+  "x264_preset": "medium",
+  "video_crf": 21,
+  "font_file": "assets/fonts/Roboto-Regular.ttf",
+  "brand_name": "Cờ Đầu",
+  "logo_file": null,
+  "logo_width": null,
+  "logo_position": "top_right",
+  "intro_file": null,
+  "intro_seconds": 2.0,
+  "outro_file": null,
+  "outro_seconds": 2.0,
+  "temp_dir": ".render-tmp",
+  "narration": {
+    "enabled": true,
+    "provider": "vieneu",
+    "mode": "v3turbo",
+    "voice": "Minh Quân",
+    "text_column": "loi_thoai",
+    "include_title": true,
+    "include_description": true,
+    "include_price": false
+  },
+  "subtitles": {
+    "enabled": true,
+    "font_name": "Roboto",
+    "font_height_divisor": 34,
+    "margin_v": null
+  },
+  "audio_ducking": {
+    "enabled": true,
+    "music_gain": 0.16,
+    "threshold": 0.05,
+    "ratio": 12.0,
+    "attack_ms": 20.0,
+    "release_ms": 650.0
+  },
+  "benchmark": {
+    "width": 480,
+    "height": 854,
+    "fps": 24,
+    "duration_seconds": 2
+  }
+}

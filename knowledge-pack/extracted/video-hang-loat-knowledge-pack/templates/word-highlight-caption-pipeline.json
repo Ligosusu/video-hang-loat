@@ -1,0 +1,71 @@
+{
+  "title": "Quy trình caption tô sáng theo từng từ",
+  "source_name": "Capite — muneebkhan08 / Capite Contributors",
+  "source_url": "https://github.com/muneebkhan08/Capite",
+  "license_url": "https://github.com/muneebkhan08/Capite/blob/main/LICENSE",
+  "license_name": "MIT License",
+  "parts_used": "README.md: hướng dẫn sử dụng/transcript/kết xuất; docs/API.md: tác vụ, render lại, xuất phụ đề; ARCHITECTURE.md: các giai đoạn pipeline. Chỉ chắt lọc cấu trúc và ý tưởng.",
+  "license_verified": true,
+  "destination": "templates/word-highlight-caption-pipeline",
+  "distilled_json": {
+    "id": "templates/word-highlight-caption-pipeline",
+    "title": "Quy trình caption tô sáng theo từng từ",
+    "kind": "workflow-template",
+    "workflow": [
+      "Kiểm tra media, quyền xử lý và giới hạn; tạo mã tác vụ.",
+      "Nhận dạng hoặc nhập transcript; chuẩn hóa token thành text/start_s/end_s/confidence tùy chọn.",
+      "Đồng bộ media để sửa chữ, dấu câu, thời gian; đánh dấu nội dung cần rà.",
+      "Nhóm token theo khoảng lặng, số từ, thời lượng và giới hạn dòng.",
+      "Tại t chọn token i khi start_s[i] ≤ t < end_s[i]; áp dụng gap policy khi không có token.",
+      "Áp dụng style/chuyển động; preview vùng an toàn, khả năng đọc và đồng bộ.",
+      "Render video/phụ đề; tái dùng transcript nếu chỉ đổi chữ/style.",
+      "Xác thực đầu ra rồi áp dụng chính sách lưu/xóa media và artifact."
+    ],
+    "parameters": {
+      "max_upload_bytes": null,
+      "max_duration_s": null,
+      "language": "auto",
+      "recognition_model": null,
+      "min_word_confidence": null,
+      "pause_break_s": null,
+      "max_words_per_group": null,
+      "max_chars_per_line": null,
+      "max_lines": 2,
+      "safe_width_ratio": 0.9,
+      "safe_bottom_ratio": 0.12,
+      "font_family": null,
+      "font_size_px": null,
+      "font_weight": "semibold",
+      "base_color": "#FFFFFF",
+      "active_color": "#FFE66D",
+      "outline_color": "#111111",
+      "background_color": null,
+      "highlight_mode": "word",
+      "motion_ms": 120,
+      "gap_policy": "neutral",
+      "render_quality": "balanced",
+      "subtitle_exports": [
+        "srt",
+        "vtt"
+      ],
+      "job_concurrency": 1,
+      "artifact_ttl_hours": null
+    },
+    "checks": [
+      "Token có thời gian hữu hạn, start < end và nằm trong media.",
+      "Token theo thời gian; phát hiện/xử lý chồng lấn.",
+      "Rà độ tin cậy thấp, khoảng lặng, tên riêng, dấu câu.",
+      "Phụ đề trong safe area, giới hạn dòng và đọc rõ trên màn hình nhỏ.",
+      "Kiểm tra tương phản, font fallback, ngôn ngữ/hướng chữ.",
+      "Preview và render cùng cấu hình; audio/caption đồng bộ.",
+      "Đầu ra mở được; lỗi rõ; media/temp tuân TTL/chính sách."
+    ],
+    "usage_note": "Chỉ chắt lọc ý tưởng/quy trình ở mức khái quát; không sao chép code, mẫu câu, hình, font, nhạc, clip hay asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/muneebkhan08/Capite",
+    "license_url": "https://github.com/muneebkhan08/Capite/blob/main/LICENSE",
+    "license_name": "MIT License",
+    "parts_used": "README.md: hướng dẫn sử dụng/transcript/kết xuất; docs/API.md: tác vụ, render lại, xuất phụ đề; ARCHITECTURE.md: các giai đoạn pipeline. Chỉ chắt lọc cấu trúc và ý tưởng."
+  }
+}

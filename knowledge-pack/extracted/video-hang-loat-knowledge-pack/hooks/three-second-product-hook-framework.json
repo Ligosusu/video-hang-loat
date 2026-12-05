@@ -1,0 +1,54 @@
+{
+  "title": "Khung móc mở đầu sản phẩm trong 3 giây",
+  "source_name": "Marketing Prompts & Swipe Files — krishna-build / CoachKit Contributors",
+  "source_url": "https://github.com/krishna-build/marketing-prompts",
+  "license_url": "https://github.com/krishna-build/marketing-prompts/blob/main/LICENSE",
+  "license_name": "MIT License (đã xác minh từ LICENSE thực tế)",
+  "parts_used": "README.md, cây hooks, hooks/linkedin-hooks.md và hooks/twitter-hooks.md để học cách phân loại hook theo chức năng/kênh. Video script hooks được nhắc trong README nhưng không có trong cây repo; destination ba giây không tồn tại ở repo và không được dùng làm tài liệu nguồn.",
+  "license_verified": true,
+  "destination": "hooks/three-second-product-hook-framework",
+  "distilled_json": {
+    "id": "hooks/three-second-product-hook-framework",
+    "title": "Khung móc mở đầu sản phẩm trong 3 giây",
+    "kind": "video_product_hook_framework",
+    "workflow": [
+      "Xác định nhóm người xem/tình huống cụ thể.",
+      "Chọn một chức năng: curiosity, contrast, story, evidence hoặc outcome.",
+      "Nối vấn đề/mục tiêu với lợi ích video thực sự cung cấp.",
+      "Viết một câu ngắn, đưa người xem và điểm đáng chú ý lên đầu.",
+      "Kiểm chứng kết quả/dữ kiện; nếu thiếu bằng chứng, dùng câu hỏi/lợi ích hướng dẫn.",
+      "Đọc thử, rút gọn và tạo biến thể đổi hook_mode; so sánh trong điều kiện tương đồng."
+    ],
+    "parameters": {
+      "audience": "Nhóm người xem cụ thể.",
+      "pain_or_goal": "Vấn đề hoặc mục tiêu.",
+      "hook_mode": [
+        "curiosity",
+        "contrast",
+        "story",
+        "evidence",
+        "outcome"
+      ],
+      "viewer_benefit": "Lợi ích nội dung kế tiếp thực sự cung cấp.",
+      "proof": "Dữ kiện xác minh; để trống nếu không có.",
+      "platform": "Kênh để điều chỉnh giọng.",
+      "spoken_limit_seconds": 3,
+      "brand_voice": "Mức thân mật/chuyên môn/hài hước."
+    },
+    "checks": [
+      "Nhắm người xem/tình huống cụ thể.",
+      "Mỗi biến thể chọn một hook chính.",
+      "Lợi ích được hứa có trong phần sau.",
+      "Số liệu/kết quả có căn cứ.",
+      "Đọc thành tiếng trong thời lượng.",
+      "Không khan hiếm giả hay hứa chắc thiếu cơ sở."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng phân loại hook; không sao chép code, mẫu câu, hình, font, nhạc, clip hay asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/krishna-build/marketing-prompts",
+    "license_url": "https://github.com/krishna-build/marketing-prompts/blob/main/LICENSE",
+    "license_name": "MIT License (đã xác minh từ LICENSE thực tế)",
+    "parts_used": "README.md, cây hooks, hooks/linkedin-hooks.md và hooks/twitter-hooks.md để học cách phân loại hook theo chức năng/kênh. Video script hooks được nhắc trong README nhưng không có trong cây repo; destination ba giây không tồn tại ở repo và không được dùng làm tài liệu nguồn."
+  }
+}

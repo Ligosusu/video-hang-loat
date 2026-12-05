@@ -1,0 +1,29 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Roboto,43,&H00FFFFFF&,&H004FD5FF&,&H00111111&,&H88000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,125,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.83,0:00:00.96,Karaoke,,0,0,0,,{\kf13}{\1c&H004FD5FF&\b1}Sản{\rKaraoke} phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:00.96,0:00:01.13,Karaoke,,0,0,0,,Sản {\kf17}{\1c&H004FD5FF&\b1}phẩm{\rKaraoke} kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:01.20,0:00:01.36,Karaoke,,0,0,0,,Sản phẩm {\kf16}{\1c&H004FD5FF&\b1}kiếm{\rKaraoke} thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:01.36,0:00:01.46,Karaoke,,0,0,0,,Sản phẩm kiếm {\kf10}{\1c&H004FD5FF&\b1}thử{\rKaraoke} 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:01.54,0:00:01.99,Karaoke,,0,0,0,,Sản phẩm kiếm thử {\kf45}{\1c&H004FD5FF&\b1}01.{\rKaraoke} Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:02.05,0:00:02.24,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. {\kf19}{\1c&H004FD5FF&\b1}Mẻ{\rKaraoke} 20 video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:02.24,0:00:02.63,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ {\kf39}{\1c&H004FD5FF&\b1}20{\rKaraoke} video,\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:02.63,0:00:03.02,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 {\kf39}{\1c&H004FD5FF&\b1}video,{\rKaraoke}\Nmô tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:03.14,0:00:03.27,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\N{\kf13}{\1c&H004FD5FF&\b1}mô{\rKaraoke} tả dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:03.27,0:00:03.52,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô {\kf25}{\1c&H004FD5FF&\b1}tả{\rKaraoke} dòng 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:03.52,0:00:03.84,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả {\kf32}{\1c&H004FD5FF&\b1}dòng{\rKaraoke} 01, lồng tiếng tiếng Việt
+Dialogue: 0,0:00:03.84,0:00:04.38,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng {\kf54}{\1c&H004FD5FF&\b1}01,{\rKaraoke} lồng tiếng tiếng Việt
+Dialogue: 0,0:00:04.42,0:00:04.62,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, {\kf20}{\1c&H004FD5FF&\b1}lồng{\rKaraoke} tiếng tiếng Việt
+Dialogue: 0,0:00:04.62,0:00:04.87,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng {\kf25}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke} tiếng Việt
+Dialogue: 0,0:00:04.94,0:00:05.18,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng {\kf24}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke} Việt
+Dialogue: 0,0:00:05.18,0:00:05.43,Karaoke,,0,0,0,,Sản phẩm kiếm thử 01. Mẻ 20 video,\Nmô tả dòng 01, lồng tiếng tiếng {\kf25}{\1c&H004FD5FF&\b1}Việt{\rKaraoke}

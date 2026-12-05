@@ -1,0 +1,2 @@
+# Optional local Vietnamese TTS backend (CPU/ONNX supported)
+vieneu==3.8.6

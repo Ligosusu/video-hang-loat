@@ -1,0 +1,67 @@
+{
+  "base_url": "http://127.0.0.1:8765",
+  "screenshots": [
+    "studio-desktop.png",
+    "studio-validation-desktop.png",
+    "studio-mobile.png",
+    "preview-telegram-mobile.png",
+    "credits-desktop.png",
+    "credits-mobile.png"
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "height": 2261,
+      "overflow_elements": []
+    },
+    "mobile_390": {
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "height": 3278,
+      "overflow_elements": []
+    },
+    "mobile_320": {
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "height": 3469,
+      "overflow_elements": []
+    },
+    "credits_mobile_390": {
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "height": 21211,
+      "overflow_elements": [
+        {
+          "tag": "code",
+          "id": "",
+          "className": "",
+          "width": 695,
+          "right": 759,
+          "text": "Apache License\n                           Version 2.0, January 2004\n                        http://w"
+        }
+      ]
+    }
+  },
+  "studio": {
+    "template_label": "Thẻ sản phẩm",
+    "preview_start_disabled": true,
+    "preview_placeholder_visible": true,
+    "preview_approval_hidden": true,
+    "results_panel_hidden": true,
+    "results_loading_text": "Đang khởi tạo mẻ video…",
+    "telegram_fields_empty": true,
+    "file_caps_populated": true,
+    "validation_message": "Vui lòng chọn tệp CSV."
+  },
+  "credits": {
+    "heading": "Bản quyền & Nguồn tài nguyên",
+    "source_cards": 4,
+    "loading_state": false
+  },
+  "javascript_exceptions": []
+}

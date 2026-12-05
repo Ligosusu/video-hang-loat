@@ -1,0 +1,48 @@
+{
+  "http_status": 200,
+  "qa_status": "PASS",
+  "counts": {
+    "groups": 16,
+    "prompts": 85,
+    "skills": 18,
+    "source_occurrences": 55,
+    "unique_sources": 54
+  },
+  "group_ids": [
+    "beauty",
+    "captions",
+    "character",
+    "cta",
+    "education",
+    "electronics",
+    "fashion",
+    "fnb",
+    "hooks",
+    "lipsync",
+    "mother-baby",
+    "real-estate",
+    "thumbnail",
+    "travel-hotel",
+    "video-skills",
+    "voiceover"
+  ],
+  "group_prompt_total": 85,
+  "group_skill_total": 18,
+  "groups_all_pass": true,
+  "prompt_ids_unique": true,
+  "skill_ids_unique": true,
+  "runtime_ids_stable_source": true,
+  "acceptance_statuses_valid": true,
+  "variables_match_real_placeholders": true,
+  "character_reference_url": "/video-library/assets/linh-an-character-reference.png",
+  "character_lock_present": true,
+  "linh_an_scene_count": 5,
+  "lipsync_timing_rows": 5,
+  "lipsync_example_seconds": [
+    5,
+    10,
+    15
+  ],
+  "source_occurrences": 55,
+  "unique_sources": 54
+}

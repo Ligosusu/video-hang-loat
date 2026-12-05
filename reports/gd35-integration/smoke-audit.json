@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "preview_id": "07d52170e7184e38aa16a99b5ce453bb",
+  "render_route": "POST /api/previews (real FastAPI/Uvicorn app)",
+  "render_wall_seconds": 32.686,
+  "preview_duration_seconds": 7.533,
+  "profile": {
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "stream_count": 2,
+    "audio_sample_rate": "48000",
+    "audio_channels": 2
+  },
+  "ffprobe_loudness": {
+    "file": "/tmp/gd35qa-webdata/previews/07d52170e7184e38aa16a99b5ce453bb/rendered/001-serum-duong-am-product_card.mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1080,
+    "height": 1920,
+    "audio_rate": "48000",
+    "audio_channels": 2,
+    "duration_seconds": 7.533,
+    "stream_count": 2,
+    "has_video_and_audio": true,
+    "integrated_lufs": -15.32,
+    "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+    "loudnorm_measurement": {
+      "input_i": "-15.32",
+      "input_tp": "-1.48",
+      "input_lra": "2.10",
+      "input_thresh": "-25.54",
+      "output_i": "-15.35",
+      "output_tp": "-1.64",
+      "output_lra": "1.60",
+      "output_thresh": "-25.59",
+      "normalization_type": "dynamic",
+      "target_offset": "0.35"
+    },
+    "ebur128_integrated_lufs": -15.0
+  },
+  "whisper": {
+    "provider": "whisper.cpp",
+    "version": "v1.9.0",
+    "model": "small",
+    "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+    "language": "vi",
+    "audio_seconds": 7.52,
+    "word_count": 30,
+    "ass_event_count": 30,
+    "mean_absolute_boundary_drift_ms": 0.0,
+    "max_absolute_boundary_drift_ms": 0.0,
+    "definition": "Trị tuyệt đối start/end giữa Dialogue ASS parse trực tiếp (centisecond) và whisper_word_timings JSON thực."
+  },
+  "voiceover_source": {
+    "csv": "reports/gd35-integration/smoke-input.csv",
+    "column": "loi_thoai",
+    "csv_dialogue": "Đây là lời thoại kiểm thử từ CSV: serum dịu nhẹ cho làn da khô, dùng mỗi ngày theo hướng dẫn trên nhãn.",
+    "tts_text": "Bạn đang tìm hiểu Serum dưỡng ẩm. Đây là lời thoại kiểm thử từ CSV: serum dịu nhẹ cho làn da khô, dùng mỗi ngày theo hướng dẫn trên nhãn.",
+    "tts_matches_script_from_csv": true,
+    "csv_dialogue_is_tts_suffix": true,
+    "selected_prompt_id": "beauty-prompt-routine-skincare-gioi-thieu-mot-san-pham-trong-video-ngan",
+    "selected_prompt_editor_sha256": "e609c3891702c38455ed30331ad8cae657ebbabd8156e6cb7a90a0583ce48602",
+    "prompt_sentinel_absent_from_tts": true,
+    "entire_prompt_absent_from_tts": true,
+    "prompt_is_not_voiceover": true
+  },
+  "review_gate": "Preview chưa được approve và chưa tạo batch job; người dùng vẫn phải phát/xem và duyệt preview.",
+  "media_evidence": {
+    ".mp4-video": "reports/gd35-integration/smoke-media/001-serum-duong-am-product_card.mp4",
+    ".ass-ass": "reports/gd35-integration/smoke-media/001-serum-duong-am-product_card.karaoke.ass",
+    ".json-timings": "reports/gd35-integration/smoke-media/001-serum-duong-am-product_card.word-timings.json"
+  }
+}

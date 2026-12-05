@@ -1,0 +1,50 @@
+{
+  "batch_size": 20,
+  "template": "text_video",
+  "profile": {
+    "width": 480,
+    "height": 854,
+    "fps": 24,
+    "duration_seconds": 2,
+    "encoder_preset": "medium",
+    "crf": 21
+  },
+  "system": {
+    "cpu_count": 6,
+    "available_ram_gb": 9.73,
+    "ram_reserve_gb": 1.25,
+    "ram_per_worker_gb": 1.5,
+    "ram_cap_workers": 5,
+    "requested_workers": 6
+  },
+  "sequential": {
+    "cpu_count": 6,
+    "available_ram_gb": 10.01,
+    "ram_reserve_gb": 1.25,
+    "ram_per_worker_gb": 1.5,
+    "ram_cap_workers": 5,
+    "requested_workers": 1,
+    "effective_workers": 1,
+    "elapsed_seconds": 17.965,
+    "jobs": 20,
+    "errors": []
+  },
+  "parallel": {
+    "cpu_count": 6,
+    "available_ram_gb": 9.73,
+    "ram_reserve_gb": 1.25,
+    "ram_per_worker_gb": 1.5,
+    "ram_cap_workers": 5,
+    "requested_workers": 5,
+    "effective_workers": 5,
+    "elapsed_seconds": 5.059,
+    "jobs": 20,
+    "errors": []
+  },
+  "speedup": 3.55,
+  "outputs": {
+    "sequential": 20,
+    "parallel": 20
+  },
+  "output_dir": "/home/ubuntu/video-hang-loat/benchmarks/20261205-134643"
+}

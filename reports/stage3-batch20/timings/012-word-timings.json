@@ -1,0 +1,294 @@
+{
+  "text": "Sản phẩm kiểm thử 12, mẻ hai mươi video, mô tả dòng 12, lồng tiếng tiếng Việt",
+  "tts_text": "Sản phẩm kiểm thử 12. Mẻ hai mươi video, mô tả dòng 12, lồng tiếng tiếng Việt",
+  "voice": "Minh Quân",
+  "provider": "VieNeu-TTS",
+  "timing_method": "whisper.cpp",
+  "alignment": {
+    "provider": "whisper.cpp",
+    "version": "v1.9.0",
+    "model": "small",
+    "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+    "language": "vi",
+    "audio_seconds": 4.16,
+    "transcript": "Sản phẩm kiểm thử 12, mẻ hai mươi video, mô tả dòng 12, lồng tiếng tiếng Việt",
+    "encoding_retry": null,
+    "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+  },
+  "whisper_word_timings": [
+    {
+      "text": "Sản",
+      "start": 0.04,
+      "end": 0.22,
+      "confidence": 0.56599,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "phẩm",
+      "start": 0.22,
+      "end": 0.49,
+      "confidence": 0.98438,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "kiểm",
+      "start": 0.49,
+      "end": 0.76,
+      "confidence": 0.80101,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "thử",
+      "start": 0.76,
+      "end": 0.99,
+      "confidence": 0.99402,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "12,",
+      "start": 0.99,
+      "end": 1.41,
+      "confidence": 0.63198,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "mẻ",
+      "start": 1.41,
+      "end": 1.59,
+      "confidence": 0.89021,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "hai",
+      "start": 1.59,
+      "end": 1.73,
+      "confidence": 0.91772,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "mươi",
+      "start": 1.73,
+      "end": 2.0,
+      "confidence": 0.68654,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "video,",
+      "start": 2.0,
+      "end": 2.33,
+      "confidence": 0.94715,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "mô",
+      "start": 2.33,
+      "end": 2.46,
+      "confidence": 0.98948,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "tả",
+      "start": 2.46,
+      "end": 2.59,
+      "confidence": 0.99874,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "dòng",
+      "start": 2.65,
+      "end": 2.86,
+      "confidence": 0.93284,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "12,",
+      "start": 2.86,
+      "end": 3.3,
+      "confidence": 0.9156,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "lồng",
+      "start": 3.32,
+      "end": 3.48,
+      "confidence": 0.95615,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "tiếng",
+      "start": 3.48,
+      "end": 3.68,
+      "confidence": 0.99439,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "tiếng",
+      "start": 3.72,
+      "end": 3.9,
+      "confidence": 0.96049,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "text": "Việt",
+      "start": 3.9,
+      "end": 4.12,
+      "confidence": 0.9808,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    }
+  ],
+  "subtitle_words": [
+    {
+      "word": "Sản",
+      "start": 0.84,
+      "end": 1.02,
+      "ass_start": 0.84,
+      "ass_end": 1.02,
+      "confidence": 0.56599,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "phẩm",
+      "start": 1.02,
+      "end": 1.29,
+      "ass_start": 1.02,
+      "ass_end": 1.29,
+      "confidence": 0.98438,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "kiểm",
+      "start": 1.29,
+      "end": 1.56,
+      "ass_start": 1.29,
+      "ass_end": 1.56,
+      "confidence": 0.80101,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "thử",
+      "start": 1.56,
+      "end": 1.79,
+      "ass_start": 1.56,
+      "ass_end": 1.79,
+      "confidence": 0.99402,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "12,",
+      "start": 1.79,
+      "end": 2.21,
+      "ass_start": 1.79,
+      "ass_end": 2.21,
+      "confidence": 0.63198,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "mẻ",
+      "start": 2.21,
+      "end": 2.39,
+      "ass_start": 2.21,
+      "ass_end": 2.39,
+      "confidence": 0.89021,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "hai",
+      "start": 2.39,
+      "end": 2.53,
+      "ass_start": 2.39,
+      "ass_end": 2.53,
+      "confidence": 0.91772,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "mươi",
+      "start": 2.53,
+      "end": 2.8,
+      "ass_start": 2.53,
+      "ass_end": 2.8,
+      "confidence": 0.68654,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "video,",
+      "start": 2.8,
+      "end": 3.13,
+      "ass_start": 2.8,
+      "ass_end": 3.13,
+      "confidence": 0.94715,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "mô",
+      "start": 3.13,
+      "end": 3.26,
+      "ass_start": 3.13,
+      "ass_end": 3.26,
+      "confidence": 0.98948,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "tả",
+      "start": 3.26,
+      "end": 3.39,
+      "ass_start": 3.26,
+      "ass_end": 3.39,
+      "confidence": 0.99874,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "dòng",
+      "start": 3.45,
+      "end": 3.66,
+      "ass_start": 3.45,
+      "ass_end": 3.66,
+      "confidence": 0.93284,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "12,",
+      "start": 3.66,
+      "end": 4.1,
+      "ass_start": 3.66,
+      "ass_end": 4.1,
+      "confidence": 0.9156,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "lồng",
+      "start": 4.12,
+      "end": 4.28,
+      "ass_start": 4.12,
+      "ass_end": 4.28,
+      "confidence": 0.95615,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "tiếng",
+      "start": 4.28,
+      "end": 4.48,
+      "ass_start": 4.28,
+      "ass_end": 4.48,
+      "confidence": 0.99439,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "tiếng",
+      "start": 4.52,
+      "end": 4.7,
+      "ass_start": 4.52,
+      "ass_end": 4.7,
+      "confidence": 0.96049,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    },
+    {
+      "word": "Việt",
+      "start": 4.7,
+      "end": 4.92,
+      "ass_start": 4.7,
+      "ass_end": 4.92,
+      "confidence": 0.9808,
+      "method": "whisper.cpp-v1.9.0-small-vi"
+    }
+  ]
+}

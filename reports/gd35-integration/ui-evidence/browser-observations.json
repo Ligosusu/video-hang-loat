@@ -1,0 +1,271 @@
+{
+  "base_url": "http://127.0.0.1:8765",
+  "chromium": true,
+  "screenshots": [
+    "library-loading-desktop.png",
+    "studio-library-desktop.png",
+    "library-prompt-detail-desktop.png",
+    "library-empty-desktop.png",
+    "library-special-details-desktop.png",
+    "library-error-desktop.png",
+    "studio-library-mobile-390.png",
+    "studio-library-mobile-320.png",
+    "credits-gd35-desktop.png",
+    "credits-gd35-mobile.png"
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "height": 3739,
+      "overflow_elements": []
+    },
+    "mobile_390": {
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "height": 4918,
+      "overflow_elements": []
+    },
+    "mobile_320": {
+      "width": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "height": 5144,
+      "overflow_elements": []
+    },
+    "credits_desktop": {
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "height": 34137,
+      "overflow_elements": []
+    },
+    "credits_mobile_390": {
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "height": 99207,
+      "overflow_elements": []
+    }
+  },
+  "studio": {
+    "language": "vi",
+    "heading": "Chọn prompt mẫu",
+    "telegram_empty": true,
+    "csv_voiceover_note": true,
+    "preview_gate": true
+  },
+  "library": {
+    "loading_state": true,
+    "counts": {
+      "groups": 16,
+      "prompts": 85,
+      "skills": 18,
+      "source_occurrences": 55,
+      "unique_sources": 54
+    },
+    "group_labels_vietnamese": [
+      "Mỹ phẩm · 3 prompt",
+      "Caption, mô tả & hashtag · 4 prompt",
+      "Đồng nhất nhân vật · 9 prompt",
+      "CTA theo mục tiêu · 10 prompt",
+      "Giáo dục · 3 prompt",
+      "Điện tử · 3 prompt",
+      "Thời trang · 3 prompt",
+      "F&B · 3 prompt",
+      "Hook 3 giây · 12 prompt",
+      "Khớp khẩu hình thoại · 4 prompt",
+      "Mẹ & bé · 3 prompt",
+      "Bất động sản · 3 prompt",
+      "Cảnh quay & thumbnail AI · 8 prompt",
+      "Du lịch & khách sạn · 3 prompt",
+      "Kỹ thuật video ngắn / render · 1 prompt",
+      "Voiceover · 13 prompt"
+    ],
+    "industry_labels_vietnamese": [
+      "Ẩm thực / nhà hàng",
+      "Bán lẻ điện thoại thông minh",
+      "Bán lẻ đồ gia dụng điện tử",
+      "Bán lẻ phụ kiện điện thoại và thiết bị điện tử",
+      "Bất động sản",
+      "Bất động sản dự án",
+      "Bất động sản nhà ở",
+      "Cộng đồng / giáo dục / creator",
+      "Công nghệ / giáo dục",
+      "Creator / nội dung giáo dục hoặc giải trí",
+      "Dịch vụ địa phương / tư vấn",
+      "Du lịch — công ty lữ hành, đơn vị tổ chức tour",
+      "Du lịch / khách sạn",
+      "Du lịch / lưu trú",
+      "Du lịch trải nghiệm, hoạt động địa phương, tour văn hóa/ẩm thực/thủ công",
+      "Đa ngành; tùy chỉnh theo {{nganh}}.",
+      "Điện tử / công nghệ",
+      "F&B — nhà hàng, quán cà phê, món ăn và đồ uống",
+      "F&B / nhà hàng / đồ uống",
+      "Giáo dục / cộng đồng / nội dung xã hội",
+      "Giáo dục / khóa học",
+      "Giáo dục / nội dung chuyên môn / B2B",
+      "Giáo dục / sáng tạo nội dung",
+      "Giáo dục phổ thông, trường học",
+      "Giáo dục, gia sư, hỗ trợ học tập cá nhân",
+      "Giáo dục, trung tâm đào tạo, khóa học",
+      "Hậu kỳ, studio nội dung, video hướng dẫn, quảng cáo",
+      "Kênh video / giáo dục / B2B",
+      "Khách sạn, resort, homestay, cơ sở lưu trú",
+      "Làm đẹp / mỹ phẩm",
+      "Mẫu đa ngành",
+      "Mẹ và bé",
+      "Mẹ và bé; đồ dùng gia đình",
+      "Mẹ và bé; sản phẩm gia đình",
+      "Mọi ngành",
+      "Môi giới bất động sản",
+      "Mỹ phẩm — makeup",
+      "Mỹ phẩm — skincare",
+      "Mỹ phẩm — skincare và makeup / thương mại điện tử",
+      "Mỹ phẩm / chăm sóc cá nhân",
+      "Nhà hàng / quán cà phê",
+      "Podcast / truyền thông",
+      "Salon / spa / chăm sóc cá nhân",
+      "Sản phẩm, dịch vụ, hướng dẫn",
+      "Sản xuất hàng loạt video, khóa học, thương mại điện tử, nội dung nhiều ngôn ngữ",
+      "Sản xuất nội dung số; tùy biến cho {{nganh}}",
+      "Sản xuất video AI, quảng cáo, đào tạo, nội dung mạng xã hội",
+      "Sản xuất video hàng loạt",
+      "Series video, agency, nội dung du lịch",
+      "Sự kiện / webinar / khóa học",
+      "Thể thao / giải trí",
+      "Thời trang",
+      "Thời trang / bán lẻ quần áo",
+      "Thời trang / bán lẻ quần áo và phụ kiện",
+      "Thời trang / thương mại điện tử và cửa hàng thời trang",
+      "Thương mại điện tử / bán lẻ",
+      "Thương mại điện tử / đồ uống",
+      "video",
+      "Video giáo dục, thương hiệu, thương mại điện tử, truyền thông",
+      "Video ngắn / dựng và QC hậu kỳ",
+      "Video series / nhân vật nhất quán",
+      "Video series du lịch — Đồng nhất nhân vật",
+      "video-publishing-metadata",
+      "video-script",
+      "video-skills",
+      "video-writing",
+      "Video, quảng cáo, du lịch"
+    ],
+    "selected_prompt_id": "beauty-prompt-routine-skincare-gioi-thieu-mot-san-pham-trong-video-ngan",
+    "selected_prompt_name": "Routine skincare: giới thiệu một sản phẩm trong video ngắn",
+    "selected_prompt_group": "beauty",
+    "selected_prompt_industry": "Mỹ phẩm — skincare",
+    "search_by_content_token": {
+      "token": "thời_lượng_giây",
+      "found": true,
+      "count": 3
+    },
+    "filtered_result_count": 1,
+    "variable_count": 8,
+    "example_available": true,
+    "example_visible": true,
+    "selected_prompt_editor_sha256": "e609c3891702c38455ed30331ad8cae657ebbabd8156e6cb7a90a0583ce48602",
+    "insert_preserves_exact_text_and_newlines": {
+      "equal": true,
+      "has_newline": true,
+      "chars": 1839
+    },
+    "empty_state": {
+      "visible": true,
+      "message": "Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác hoặc xóa bớt bộ lọc.",
+      "results": 0
+    },
+    "skill_tab": {
+      "selected": "true",
+      "count": "18",
+      "cards": 18
+    },
+    "character_details": {
+      "title": "Tạo/cập nhật character sheet",
+      "special": "Đồng nhất nhân vật · tài nguyên Linh AnĐường dẫn gốc: references/linh-an-character-reference.pngMở khóa nhân vật chuẩn (nguyên văn)KHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.5 cảnh mẫu Linh An (5)Mở tập — bến sông bình minh · 00:00–00:08Ảnh: references/linh-an-character-reference.pngKHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.\n\nCHỈ DẪN CẢNH RIÊNG: Khung trung rộng bên sông Hội An lúc bình minh. Linh An nhìn máy quay, mỉm cười mở lời; sương mỏng, thuyền gỗ xa, ánh vàng dịu. Máy tiến chậm. Không chữ/phụ đề/logo.Phố cổ — quan sát kiến trúc · 00:08–00:16Ảnh: references/linh-an-character-reference.pngKHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.\n\nCHỈ DẪN CẢNH RIÊNG: Khung trung tracking ngang phố cổ. Linh An đi chậm, dừng bên tường vàng ngước nhìn mái ngói; người xa mờ không che cô. Nắng sớm dịu, máy êm, cảm xúc tò mò. Không chữ/logo.Chợ địa phương — trò chuyện · 00:16–00:24Ảnh: references/linh-an-character-reference.pngKHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.\n\nCHỈ DẪN CẢNH RIÊNG: Khung trung-cận quầy trái cây. Linh An lắng nghe người bán ngoài khung, gật đầu rồi cười; không ai che mặt. Ánh sáng mái chợ khuếch tán, máy ổn định; không chữ đọc được/phụ đề/logo.Bờ biển — gió chiều · 00:24–00:32Ảnh: references/linh-an-character-reference.pngKHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.\n\nCHỈ DẪN CẢNH RIÊNG: Khung toàn thân 3/4 ở bờ biển chiều. Linh An bước vài bước nhìn chân trời; gió nhẹ lay tóc, ba lô đủ hai quai. Dolly lùi, giữ màu tự nhiên. Không chữ/phụ đề/logo.Kết tập — nhìn lại hành trình · 00:32–00:40Ảnh: references/linh-an-character-reference.pngKHÓA CANONICAL — LINH AN, người dẫn chuyện du lịch Việt Nam, 29 tuổi (người trưởng thành). Mặt trái xoan hơi dài, gò má mềm, hàm thon, cằm nhỏ; mắt nâu hạt dẻ, mày cong nhẹ, mũi thẳng nhỏ, môi hồng đất; nốt ruồi nhỏ dưới đuôi mắt trái của nhân vật. Da vàng ấm sáng-trung bình. Tóc đen nâu sóng lơi đến giữa lưng, ngôi lệch trái nhân vật, mái dài ôm mặt. Dáng thanh mảnh khỏe, vai vừa, tỷ lệ tự nhiên, cao tương đối 1,65 m. Giữ nguyên mặt/tuổi/tóc/dáng/dấu hiệu.\nĐỒ KHÓA: sơ mi linen kem ngà tay dài xắn dưới khuỷu, quần teal đậm ống đứng, thắt lưng nâu, sneaker trắng ngà; bandana vàng cổ tay phải, đồng hồ tròn dây nâu trái, ba lô canvas xanh rêu hai quai, khuyên bạc hai tai. Không đổi/đảo bên/thêm/bỏ.\nSTYLE: phim tài liệu du lịch điện ảnh hiện thực, màu tự nhiên hơi ấm, da/vải chân thực, tương phản vừa; ánh sáng mềm giữ màu trung thực. Chỉ đổi hành động, biểu cảm, tư thế, địa điểm, thời tiết, máy quay. Dùng cùng reference nếu hỗ trợ; prompt/reference không bảo đảm giống tuyệt đối. Mỗi cảnh mô tả đủ, không nói ‘như trên’.\nNEGATIVE: không đổi mặt/tuổi/tóc/dáng/tỷ lệ/đồ/phụ kiện/màu/phong cách; không bản sao, trẻ hóa, méo, chi thừa, da nhựa, chữ/logo/phụ đề/watermark, không đảo dấu hiệu. Không tuyên bố công cụ bảo đảm khóa.\n\nCHỈ DẪN CẢNH RIÊNG: Khung trung tĩnh sân thượng chạng vạng. Linh An quay từ 3/4 về máy quay, kết lời chân thành, cười nhẹ; ánh xanh pha đèn vàng vẫn giữ màu da, push-in nhỏ rồi dừng. Không chữ/logo.",
+      "image_src": "/video-library/assets/linh-an-character-reference.png",
+      "image_alt": "Ảnh tham chiếu nhân vật Linh An trong thư viện GĐ3.5",
+      "image_loaded": true,
+      "scenes": 5,
+      "lock_visible": true
+    },
+    "lipsync_details": {
+      "timing_visible": true,
+      "durations": [
+        "5",
+        "10",
+        "15"
+      ],
+      "examples": [
+        true,
+        true,
+        true
+      ],
+      "table_rows": 5
+    },
+    "error_state": {
+      "message": "Không tải được thư viện prompt: Lỗi giả lập QA có kiểm soátThử tải lại",
+      "retry_visible": true
+    },
+    "mobile_labels": {
+      "heading": "Chọn prompt mẫu",
+      "groups": 17,
+      "tabs": 2
+    }
+  },
+  "credits": {
+    "heading": "Bản quyền & Nguồn tài nguyên",
+    "cards": 4,
+    "links": [
+      {
+        "text": "Đọc LICENSES.md",
+        "href": "/credits/licenses.md"
+      },
+      {
+        "text": "Đọc CREDITS.md",
+        "href": "/credits/credits.md"
+      }
+    ],
+    "loading_cleared": true,
+    "source_table_rows": 54,
+    "has_gd35_and_warning": true
+  },
+  "javascript_exceptions": [],
+  "console_errors": [],
+  "checklist": [
+    {
+      "item": "Nhãn tiếng Việt và đủ nhóm/prompt/skill",
+      "passed": true
+    },
+    {
+      "item": "Tìm kiếm nội dung, lọc nhóm/ngành, chọn/chèn và giữ xuống dòng",
+      "passed": true
+    },
+    {
+      "item": "Biến thực, ví dụ và tab skill",
+      "passed": true
+    },
+    {
+      "item": "Character lock, ảnh tham chiếu, 5 cảnh Linh An",
+      "passed": true
+    },
+    {
+      "item": "Lip-sync timing và ví dụ 5/10/15 giây",
+      "passed": true
+    },
+    {
+      "item": "Trạng thái loading/empty/error có thể thử lại",
+      "passed": true
+    },
+    {
+      "item": "Lời thoại lấy từ CSV, preview bắt buộc duyệt, Telegram trống",
+      "passed": true
+    },
+    {
+      "item": "Trang credits, links LICENSES/CREDITS và 54 nguồn",
+      "passed": true
+    }
+  ]
+}

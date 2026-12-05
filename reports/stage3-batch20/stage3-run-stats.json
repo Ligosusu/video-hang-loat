@@ -1,0 +1,51 @@
+{
+  "cpu_count": 6,
+  "available_ram_gb": 20.23,
+  "ram_reserve_gb": 2.0,
+  "ram_per_worker_gb": 1.5,
+  "ram_cap_workers": 12,
+  "requested_workers": 2,
+  "effective_workers": 2,
+  "tts_provider": "vieneu",
+  "tts_jobs": 10,
+  "tts_elapsed_seconds": 85.913,
+  "elapsed_seconds": 335.062,
+  "jobs": 20,
+  "rendered_jobs": 20,
+  "errors": [],
+  "queue_design": "sequential bounded batches -> VieNeu TTS -> Whisper alignment -> bounded ProcessPoolExecutor per batch; completed-batch callback runs before the next batch starts",
+  "batch_size": 10,
+  "batch_count": 2,
+  "batches": [
+    {
+      "batch_number": 1,
+      "batch_count": 2,
+      "batch_size": 10,
+      "start_index": 1,
+      "end_index": 10,
+      "overall_done_start": 0,
+      "overall_done_end": 10,
+      "success_count": 10,
+      "failure_count": 0,
+      "elapsed_seconds": 171.071,
+      "tts_elapsed_seconds": 44.031,
+      "effective_workers": 2,
+      "errors": []
+    },
+    {
+      "batch_number": 2,
+      "batch_count": 2,
+      "batch_size": 10,
+      "start_index": 11,
+      "end_index": 20,
+      "overall_done_start": 10,
+      "overall_done_end": 20,
+      "success_count": 10,
+      "failure_count": 0,
+      "elapsed_seconds": 163.78,
+      "tts_elapsed_seconds": 41.882,
+      "effective_workers": 2,
+      "errors": []
+    }
+  ]
+}

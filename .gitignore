@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.render-tmp/
+.venv/
+benchmarks/
+assets/demo/output/
+assets/demo/sample-verification.json
+reports/stage2-batch20/media/
+reports/stage2-batch20/videos/
+
+# Web UI runtime and private user uploads/exports
+.venv/
+.local/
+.video-hang-loat-data/
+.env
+.env.*
+!.env.example
+
+# Stage 3 QA media is reproducible from the report and retained locally, not in source ZIP
+reports/stage3-batch20/videos/
+reports/stage3-batch20/media/

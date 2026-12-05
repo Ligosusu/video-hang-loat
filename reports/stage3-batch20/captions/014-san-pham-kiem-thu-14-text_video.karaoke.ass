@@ -1,0 +1,24 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Roboto,43,&H00FFFFFF&,&H004FD5FF&,&H00111111&,&H88000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,125,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.87,0:00:01.09,Karaoke,,0,0,0,,{\kf22}{\1c&H004FD5FF&\b1}Mẹ{\rKaraoke} 20 video, mô tả dòng 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:01.09,0:00:01.53,Karaoke,,0,0,0,,Mẹ {\kf44}{\1c&H004FD5FF&\b1}20{\rKaraoke} video, mô tả dòng 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:01.53,0:00:02.02,Karaoke,,0,0,0,,Mẹ 20 {\kf49}{\1c&H004FD5FF&\b1}video,{\rKaraoke} mô tả dòng 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:02.11,0:00:02.12,Karaoke,,0,0,0,,Mẹ 20 video, {\kf1}{\1c&H004FD5FF&\b1}mô{\rKaraoke} tả dòng 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:02.32,0:00:02.54,Karaoke,,0,0,0,,Mẹ 20 video, mô {\kf22}{\1c&H004FD5FF&\b1}tả{\rKaraoke} dòng 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:02.54,0:00:02.89,Karaoke,,0,0,0,,Mẹ 20 video, mô tả {\kf35}{\1c&H004FD5FF&\b1}dòng{\rKaraoke} 14, lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:02.89,0:00:03.35,Karaoke,,0,0,0,,Mẹ 20 video, mô tả dòng {\kf46}{\1c&H004FD5FF&\b1}14,{\rKaraoke} lồng\Ntiếng tiếng Việt
+Dialogue: 0,0:00:03.49,0:00:03.90,Karaoke,,0,0,0,,Mẹ 20 video, mô tả dòng 14, {\kf41}{\1c&H004FD5FF&\b1}lồng{\rKaraoke}\Ntiếng tiếng Việt
+Dialogue: 0,0:00:03.90,0:00:04.38,Karaoke,,0,0,0,,Mẹ 20 video, mô tả dòng 14, lồng\N{\kf48}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke} tiếng Việt
+Dialogue: 0,0:00:04.54,0:00:04.90,Karaoke,,0,0,0,,Mẹ 20 video, mô tả dòng 14, lồng\Ntiếng {\kf36}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke} Việt
+Dialogue: 0,0:00:04.90,0:00:05.30,Karaoke,,0,0,0,,Mẹ 20 video, mô tả dòng 14, lồng\Ntiếng tiếng {\kf40}{\1c&H004FD5FF&\b1}Việt{\rKaraoke}

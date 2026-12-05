@@ -1,0 +1,51 @@
+{
+  "title": "Quy trình sản xuất video ngắn bằng FFmpeg",
+  "source_name": "ffmpeg-skill — kajisho5",
+  "source_url": "https://github.com/kajisho5/ffmpeg-skill",
+  "license_url": "https://github.com/kajisho5/ffmpeg-skill/blob/main/LICENSE",
+  "license_name": "MIT License",
+  "parts_used": "README.md; docs/use-cases/vertical-short.md; docs/use-cases/platforms.md; LICENSE (đã đọc nội dung thực tế). Ý tưởng khảo sát, tái định khung, phụ đề/âm thanh, xuất theo đích và rà soát.",
+  "license_verified": true,
+  "destination": "presets/ffmpeg-shortform-production",
+  "distilled_json": {
+    "id": "ffmpeg-shortform-production",
+    "title": "Quy trình sản xuất video ngắn bằng FFmpeg",
+    "kind": "workflow",
+    "workflow": [
+      "Khảo sát metadata/nội dung nguồn; giữ nguyên tệp gốc và tạo vùng làm việc riêng.",
+      "Lập danh sách đoạn cần giữ, thứ tự, thời lượng mục tiêu và ý chính; rà điểm cắt theo lời nói.",
+      "Chọn định dạng giao; tái định khung để giữ chủ thể/chữ, dùng pad/bố cục khác nếu crop làm mất thông tin.",
+      "Hiệu đính/căn thời gian phụ đề, đặt trong vùng an toàn và cân âm thanh.",
+      "Xuất bản giao riêng theo từng hồ sơ nền tảng từ bản dựng đã duyệt.",
+      "Kiểm tra metadata, hình, tiếng, yêu cầu giao; sau sửa, kiểm tra lại tệp cuối."
+    ],
+    "parameters": {
+      "SOURCE": "Tệp nguồn, không ghi đè.",
+      "SEGMENTS": "Các khoảng giữ lại và thứ tự.",
+      "TARGET_DURATION": "Thời lượng mục tiêu tính bằng giây.",
+      "FRAME": "Tỉ lệ và độ phân giải theo hồ sơ giao.",
+      "REFRAME_MODE": "crop | pad | multi-region; chọn sau khi xem chủ thể.",
+      "CAPTIONS": "Nguồn, ngôn ngữ, kiểu chữ, vị trí, vùng an toàn.",
+      "AUDIO": "Mục tiêu độ lớn, trần đỉnh, âm thanh và nhạc nền.",
+      "DELIVERY_PROFILE": "Đích cùng yêu cầu codec, fps, thời lượng, dung lượng hiện hành.",
+      "OUTPUT_DIR": "Thư mục đầu ra riêng.",
+      "OUTPUT_NAME": "Tên phân biệt từng biến thể."
+    },
+    "checks": [
+      "Nguồn đọc được; không ghi đè nguồn.",
+      "Độ dài, kích thước, tỉ lệ, fps và codec khớp hồ sơ.",
+      "Điểm cắt không cụt lời hoặc mất ngữ cảnh.",
+      "Chủ thể/chữ quan trọng còn trong khung.",
+      "Phụ đề đúng, đồng bộ và không bị giao diện che.",
+      "Lời rõ, không méo; nhạc không lấn lời.",
+      "Đã xem/nghe tệp giao sau lần xuất cuối và kiểm tra yêu cầu cập nhật."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng và cấu trúc workflow; không sao chép code, câu chữ, hình, font, nhạc, clip hoặc asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/kajisho5/ffmpeg-skill",
+    "license_url": "https://github.com/kajisho5/ffmpeg-skill/blob/main/LICENSE",
+    "license_name": "MIT License",
+    "parts_used": "README.md; docs/use-cases/vertical-short.md; docs/use-cases/platforms.md; LICENSE (đã đọc nội dung thực tế). Ý tưởng khảo sát, tái định khung, phụ đề/âm thanh, xuất theo đích và rà soát."
+  }
+}

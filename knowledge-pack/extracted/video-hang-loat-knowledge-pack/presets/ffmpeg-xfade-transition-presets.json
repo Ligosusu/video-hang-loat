@@ -1,0 +1,52 @@
+{
+  "title": "Preset chuyển cảnh xfade cho chuỗi video",
+  "source_name": "Video Concatenation Library — Rick Korsten",
+  "source_url": "https://github.com/Rickkorsten/ffmpeg-transitions",
+  "license_url": "https://github.com/Rickkorsten/ffmpeg-transitions/blob/main/LICENSE",
+  "license_name": "MIT",
+  "parts_used": "README.md (mục tiêu xfade/cấu hình chuyển tiếp); src/index.ts chỉ đọc để xác nhận quy trình; LICENSE và metadata repo main để xác minh MIT.",
+  "license_verified": true,
+  "destination": "presets/ffmpeg-xfade-transition-presets",
+  "distilled_json": {
+    "id": "ffmpeg-xfade-transition-presets",
+    "title": "Preset chuyển cảnh xfade cho chuỗi video",
+    "kind": "workflow_preset",
+    "workflow": [
+      "Kiểm tra clip có thứ tự, ít nhất hai clip, lấy thời lượng.",
+      "Tạo N-1 cấu hình chuyển tiếp dùng chung hoặc riêng từng ranh giới.",
+      "Chuẩn hóa video và xác định chính sách audio/clip thiếu audio.",
+      "Tính offset O_j = tổng(L_1..L_j) − tổng(D_1..D_j); tạo bước xfade và tùy chọn audio crossfade.",
+      "Nối tuần tự các clip, mã hóa theo profile.",
+      "Probe/phát thử kết quả; kiểm tra hình, tiếng, thời lượng và điểm nối."
+    ],
+    "parameters": {
+      "clips": "Mảng đường dẫn theo thứ tự.",
+      "presetMode": {
+        "enum": [
+          "shared",
+          "per_boundary"
+        ],
+        "default": "shared"
+      },
+      "transitions": "N-1 object: hiệu ứng được FFmpeg đích hỗ trợ và durationSec dương.",
+      "videoProfile": "frameSize, frameRate, timeBase, pixelFormat, codec.",
+      "audioProfile": "enabled, missingAudioPolicy, sampleRate, channelLayout, codec.",
+      "outputPath": "Đích xuất.",
+      "qualityProfile": "Chất lượng và tốc độ mã hóa."
+    },
+    "checks": [
+      "N ≥ 2; đầu vào đọc được, thời lượng xác định.",
+      "Số transition bằng N−1; duration dương và ngắn hơn hai clip kề.",
+      "Hiệu ứng có hỗ trợ; offset không âm, timeline hợp lệ.",
+      "Luồng tương thích; audio thiếu/lệch tuân chính sách.",
+      "Output probe thành công, phát được và không lỗi rõ."
+    ],
+    "usage_note": "Chỉ chưng cất ý tưởng/cấu trúc chức năng; không sao chép code, câu chữ, hình, font, nhạc, clip hay asset."
+  },
+  "provenance": {
+    "source_url": "https://github.com/Rickkorsten/ffmpeg-transitions",
+    "license_url": "https://github.com/Rickkorsten/ffmpeg-transitions/blob/main/LICENSE",
+    "license_name": "MIT",
+    "parts_used": "README.md (mục tiêu xfade/cấu hình chuyển tiếp); src/index.ts chỉ đọc để xác nhận quy trình; LICENSE và metadata repo main để xác minh MIT."
+  }
+}

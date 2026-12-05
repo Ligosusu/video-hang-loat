@@ -1,0 +1,30 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Roboto,43,&H00FFFFFF&,&H004FD5FF&,&H00111111&,&H88000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,125,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.85,0:00:01.04,Karaoke,,0,0,0,,{\kf19}{\1c&H004FD5FF&\b1}Sản{\rKaraoke} phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:01.04,0:00:01.32,Karaoke,,0,0,0,,Sản {\kf28}{\1c&H004FD5FF&\b1}phẩm{\rKaraoke} kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:01.34,0:00:01.59,Karaoke,,0,0,0,,Sản phẩm {\kf25}{\1c&H004FD5FF&\b1}kiểm{\rKaraoke} thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:01.60,0:00:01.84,Karaoke,,0,0,0,,Sản phẩm kiểm {\kf24}{\1c&H004FD5FF&\b1}thử{\rKaraoke} 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:01.84,0:00:02.27,Karaoke,,0,0,0,,Sản phẩm kiểm thử {\kf43}{\1c&H004FD5FF&\b1}13.{\rKaraoke} Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:02.27,0:00:02.46,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. {\kf19}{\1c&H004FD5FF&\b1}Mẻ{\rKaraoke} hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:02.46,0:00:02.60,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ {\kf14}{\1c&H004FD5FF&\b1}hai{\rKaraoke} mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:02.60,0:00:02.87,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai {\kf27}{\1c&H004FD5FF&\b1}mươi{\rKaraoke}\Nvideo, mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:02.87,0:00:03.14,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\N{\kf27}{\1c&H004FD5FF&\b1}video,{\rKaraoke} mô tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:03.23,0:00:03.35,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, {\kf12}{\1c&H004FD5FF&\b1}mô{\rKaraoke} tả dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:03.35,0:00:03.54,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô {\kf19}{\1c&H004FD5FF&\b1}tả{\rKaraoke} dòng 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:03.54,0:00:03.77,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả {\kf23}{\1c&H004FD5FF&\b1}dòng{\rKaraoke} 13, lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:03.77,0:00:04.31,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng {\kf54}{\1c&H004FD5FF&\b1}13,{\rKaraoke} lồng tiếng tiếng\NViệt
+Dialogue: 0,0:00:04.31,0:00:04.52,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, {\kf21}{\1c&H004FD5FF&\b1}lồng{\rKaraoke} tiếng tiếng\NViệt
+Dialogue: 0,0:00:04.52,0:00:04.77,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng {\kf25}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke} tiếng\NViệt
+Dialogue: 0,0:00:04.77,0:00:05.02,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng {\kf25}{\1c&H004FD5FF&\b1}tiếng{\rKaraoke}\NViệt
+Dialogue: 0,0:00:05.02,0:00:05.27,Karaoke,,0,0,0,,Sản phẩm kiểm thử 13. Mẻ hai mươi\Nvideo, mô tả dòng 13, lồng tiếng tiếng\N{\kf25}{\1c&H004FD5FF&\b1}Việt{\rKaraoke}

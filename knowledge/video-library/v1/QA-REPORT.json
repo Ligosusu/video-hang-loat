@@ -1,0 +1,88 @@
+{
+  "qa_job": "37489d3cf5cd",
+  "qa_groups": 16,
+  "prompt_count": 85,
+  "skill_checklist_count": 18,
+  "accepted_items": 103,
+  "prompt_revised_items": 16,
+  "skill_revised_items": 18,
+  "revised_items": 34,
+  "prompt_revision_rounds": 16,
+  "skill_revision_rounds": 18,
+  "revision_rounds": 34,
+  "prompt_counts_by_group": {
+    "beauty": 3,
+    "captions": 4,
+    "character": 9,
+    "cta": 10,
+    "education": 3,
+    "electronics": 3,
+    "fashion": 3,
+    "fnb": 3,
+    "hooks": 12,
+    "lipsync": 4,
+    "mother-baby": 3,
+    "real-estate": 3,
+    "thumbnail": 8,
+    "travel-hotel": 3,
+    "video-skills": 1,
+    "voiceover": 13
+  },
+  "skill_counts_by_group": {
+    "beauty": 2,
+    "captions": 1,
+    "character": 3,
+    "cta": 1,
+    "education": 1,
+    "electronics": 1,
+    "fashion": 1,
+    "fnb": 1,
+    "hooks": 1,
+    "lipsync": 3,
+    "mother-baby": 0,
+    "real-estate": 1,
+    "thumbnail": 0,
+    "travel-hotel": 1,
+    "video-skills": 1,
+    "voiceover": 0
+  },
+  "source_occurrences": 55,
+  "unique_sources": 54,
+  "character": {
+    "prompts": 9,
+    "skills": 3,
+    "scene_examples": 5,
+    "canonical_lock_exact_matches": 5,
+    "reference_image": "references/linh-an-character-reference.png"
+  },
+  "lipsync": {
+    "prompts": 4,
+    "skills": 3,
+    "timed_examples": [
+      {
+        "seconds": 5,
+        "syllables": 14,
+        "spoken": 3.5,
+        "pause": 1.5,
+        "sum": 5.0
+      },
+      {
+        "seconds": 10,
+        "syllables": 32,
+        "spoken": 7.11,
+        "pause": 2.89,
+        "sum": 10.0
+      },
+      {
+        "seconds": 15,
+        "syllables": 59,
+        "spoken": 12.83,
+        "pause": 2.17,
+        "sum": 15.0
+      }
+    ]
+  },
+  "all_items_classified": "tự viết mới theo ý tưởng",
+  "verbatim_reused_items": 0,
+  "failed_items": 0
+}

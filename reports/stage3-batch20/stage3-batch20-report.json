@@ -1,0 +1,4647 @@
+{
+  "stage": 3,
+  "batch_size": 10,
+  "batch_count": 2,
+  "preset": "standard",
+  "preset_label": "Chuẩn",
+  "requested_workers": 2,
+  "success": 20,
+  "failed": 0,
+  "started_utc": "2026-12-05T16:07:41Z",
+  "finished_utc": "2026-12-05T16:13:24Z",
+  "elapsed_seconds": 335.062,
+  "fps": 30,
+  "machine": {
+    "cpu_count": 6,
+    "available_ram_gb": 21.06,
+    "ram_reserve_gb": 2.0,
+    "ram_per_worker_gb": 1.5,
+    "ram_cap_workers": 12
+  },
+  "profile": {
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_lufs_target": -15.0,
+    "audio_lufs_tolerance": [
+      -16.0,
+      -14.0
+    ]
+  },
+  "whisper": {
+    "version": "v1.9.0",
+    "model": "small",
+    "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+    "method": "whisper.cpp JSON word offsets from actual TTS WAV; prompt supplies only the known TTS script as vocabulary context; no character-duration estimates"
+  },
+  "timing_drift_definition": "Mean/max absolute error over each word's start and end boundaries between parsed ASS Dialogue timestamps (centisecond precision) and whisper.cpp word offsets (seconds), shifted by actual intro duration.",
+  "verification_method": {
+    "video_streams": "ffprobe JSON: exactly two streams, one H.264 video plus one AAC audio; dimensions read from final MP4",
+    "loudness_rendering": "Two-pass loudnorm workflow: measure the AAC delivery file, apply those measurements in a correction AAC re-encode, then re-measure the output; repeat correction encoding only if still outside tolerance",
+    "loudness_primary": "FFmpeg loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json; report input_i measured on final AAC stream",
+    "loudness_cross_check": "FFmpeg ebur128 integrated loudness on the same final AAC stream; retained per video in ffprobe measurement object",
+    "subtitles": "Parse each final ASS Dialogue start/end and compare with per-word whisper.cpp JSON offsets, adding measured intro offset; report mean/max absolute boundary error in milliseconds",
+    "early_batch_zip": "FastAPI TestClient HTTP GET while overall job is running and batch 2 is queued; ZIP-ready UTC comes from backend immediately after archive creation; HTTP response fully read before batch-2 start event"
+  },
+  "subtitle_timing": {
+    "mean_absolute_boundary_drift_ms": 0.0,
+    "max_absolute_boundary_drift_ms": 0.0,
+    "mean_lufs": -15.082,
+    "min_lufs": -15.8,
+    "max_lufs": -14.69
+  },
+  "tts": {
+    "provider": "VieNeu-TTS v3 Turbo",
+    "voice": "Minh Quân",
+    "tts_seconds": 85.913
+  },
+  "elapsed_components": {
+    "tts_alignment_render_and_zip_seconds": 335.062,
+    "effective_workers": 2
+  },
+  "early_batch_download": {
+    "endpoint": "GET /api/jobs/77ac5ab02e674000911b5c426bc2cc91/batches/1/zip",
+    "http_status": 200,
+    "overall_job_status_at_download": "running",
+    "batch_1_status_at_download": "completed",
+    "batch_2_status_at_download": "queued",
+    "batch_1_zip_ready_at_utc": "2026-12-05T16:10:32.202379Z",
+    "download_finished_at_utc": "2026-12-05T16:10:32.237376Z",
+    "batch_2_started_at_utc": "2026-12-05T16:10:32.238625Z",
+    "zip_video_count": 10,
+    "zip_entries": [
+      "001-san-pham-kiem-thu-01-text_video.mp4",
+      "002-san-pham-kiem-thu-02-text_video.mp4",
+      "003-san-pham-kiem-thu-03-text_video.mp4",
+      "004-san-pham-kiem-thu-04-text_video.mp4",
+      "005-san-pham-kiem-thu-05-text_video.mp4",
+      "006-san-pham-kiem-thu-06-text_video.mp4",
+      "007-san-pham-kiem-thu-07-text_video.mp4",
+      "008-san-pham-kiem-thu-08-text_video.mp4",
+      "009-san-pham-kiem-thu-09-text_video.mp4",
+      "010-san-pham-kiem-thu-10-text_video.mp4"
+    ],
+    "download_bytes": 1831935,
+    "downloaded_zip_sha256": "ed12b09372705d990df5ecc304ec418a5dcca2bd6977dcd5f65478f8f39edfe2",
+    "completed_before_batch_2_started": true
+  },
+  "batches": [
+    {
+      "batch_number": 1,
+      "batch_size": 10,
+      "start_index": 1,
+      "end_index": 10,
+      "success_count": 10,
+      "failure_count": 0,
+      "effective_workers": 2,
+      "render_tts_whisper_seconds": 171.071,
+      "tts_seconds": 44.031,
+      "zip_seconds": 0.076,
+      "elapsed_including_zip_seconds": 171.147,
+      "zip_ready": true,
+      "zip_video_count": 10,
+      "started_at_utc": "2026-12-05T16:07:41.048704Z",
+      "finished_at_utc": "2026-12-05T16:10:32.202379Z",
+      "zip_ready_at_utc": "2026-12-05T16:10:32.202379Z"
+    },
+    {
+      "batch_number": 2,
+      "batch_size": 10,
+      "start_index": 11,
+      "end_index": 20,
+      "success_count": 10,
+      "failure_count": 0,
+      "effective_workers": 2,
+      "render_tts_whisper_seconds": 163.78,
+      "tts_seconds": 41.882,
+      "zip_seconds": 0.076,
+      "elapsed_including_zip_seconds": 163.856,
+      "zip_ready": true,
+      "zip_video_count": 10,
+      "started_at_utc": "2026-12-05T16:10:32.239171Z",
+      "finished_at_utc": "2026-12-05T16:13:16.099459Z",
+      "zip_ready_at_utc": "2026-12-05T16:13:16.099459Z"
+    }
+  ],
+  "ui_business_checklist": [
+    {
+      "item": "Tiếng Việt, điều hướng và chọn mẫu",
+      "passed": true,
+      "evidence": "Chromium: nhãn được render là Thẻ sản phẩm (không lộ product_card); bốn route /, /intro, /guide, /credits HTTP 200 với lang=vi; tiêu đề credits khớp yêu cầu."
+    },
+    {
+      "item": "Responsive desktop và mobile",
+      "passed": true,
+      "evidence": "Đo DOM Chromium tại studio 1440px, mobile 390px/320px và credits mobile 390px: không tràn ngang hoặc phần tử vượt rìa; ảnh studio-mobile.png và credits-mobile.png lưu kèm."
+    },
+    {
+      "item": "Nạp file, empty/loading, giới hạn và lỗi",
+      "passed": true,
+      "evidence": "Chromium: 4 giới hạn file hiển thị sau catalog, trạng thái chưa chọn/tải danh mục có nội dung; bấm preview khi thiếu CSV báo lỗi tiếng Việt cụ thể. Unit test xác nhận file vượt hạn bị HTTP 413 và xóa file tạm."
+    },
+    {
+      "item": "Chọn mẫu và thiết lập batch",
+      "passed": true,
+      "evidence": "Catalog/API và giao diện Chromium: Nhẹ/Chuẩn/Tối đa cùng ô tùy chỉnh; nhãn mẫu bằng tiếng Việt; cấu hình lưu localStorage; ETA tính theo số dòng CSV và luồng."
+    },
+    {
+      "item": "Preview và duyệt bắt buộc",
+      "passed": true,
+      "evidence": "Chromium: preview rỗng hiển thị, checkbox duyệt chỉ xuất hiện sau render và nút chạy mẻ bị khóa mặc định; regression test buộc backend ghi nhận approval."
+    },
+    {
+      "item": "Tiến độ, empty/loading và lỗi theo video",
+      "passed": true,
+      "evidence": "DOM có placeholder khởi tạo, progressbar, danh sách từng batch/video và role=alert; TestClient xác minh job/batch trạng thái running/queued cùng trường lỗi."
+    },
+    {
+      "item": "Tải từng video và ZIP batch sớm",
+      "passed": true,
+      "evidence": "Frontend chỉ hiện link khi có download_url/zip_url; regression TestClient và QA 20 video gọi endpoint thật, kiểm HTTP 200 cùng đủ 10 MP4 khi job running và batch 2 queued."
+    },
+    {
+      "item": "Telegram trống và kiểm tra đủ cặp",
+      "passed": true,
+      "evidence": "Chromium: Bot Token/Chat ID trống; thông báo yêu cầu điền cả hai hoặc để trống cả hai; không ghi Telegram vào localStorage/DB; ảnh preview-telegram-mobile.png lưu kèm."
+    },
+    {
+      "item": "Bản quyền & Nguồn tài nguyên công khai",
+      "passed": true,
+      "evidence": "Trang /credits tải động 4 nguồn từ LICENSES.md, CREDITS.md của ứng dụng và knowledge-pack; API trả đủ nguồn; Chromium desktop/mobile không tràn ngang."
+    }
+  ],
+  "source_csv": "reports/stage2-batch20/products-20.csv",
+  "videos": [
+    {
+      "index": 1,
+      "title": "Sản phẩm kiểm thử 01",
+      "file": "001-san-pham-kiem-thu-01-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/001-san-pham-kiem-thu-01-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.69,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.69",
+          "input_tp": "-1.50",
+          "input_lra": "1.00",
+          "input_thresh": "-25.05",
+          "output_i": "-14.78",
+          "output_tp": "-1.63",
+          "output_lra": "0.90",
+          "output_thresh": "-25.37",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.22"
+        },
+        "ebur128_integrated_lufs": -14.8
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.64,
+        "transcript": "Sản phẩm kiếm thử 01. Mẻ 20 video, mô tả dòng 01, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.64,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.03,
+          "whisper_end_s": 0.16,
+          "ass_start_s": 0.83,
+          "ass_end_s": 0.96,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.16,
+          "whisper_end_s": 0.33,
+          "ass_start_s": 0.96,
+          "ass_end_s": 1.13,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiếm",
+          "whisper_start_s": 0.4,
+          "whisper_end_s": 0.56,
+          "ass_start_s": 1.2,
+          "ass_end_s": 1.36,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.56,
+          "whisper_end_s": 0.66,
+          "ass_start_s": 1.36,
+          "ass_end_s": 1.46,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "01.",
+          "whisper_start_s": 0.74,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.54,
+          "ass_end_s": 1.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.25,
+          "whisper_end_s": 1.44,
+          "ass_start_s": 2.05,
+          "ass_end_s": 2.24,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.44,
+          "whisper_end_s": 1.83,
+          "ass_start_s": 2.24,
+          "ass_end_s": 2.63,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 1.83,
+          "whisper_end_s": 2.22,
+          "ass_start_s": 2.63,
+          "ass_end_s": 3.02,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.34,
+          "whisper_end_s": 2.47,
+          "ass_start_s": 3.14,
+          "ass_end_s": 3.27,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.47,
+          "whisper_end_s": 2.72,
+          "ass_start_s": 3.27,
+          "ass_end_s": 3.52,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 2.72,
+          "whisper_end_s": 3.04,
+          "ass_start_s": 3.52,
+          "ass_end_s": 3.84,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "01,",
+          "whisper_start_s": 3.04,
+          "whisper_end_s": 3.58,
+          "ass_start_s": 3.84,
+          "ass_end_s": 4.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.62,
+          "whisper_end_s": 3.82,
+          "ass_start_s": 4.42,
+          "ass_end_s": 4.62,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 4.07,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.14,
+          "whisper_end_s": 4.38,
+          "ass_start_s": 4.94,
+          "ass_end_s": 5.18,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.38,
+          "whisper_end_s": 4.63,
+          "ass_start_s": 5.18,
+          "ass_end_s": 5.43,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/001-san-pham-kiem-thu-01-text_video.karaoke.ass",
+        "timings": "timings/001-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 2,
+      "title": "Sản phẩm kiểm thử 02",
+      "file": "002-san-pham-kiem-thu-02-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/002-san-pham-kiem-thu-02-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.19,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.19",
+          "input_tp": "-1.43",
+          "input_lra": "1.90",
+          "input_thresh": "-25.79",
+          "output_i": "-14.89",
+          "output_tp": "-1.50",
+          "output_lra": "1.10",
+          "output_thresh": "-25.70",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.11"
+        },
+        "ebur128_integrated_lufs": -14.8
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.56,
+        "transcript": "Sản phẩm kiệm từ 02, mẻ 20 video mốt tả dòng 02 lồng tính tính Việt.",
+        "encoding_retry": "rerun_without_prompt",
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small; retry without --prompt after invalid UTF-8"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.56,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.25,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.05,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.25,
+          "whisper_end_s": 0.55,
+          "ass_start_s": 1.05,
+          "ass_end_s": 1.35,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiệm",
+          "whisper_start_s": 0.55,
+          "whisper_end_s": 0.85,
+          "ass_start_s": 1.35,
+          "ass_end_s": 1.65,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "từ",
+          "whisper_start_s": 0.85,
+          "whisper_end_s": 1.06,
+          "ass_start_s": 1.65,
+          "ass_end_s": 1.86,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 5,
+          "word": "02,",
+          "whisper_start_s": 1.06,
+          "whisper_end_s": 1.52,
+          "ass_start_s": 1.86,
+          "ass_end_s": 2.32,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 1.57,
+          "whisper_end_s": 1.74,
+          "ass_start_s": 2.37,
+          "ass_end_s": 2.54,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.74,
+          "whisper_end_s": 2.08,
+          "ass_start_s": 2.54,
+          "ass_end_s": 2.88,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video",
+          "whisper_start_s": 2.09,
+          "whisper_end_s": 2.38,
+          "ass_start_s": 2.89,
+          "ass_end_s": 3.18,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mốt",
+          "whisper_start_s": 2.38,
+          "whisper_end_s": 2.65,
+          "ass_start_s": 3.18,
+          "ass_end_s": 3.45,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.71,
+          "whisper_end_s": 2.88,
+          "ass_start_s": 3.51,
+          "ass_end_s": 3.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 2.88,
+          "whisper_end_s": 3.16,
+          "ass_start_s": 3.68,
+          "ass_end_s": 3.96,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "02",
+          "whisper_start_s": 3.16,
+          "whisper_end_s": 3.57,
+          "ass_start_s": 3.96,
+          "ass_end_s": 4.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.63,
+          "whisper_end_s": 3.82,
+          "ass_start_s": 4.43,
+          "ass_end_s": 4.62,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tính",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 3.93,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.73,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tính",
+          "whisper_start_s": 4.0,
+          "whisper_end_s": 4.18,
+          "ass_start_s": 4.8,
+          "ass_end_s": 4.98,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt.",
+          "whisper_start_s": 4.18,
+          "whisper_end_s": 4.55,
+          "ass_start_s": 4.98,
+          "ass_end_s": 5.35,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/002-san-pham-kiem-thu-02-text_video.karaoke.ass",
+        "timings": "timings/002-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 3,
+      "title": "Sản phẩm kiểm thử 03",
+      "file": "003-san-pham-kiem-thu-03-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/003-san-pham-kiem-thu-03-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.1,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.8,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.80",
+          "input_tp": "-1.27",
+          "input_lra": "2.30",
+          "input_thresh": "-26.27",
+          "output_i": "-15.13",
+          "output_tp": "-1.50",
+          "output_lra": "2.50",
+          "output_thresh": "-25.91",
+          "normalization_type": "dynamic",
+          "target_offset": "0.13"
+        },
+        "ebur128_integrated_lufs": -15.2
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.8,
+        "transcript": "Sản phẩm kiểm thử 03, mẻ hai mươi video, mô tả dòng 03, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.8,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.28,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.08,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.35,
+          "whisper_end_s": 0.77,
+          "ass_start_s": 1.15,
+          "ass_end_s": 1.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.77,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.57,
+          "ass_end_s": 1.99,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.19,
+          "whisper_end_s": 1.35,
+          "ass_start_s": 1.99,
+          "ass_end_s": 2.15,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 5,
+          "word": "03,",
+          "whisper_start_s": 1.65,
+          "whisper_end_s": 2.07,
+          "ass_start_s": 2.45,
+          "ass_end_s": 2.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 2.07,
+          "whisper_end_s": 2.21,
+          "ass_start_s": 2.87,
+          "ass_end_s": 3.01,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 2.21,
+          "whisper_end_s": 2.28,
+          "ass_start_s": 3.01,
+          "ass_end_s": 3.08,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 2.35,
+          "whisper_end_s": 2.52,
+          "ass_start_s": 3.15,
+          "ass_end_s": 3.32,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.52,
+          "whisper_end_s": 2.83,
+          "ass_start_s": 3.32,
+          "ass_end_s": 3.63,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.83,
+          "whisper_end_s": 2.94,
+          "ass_start_s": 3.63,
+          "ass_end_s": 3.74,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 3.0,
+          "whisper_end_s": 3.13,
+          "ass_start_s": 3.8,
+          "ass_end_s": 3.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.14,
+          "whisper_end_s": 3.29,
+          "ass_start_s": 3.94,
+          "ass_end_s": 4.09,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "03,",
+          "whisper_start_s": 3.37,
+          "whisper_end_s": 3.79,
+          "ass_start_s": 4.17,
+          "ass_end_s": 4.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 4.0,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.0,
+          "whisper_end_s": 4.25,
+          "ass_start_s": 4.8,
+          "ass_end_s": 5.05,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.25,
+          "whisper_end_s": 4.5,
+          "ass_start_s": 5.05,
+          "ass_end_s": 5.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.5,
+          "whisper_end_s": 4.76,
+          "ass_start_s": 5.3,
+          "ass_end_s": 5.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/003-san-pham-kiem-thu-03-text_video.karaoke.ass",
+        "timings": "timings/003-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 4,
+      "title": "Sản phẩm kiểm thử 04",
+      "file": "004-san-pham-kiem-thu-04-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/004-san-pham-kiem-thu-04-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.01,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.91,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.91",
+          "input_tp": "-1.67",
+          "input_lra": "2.20",
+          "input_thresh": "-25.33",
+          "output_i": "-14.20",
+          "output_tp": "-1.50",
+          "output_lra": "1.90",
+          "output_thresh": "-24.90",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.80"
+        },
+        "ebur128_integrated_lufs": -15.0
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.96,
+        "transcript": "Sản phẩm kiểm thử 04. Mẻ hai momnia video, mô tả dòng 04, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.96,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.06,
+          "whisper_end_s": 0.3,
+          "ass_start_s": 0.86,
+          "ass_end_s": 1.1,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.35,
+          "whisper_end_s": 0.76,
+          "ass_start_s": 1.15,
+          "ass_end_s": 1.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.82,
+          "whisper_end_s": 1.17,
+          "ass_start_s": 1.62,
+          "ass_end_s": 1.97,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.33,
+          "whisper_end_s": 1.54,
+          "ass_start_s": 2.13,
+          "ass_end_s": 2.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "04.",
+          "whisper_start_s": 1.62,
+          "whisper_end_s": 2.06,
+          "ass_start_s": 2.42,
+          "ass_end_s": 2.86,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 2.07,
+          "whisper_end_s": 2.16,
+          "ass_start_s": 2.87,
+          "ass_end_s": 2.96,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 2.16,
+          "whisper_end_s": 2.23,
+          "ass_start_s": 2.96,
+          "ass_end_s": 3.03,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 8,
+          "word": "momnia",
+          "whisper_start_s": 2.23,
+          "whisper_end_s": 2.36,
+          "ass_start_s": 3.03,
+          "ass_end_s": 3.16,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.36,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 3.16,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.58,
+          "whisper_end_s": 2.72,
+          "ass_start_s": 3.38,
+          "ass_end_s": 3.52,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.79,
+          "whisper_end_s": 2.96,
+          "ass_start_s": 3.59,
+          "ass_end_s": 3.76,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.11,
+          "whisper_end_s": 3.42,
+          "ass_start_s": 3.91,
+          "ass_end_s": 4.22,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "04,",
+          "whisper_start_s": 3.42,
+          "whisper_end_s": 3.95,
+          "ass_start_s": 4.22,
+          "ass_end_s": 4.75,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.98,
+          "whisper_end_s": 4.16,
+          "ass_start_s": 4.78,
+          "ass_end_s": 4.96,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.16,
+          "whisper_end_s": 4.39,
+          "ass_start_s": 4.96,
+          "ass_end_s": 5.19,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.44,
+          "whisper_end_s": 4.66,
+          "ass_start_s": 5.24,
+          "ass_end_s": 5.46,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.66,
+          "whisper_end_s": 4.85,
+          "ass_start_s": 5.46,
+          "ass_end_s": 5.65,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/004-san-pham-kiem-thu-04-text_video.karaoke.ass",
+        "timings": "timings/004-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 5,
+      "title": "Sản phẩm kiểm thử 05",
+      "file": "005-san-pham-kiem-thu-05-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/005-san-pham-kiem-thu-05-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.9,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.90",
+          "input_tp": "-1.49",
+          "input_lra": "0.60",
+          "input_thresh": "-25.63",
+          "output_i": "-14.69",
+          "output_tp": "-1.50",
+          "output_lra": "0.50",
+          "output_thresh": "-25.72",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.31"
+        },
+        "ebur128_integrated_lufs": -14.8
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.72,
+        "transcript": "Sản phẩm kiếm thử 05. Mẻ 20 video, mô tả dòng 05, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.72,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.35,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.15,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.35,
+          "whisper_end_s": 0.77,
+          "ass_start_s": 1.15,
+          "ass_end_s": 1.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiếm",
+          "whisper_start_s": 0.78,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.58,
+          "ass_end_s": 1.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.21,
+          "whisper_end_s": 1.54,
+          "ass_start_s": 2.01,
+          "ass_end_s": 2.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "05.",
+          "whisper_start_s": 1.54,
+          "whisper_end_s": 2.12,
+          "ass_start_s": 2.34,
+          "ass_end_s": 2.92,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 2.12,
+          "whisper_end_s": 2.27,
+          "ass_start_s": 2.92,
+          "ass_end_s": 3.07,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 2.28,
+          "whisper_end_s": 2.53,
+          "ass_start_s": 3.08,
+          "ass_end_s": 3.33,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 2.53,
+          "whisper_end_s": 2.8,
+          "ass_start_s": 3.33,
+          "ass_end_s": 3.6,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.86,
+          "whisper_end_s": 2.94,
+          "ass_start_s": 3.66,
+          "ass_end_s": 3.74,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.94,
+          "whisper_end_s": 3.1,
+          "ass_start_s": 3.74,
+          "ass_end_s": 3.9,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 3.1,
+          "whisper_end_s": 3.3,
+          "ass_start_s": 3.9,
+          "ass_end_s": 4.1,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "05,",
+          "whisper_start_s": 3.3,
+          "whisper_end_s": 3.71,
+          "ass_start_s": 4.1,
+          "ass_end_s": 4.51,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.74,
+          "whisper_end_s": 3.91,
+          "ass_start_s": 4.54,
+          "ass_end_s": 4.71,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.91,
+          "whisper_end_s": 4.15,
+          "ass_start_s": 4.71,
+          "ass_end_s": 4.95,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.15,
+          "whisper_end_s": 4.39,
+          "ass_start_s": 4.95,
+          "ass_end_s": 5.19,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.39,
+          "whisper_end_s": 4.66,
+          "ass_start_s": 5.19,
+          "ass_end_s": 5.46,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/005-san-pham-kiem-thu-05-text_video.karaoke.ass",
+        "timings": "timings/005-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 6,
+      "title": "Sản phẩm kiểm thử 06",
+      "file": "006-san-pham-kiem-thu-06-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/006-san-pham-kiem-thu-06-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.013,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.23,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.23",
+          "input_tp": "-1.87",
+          "input_lra": "1.50",
+          "input_thresh": "-25.70",
+          "output_i": "-14.36",
+          "output_tp": "-1.50",
+          "output_lra": "1.40",
+          "output_thresh": "-25.04",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.64"
+        },
+        "ebur128_integrated_lufs": -15.1
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.8,
+        "transcript": "Sản phẩm kiểm thử 06, mẻ hai mươi video, mô tả dòng 06, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.8,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.26,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.06,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.26,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.06,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.57,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.37,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.9,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.7,
+          "ass_end_s": 1.94,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "06,",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.61,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.41,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 1.64,
+          "whisper_end_s": 1.79,
+          "ass_start_s": 2.44,
+          "ass_end_s": 2.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.79,
+          "whisper_end_s": 1.93,
+          "ass_start_s": 2.59,
+          "ass_end_s": 2.73,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 1.93,
+          "whisper_end_s": 2.19,
+          "ass_start_s": 2.73,
+          "ass_end_s": 2.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.19,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 2.99,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.58,
+          "whisper_end_s": 2.68,
+          "ass_start_s": 3.38,
+          "ass_end_s": 3.48,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.78,
+          "whisper_end_s": 3.0,
+          "ass_start_s": 3.58,
+          "ass_end_s": 3.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.0,
+          "whisper_end_s": 3.27,
+          "ass_start_s": 3.8,
+          "ass_end_s": 4.07,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "06,",
+          "whisper_start_s": 3.33,
+          "whisper_end_s": 3.79,
+          "ass_start_s": 4.13,
+          "ass_end_s": 4.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 4.0,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.0,
+          "whisper_end_s": 4.25,
+          "ass_start_s": 4.8,
+          "ass_end_s": 5.05,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.25,
+          "whisper_end_s": 4.5,
+          "ass_start_s": 5.05,
+          "ass_end_s": 5.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.5,
+          "whisper_end_s": 4.71,
+          "ass_start_s": 5.3,
+          "ass_end_s": 5.51,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/006-san-pham-kiem-thu-06-text_video.karaoke.ass",
+        "timings": "timings/006-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 7,
+      "title": "Sản phẩm kiểm thử 07",
+      "file": "007-san-pham-kiem-thu-07-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/007-san-pham-kiem-thu-07-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.008,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.48,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.48",
+          "input_tp": "-1.56",
+          "input_lra": "1.40",
+          "input_thresh": "-26.09",
+          "output_i": "-14.68",
+          "output_tp": "-1.50",
+          "output_lra": "0.80",
+          "output_thresh": "-25.49",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.32"
+        },
+        "ebur128_integrated_lufs": -15.0
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.72,
+        "transcript": "Sản phẩm kiểm thử 07. Mẻ 20 video, mô tả dòng 07, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.72,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.23,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.03,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.27,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.07,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.57,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.37,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.89,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.69,
+          "ass_end_s": 1.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "07.",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.68,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.48,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.68,
+          "whisper_end_s": 1.89,
+          "ass_start_s": 2.48,
+          "ass_end_s": 2.69,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.89,
+          "whisper_end_s": 2.21,
+          "ass_start_s": 2.69,
+          "ass_end_s": 3.01,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 2.21,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 3.01,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.58,
+          "whisper_end_s": 2.73,
+          "ass_start_s": 3.38,
+          "ass_end_s": 3.53,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.73,
+          "whisper_end_s": 2.94,
+          "ass_start_s": 3.53,
+          "ass_end_s": 3.74,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 2.94,
+          "whisper_end_s": 3.19,
+          "ass_start_s": 3.74,
+          "ass_end_s": 3.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "07,",
+          "whisper_start_s": 3.19,
+          "whisper_end_s": 3.67,
+          "ass_start_s": 3.99,
+          "ass_end_s": 4.47,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.7,
+          "whisper_end_s": 3.88,
+          "ass_start_s": 4.5,
+          "ass_end_s": 4.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.88,
+          "whisper_end_s": 4.13,
+          "ass_start_s": 4.68,
+          "ass_end_s": 4.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.13,
+          "whisper_end_s": 4.38,
+          "ass_start_s": 4.93,
+          "ass_end_s": 5.18,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.38,
+          "whisper_end_s": 4.68,
+          "ass_start_s": 5.18,
+          "ass_end_s": 5.48,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/007-san-pham-kiem-thu-07-text_video.karaoke.ass",
+        "timings": "timings/007-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 8,
+      "title": "Sản phẩm kiểm thử 08",
+      "file": "008-san-pham-kiem-thu-08-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/008-san-pham-kiem-thu-08-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.77,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.77",
+          "input_tp": "-1.17",
+          "input_lra": "1.60",
+          "input_thresh": "-25.57",
+          "output_i": "-14.67",
+          "output_tp": "-1.50",
+          "output_lra": "1.40",
+          "output_thresh": "-25.60",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.33"
+        },
+        "ebur128_integrated_lufs": -14.6
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.72,
+        "transcript": "Sản phẩm kiểm thử 08. Mẻ 20 video, mô tả dòng 08, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.72,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.26,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.06,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.26,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.06,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.57,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.37,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.88,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.68,
+          "ass_end_s": 1.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "08.",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.69,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.49,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.69,
+          "whisper_end_s": 1.9,
+          "ass_start_s": 2.49,
+          "ass_end_s": 2.7,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.92,
+          "whisper_end_s": 2.25,
+          "ass_start_s": 2.72,
+          "ass_end_s": 3.05,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 2.25,
+          "whisper_end_s": 2.63,
+          "ass_start_s": 3.05,
+          "ass_end_s": 3.43,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.63,
+          "whisper_end_s": 2.77,
+          "ass_start_s": 3.43,
+          "ass_end_s": 3.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.82,
+          "whisper_end_s": 2.95,
+          "ass_start_s": 3.62,
+          "ass_end_s": 3.75,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 3.03,
+          "whisper_end_s": 3.29,
+          "ass_start_s": 3.83,
+          "ass_end_s": 4.09,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "08,",
+          "whisper_start_s": 3.29,
+          "whisper_end_s": 3.79,
+          "ass_start_s": 4.09,
+          "ass_end_s": 4.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 4.0,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 4.0,
+          "whisper_end_s": 4.23,
+          "ass_start_s": 4.8,
+          "ass_end_s": 5.03,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.27,
+          "whisper_end_s": 4.5,
+          "ass_start_s": 5.07,
+          "ass_end_s": 5.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.5,
+          "whisper_end_s": 4.71,
+          "ass_start_s": 5.3,
+          "ass_end_s": 5.51,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/008-san-pham-kiem-thu-08-text_video.karaoke.ass",
+        "timings": "timings/008-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 9,
+      "title": "Sản phẩm kiểm thử 09",
+      "file": "009-san-pham-kiem-thu-09-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/009-san-pham-kiem-thu-09-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.133,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.98,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.98",
+          "input_tp": "-1.57",
+          "input_lra": "1.40",
+          "input_thresh": "-25.39",
+          "output_i": "-15.13",
+          "output_tp": "-1.50",
+          "output_lra": "1.80",
+          "output_thresh": "-25.81",
+          "normalization_type": "dynamic",
+          "target_offset": "0.13"
+        },
+        "ebur128_integrated_lufs": -14.9
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 5.12,
+        "transcript": "Sản phẩm kiếm thử 09. Mẻ hai momnia video, mô tả dòng 09, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 5.12,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.24,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.04,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.28,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.08,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiếm",
+          "whisper_start_s": 0.57,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.37,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.88,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.68,
+          "ass_end_s": 1.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "09.",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.67,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.47,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.67,
+          "whisper_end_s": 1.87,
+          "ass_start_s": 2.47,
+          "ass_end_s": 2.67,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.87,
+          "whisper_end_s": 2.02,
+          "ass_start_s": 2.67,
+          "ass_end_s": 2.82,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 8,
+          "word": "momnia",
+          "whisper_start_s": 2.02,
+          "whisper_end_s": 2.33,
+          "ass_start_s": 2.82,
+          "ass_end_s": 3.13,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.33,
+          "whisper_end_s": 2.75,
+          "ass_start_s": 3.13,
+          "ass_end_s": 3.55,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.75,
+          "whisper_end_s": 2.91,
+          "ass_start_s": 3.55,
+          "ass_end_s": 3.71,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 3.0,
+          "whisper_end_s": 3.19,
+          "ass_start_s": 3.8,
+          "ass_end_s": 3.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.23,
+          "whisper_end_s": 3.52,
+          "ass_start_s": 4.03,
+          "ass_end_s": 4.32,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "09,",
+          "whisper_start_s": 3.52,
+          "whisper_end_s": 4.07,
+          "ass_start_s": 4.32,
+          "ass_end_s": 4.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 4.1,
+          "whisper_end_s": 4.28,
+          "ass_start_s": 4.9,
+          "ass_end_s": 5.08,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.28,
+          "whisper_end_s": 4.53,
+          "ass_start_s": 5.08,
+          "ass_end_s": 5.33,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.53,
+          "whisper_end_s": 4.78,
+          "ass_start_s": 5.33,
+          "ass_end_s": 5.58,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.78,
+          "whisper_end_s": 5.08,
+          "ass_start_s": 5.58,
+          "ass_end_s": 5.88,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/009-san-pham-kiem-thu-09-text_video.karaoke.ass",
+        "timings": "timings/009-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 10,
+      "title": "Sản phẩm kiểm thử 10",
+      "file": "010-san-pham-kiem-thu-10-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/010-san-pham-kiem-thu-10-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.1,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.21,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.21",
+          "input_tp": "-1.50",
+          "input_lra": "1.10",
+          "input_thresh": "-25.57",
+          "output_i": "-15.36",
+          "output_tp": "-1.50",
+          "output_lra": "1.40",
+          "output_thresh": "-25.94",
+          "normalization_type": "dynamic",
+          "target_offset": "0.36"
+        },
+        "ebur128_integrated_lufs": -15.1
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.4,
+        "transcript": "Sản phẩm kiểm thử mời, mấy 20 video mô tả gióng mời lồng tiếng tiếng Việt.",
+        "encoding_retry": "rerun_without_prompt",
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small; retry without --prompt after invalid UTF-8"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.4,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.04,
+          "whisper_end_s": 0.22,
+          "ass_start_s": 0.84,
+          "ass_end_s": 1.02,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.22,
+          "whisper_end_s": 0.49,
+          "ass_start_s": 1.02,
+          "ass_end_s": 1.29,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.52,
+          "whisper_end_s": 0.76,
+          "ass_start_s": 1.32,
+          "ass_end_s": 1.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.76,
+          "whisper_end_s": 0.99,
+          "ass_start_s": 1.56,
+          "ass_end_s": 1.79,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "mời,",
+          "whisper_start_s": 0.99,
+          "whisper_end_s": 1.41,
+          "ass_start_s": 1.79,
+          "ass_end_s": 2.21,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mấy",
+          "whisper_start_s": 1.42,
+          "whisper_end_s": 1.74,
+          "ass_start_s": 2.22,
+          "ass_end_s": 2.54,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.74,
+          "whisper_end_s": 2.14,
+          "ass_start_s": 2.54,
+          "ass_end_s": 2.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video",
+          "whisper_start_s": 2.14,
+          "whisper_end_s": 2.5,
+          "ass_start_s": 2.94,
+          "ass_end_s": 3.3,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.5,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 3.3,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.63,
+          "whisper_end_s": 2.76,
+          "ass_start_s": 3.43,
+          "ass_end_s": 3.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "gióng",
+          "whisper_start_s": 2.83,
+          "whisper_end_s": 3.02,
+          "ass_start_s": 3.63,
+          "ass_end_s": 3.82,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 12,
+          "word": "mời",
+          "whisper_start_s": 3.02,
+          "whisper_end_s": 3.21,
+          "ass_start_s": 3.82,
+          "ass_end_s": 4.01,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.32,
+          "whisper_end_s": 3.52,
+          "ass_start_s": 4.12,
+          "ass_end_s": 4.32,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.52,
+          "whisper_end_s": 3.8,
+          "ass_start_s": 4.32,
+          "ass_end_s": 4.6,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.8,
+          "whisper_end_s": 4.07,
+          "ass_start_s": 4.6,
+          "ass_end_s": 4.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt.",
+          "whisper_start_s": 4.07,
+          "whisper_end_s": 4.39,
+          "ass_start_s": 4.87,
+          "ass_end_s": 5.19,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/010-san-pham-kiem-thu-10-text_video.karaoke.ass",
+        "timings": "timings/010-word-timings.json"
+      },
+      "batch_number": 1,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 11,
+      "title": "Sản phẩm kiểm thử 11",
+      "file": "011-san-pham-kiem-thu-11-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/011-san-pham-kiem-thu-11-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.2,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.20",
+          "input_tp": "-1.33",
+          "input_lra": "1.10",
+          "input_thresh": "-25.67",
+          "output_i": "-15.56",
+          "output_tp": "-1.65",
+          "output_lra": "0.10",
+          "output_thresh": "-26.26",
+          "normalization_type": "dynamic",
+          "target_offset": "0.56"
+        },
+        "ebur128_integrated_lufs": -15.0
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.16,
+        "transcript": "Sản phẩm kiểm tư 11. Mảy 20 video mô tả gióng 11 lòng tiếng tiếng Việt.",
+        "encoding_retry": "rerun_without_prompt",
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small; retry without --prompt after invalid UTF-8"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.16,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.04,
+          "whisper_end_s": 0.22,
+          "ass_start_s": 0.84,
+          "ass_end_s": 1.02,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.27,
+          "whisper_end_s": 0.5,
+          "ass_start_s": 1.07,
+          "ass_end_s": 1.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.5,
+          "whisper_end_s": 0.78,
+          "ass_start_s": 1.3,
+          "ass_end_s": 1.58,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "tư",
+          "whisper_start_s": 0.78,
+          "whisper_end_s": 0.91,
+          "ass_start_s": 1.58,
+          "ass_end_s": 1.71,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "11.",
+          "whisper_start_s": 0.91,
+          "whisper_end_s": 1.39,
+          "ass_start_s": 1.71,
+          "ass_end_s": 2.19,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mảy",
+          "whisper_start_s": 1.39,
+          "whisper_end_s": 1.6,
+          "ass_start_s": 2.19,
+          "ass_end_s": 2.4,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 1.6,
+          "whisper_end_s": 1.87,
+          "ass_start_s": 2.4,
+          "ass_end_s": 2.67,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video",
+          "whisper_start_s": 1.87,
+          "whisper_end_s": 2.1,
+          "ass_start_s": 2.67,
+          "ass_end_s": 2.9,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.1,
+          "whisper_end_s": 2.23,
+          "ass_start_s": 2.9,
+          "ass_end_s": 3.03,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.23,
+          "whisper_end_s": 2.4,
+          "ass_start_s": 3.03,
+          "ass_end_s": 3.2,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "gióng",
+          "whisper_start_s": 2.4,
+          "whisper_end_s": 2.67,
+          "ass_start_s": 3.2,
+          "ass_end_s": 3.47,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "11",
+          "whisper_start_s": 2.67,
+          "whisper_end_s": 2.94,
+          "ass_start_s": 3.47,
+          "ass_end_s": 3.74,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lòng",
+          "whisper_start_s": 3.06,
+          "whisper_end_s": 3.23,
+          "ass_start_s": 3.86,
+          "ass_end_s": 4.03,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.28,
+          "whisper_end_s": 3.5,
+          "ass_start_s": 4.08,
+          "ass_end_s": 4.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.57,
+          "whisper_end_s": 3.83,
+          "ass_start_s": 4.37,
+          "ass_end_s": 4.63,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt.",
+          "whisper_start_s": 3.83,
+          "whisper_end_s": 4.12,
+          "ass_start_s": 4.63,
+          "ass_end_s": 4.92,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/011-san-pham-kiem-thu-11-text_video.karaoke.ass",
+        "timings": "timings/011-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 12,
+      "title": "Sản phẩm kiểm thử 12",
+      "file": "012-san-pham-kiem-thu-12-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/012-san-pham-kiem-thu-12-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.01,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.35,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.35",
+          "input_tp": "-2.35",
+          "input_lra": "0.90",
+          "input_thresh": "-25.71",
+          "output_i": "-14.90",
+          "output_tp": "-2.27",
+          "output_lra": "0.80",
+          "output_thresh": "-25.50",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.10"
+        },
+        "ebur128_integrated_lufs": -15.2
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.16,
+        "transcript": "Sản phẩm kiểm thử 12, mẻ hai mươi video, mô tả dòng 12, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.16,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.04,
+          "whisper_end_s": 0.22,
+          "ass_start_s": 0.84,
+          "ass_end_s": 1.02,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.22,
+          "whisper_end_s": 0.49,
+          "ass_start_s": 1.02,
+          "ass_end_s": 1.29,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.49,
+          "whisper_end_s": 0.76,
+          "ass_start_s": 1.29,
+          "ass_end_s": 1.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.76,
+          "whisper_end_s": 0.99,
+          "ass_start_s": 1.56,
+          "ass_end_s": 1.79,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "12,",
+          "whisper_start_s": 0.99,
+          "whisper_end_s": 1.41,
+          "ass_start_s": 1.79,
+          "ass_end_s": 2.21,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 1.41,
+          "whisper_end_s": 1.59,
+          "ass_start_s": 2.21,
+          "ass_end_s": 2.39,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.59,
+          "whisper_end_s": 1.73,
+          "ass_start_s": 2.39,
+          "ass_end_s": 2.53,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 1.73,
+          "whisper_end_s": 2.0,
+          "ass_start_s": 2.53,
+          "ass_end_s": 2.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.0,
+          "whisper_end_s": 2.33,
+          "ass_start_s": 2.8,
+          "ass_end_s": 3.13,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.33,
+          "whisper_end_s": 2.46,
+          "ass_start_s": 3.13,
+          "ass_end_s": 3.26,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.46,
+          "whisper_end_s": 2.59,
+          "ass_start_s": 3.26,
+          "ass_end_s": 3.39,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 2.65,
+          "whisper_end_s": 2.86,
+          "ass_start_s": 3.45,
+          "ass_end_s": 3.66,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "12,",
+          "whisper_start_s": 2.86,
+          "whisper_end_s": 3.3,
+          "ass_start_s": 3.66,
+          "ass_end_s": 4.1,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.32,
+          "whisper_end_s": 3.48,
+          "ass_start_s": 4.12,
+          "ass_end_s": 4.28,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.48,
+          "whisper_end_s": 3.68,
+          "ass_start_s": 4.28,
+          "ass_end_s": 4.48,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 3.72,
+          "whisper_end_s": 3.9,
+          "ass_start_s": 4.52,
+          "ass_end_s": 4.7,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 3.9,
+          "whisper_end_s": 4.12,
+          "ass_start_s": 4.7,
+          "ass_end_s": 4.92,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/012-san-pham-kiem-thu-12-text_video.karaoke.ass",
+        "timings": "timings/012-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 13,
+      "title": "Sản phẩm kiểm thử 13",
+      "file": "013-san-pham-kiem-thu-13-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/013-san-pham-kiem-thu-13-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.14,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.14",
+          "input_tp": "-1.46",
+          "input_lra": "1.20",
+          "input_thresh": "-25.49",
+          "output_i": "-14.57",
+          "output_tp": "-1.50",
+          "output_lra": "1.20",
+          "output_thresh": "-25.17",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.43"
+        },
+        "ebur128_integrated_lufs": -14.8
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.48,
+        "transcript": "Sản phẩm kiểm thử 13. Mẻ hai mươi video, mô tả dòng 13, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.48,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.24,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.04,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.24,
+          "whisper_end_s": 0.52,
+          "ass_start_s": 1.04,
+          "ass_end_s": 1.32,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.54,
+          "whisper_end_s": 0.79,
+          "ass_start_s": 1.34,
+          "ass_end_s": 1.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.8,
+          "whisper_end_s": 1.04,
+          "ass_start_s": 1.6,
+          "ass_end_s": 1.84,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 5,
+          "word": "13.",
+          "whisper_start_s": 1.04,
+          "whisper_end_s": 1.47,
+          "ass_start_s": 1.84,
+          "ass_end_s": 2.27,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.47,
+          "whisper_end_s": 1.66,
+          "ass_start_s": 2.27,
+          "ass_end_s": 2.46,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.66,
+          "whisper_end_s": 1.8,
+          "ass_start_s": 2.46,
+          "ass_end_s": 2.6,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 1.8,
+          "whisper_end_s": 2.07,
+          "ass_start_s": 2.6,
+          "ass_end_s": 2.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.07,
+          "whisper_end_s": 2.34,
+          "ass_start_s": 2.87,
+          "ass_end_s": 3.14,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.43,
+          "whisper_end_s": 2.55,
+          "ass_start_s": 3.23,
+          "ass_end_s": 3.35,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.55,
+          "whisper_end_s": 2.74,
+          "ass_start_s": 3.35,
+          "ass_end_s": 3.54,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 2.74,
+          "whisper_end_s": 2.97,
+          "ass_start_s": 3.54,
+          "ass_end_s": 3.77,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 13,
+          "word": "13,",
+          "whisper_start_s": 2.97,
+          "whisper_end_s": 3.51,
+          "ass_start_s": 3.77,
+          "ass_end_s": 4.31,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.51,
+          "whisper_end_s": 3.72,
+          "ass_start_s": 4.31,
+          "ass_end_s": 4.52,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.72,
+          "whisper_end_s": 3.97,
+          "ass_start_s": 4.52,
+          "ass_end_s": 4.77,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 3.97,
+          "whisper_end_s": 4.22,
+          "ass_start_s": 4.77,
+          "ass_end_s": 5.02,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.22,
+          "whisper_end_s": 4.47,
+          "ass_start_s": 5.02,
+          "ass_end_s": 5.27,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/013-san-pham-kiem-thu-13-text_video.karaoke.ass",
+        "timings": "timings/013-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 14,
+      "title": "Sản phẩm kiểm thử 14",
+      "file": "014-san-pham-kiem-thu-14-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/014-san-pham-kiem-thu-14-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.92,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.92",
+          "input_tp": "-1.50",
+          "input_lra": "1.50",
+          "input_thresh": "-25.45",
+          "output_i": "-14.68",
+          "output_tp": "-1.84",
+          "output_lra": "1.30",
+          "output_thresh": "-25.48",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.32"
+        },
+        "ebur128_integrated_lufs": -14.6
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.72,
+        "transcript": "Mẹ 20 video, mô tả dòng 14, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 11,
+      "ass_event_count": 11,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.72,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Mẹ",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.29,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.09,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "20",
+          "whisper_start_s": 0.29,
+          "whisper_end_s": 0.73,
+          "ass_start_s": 1.09,
+          "ass_end_s": 1.53,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "video,",
+          "whisper_start_s": 0.73,
+          "whisper_end_s": 1.22,
+          "ass_start_s": 1.53,
+          "ass_end_s": 2.02,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "mô",
+          "whisper_start_s": 1.31,
+          "whisper_end_s": 1.32,
+          "ass_start_s": 2.11,
+          "ass_end_s": 2.12,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "tả",
+          "whisper_start_s": 1.52,
+          "whisper_end_s": 1.74,
+          "ass_start_s": 2.32,
+          "ass_end_s": 2.54,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "dòng",
+          "whisper_start_s": 1.74,
+          "whisper_end_s": 2.09,
+          "ass_start_s": 2.54,
+          "ass_end_s": 2.89,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "14,",
+          "whisper_start_s": 2.09,
+          "whisper_end_s": 2.55,
+          "ass_start_s": 2.89,
+          "ass_end_s": 3.35,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "lồng",
+          "whisper_start_s": 2.69,
+          "whisper_end_s": 3.1,
+          "ass_start_s": 3.49,
+          "ass_end_s": 3.9,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 9,
+          "word": "tiếng",
+          "whisper_start_s": 3.1,
+          "whisper_end_s": 3.58,
+          "ass_start_s": 3.9,
+          "ass_end_s": 4.38,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tiếng",
+          "whisper_start_s": 3.74,
+          "whisper_end_s": 4.1,
+          "ass_start_s": 4.54,
+          "ass_end_s": 4.9,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "Việt",
+          "whisper_start_s": 4.1,
+          "whisper_end_s": 4.5,
+          "ass_start_s": 4.9,
+          "ass_end_s": 5.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/014-san-pham-kiem-thu-14-text_video.karaoke.ass",
+        "timings": "timings/014-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 15,
+      "title": "Sản phẩm kiểm thử 15",
+      "file": "015-san-pham-kiem-thu-15-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/015-san-pham-kiem-thu-15-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.92,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.92",
+          "input_tp": "-1.44",
+          "input_lra": "1.40",
+          "input_thresh": "-25.52",
+          "output_i": "-14.61",
+          "output_tp": "-1.50",
+          "output_lra": "1.10",
+          "output_thresh": "-25.43",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.39"
+        },
+        "ebur128_integrated_lufs": -14.6
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.72,
+        "transcript": "Sản phẩm kiểm thử 15, mẻ hai mươi video, mô tả dòng 15, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.72,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.26,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.06,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.26,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.06,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.58,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.38,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.88,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.68,
+          "ass_end_s": 1.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "15,",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.62,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.42,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 1.62,
+          "whisper_end_s": 1.82,
+          "ass_start_s": 2.42,
+          "ass_end_s": 2.62,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.82,
+          "whisper_end_s": 1.97,
+          "ass_start_s": 2.62,
+          "ass_end_s": 2.77,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 1.97,
+          "whisper_end_s": 2.28,
+          "ass_start_s": 2.77,
+          "ass_end_s": 3.08,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.28,
+          "whisper_end_s": 2.64,
+          "ass_start_s": 3.08,
+          "ass_end_s": 3.44,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.64,
+          "whisper_end_s": 2.74,
+          "ass_start_s": 3.44,
+          "ass_end_s": 3.54,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.81,
+          "whisper_end_s": 2.98,
+          "ass_start_s": 3.61,
+          "ass_end_s": 3.78,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.04,
+          "whisper_end_s": 3.24,
+          "ass_start_s": 3.84,
+          "ass_end_s": 4.04,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "15,",
+          "whisper_start_s": 3.24,
+          "whisper_end_s": 3.71,
+          "ass_start_s": 4.04,
+          "ass_end_s": 4.51,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.74,
+          "whisper_end_s": 3.92,
+          "ass_start_s": 4.54,
+          "ass_end_s": 4.72,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.92,
+          "whisper_end_s": 4.16,
+          "ass_start_s": 4.72,
+          "ass_end_s": 4.96,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.17,
+          "whisper_end_s": 4.42,
+          "ass_start_s": 4.97,
+          "ass_end_s": 5.22,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.42,
+          "whisper_end_s": 4.63,
+          "ass_start_s": 5.22,
+          "ass_end_s": 5.43,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/015-san-pham-kiem-thu-15-text_video.karaoke.ass",
+        "timings": "timings/015-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 16,
+      "title": "Sản phẩm kiểm thử 16",
+      "file": "016-san-pham-kiem-thu-16-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/016-san-pham-kiem-thu-16-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.01,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.77,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.77",
+          "input_tp": "-1.60",
+          "input_lra": "1.10",
+          "input_thresh": "-25.13",
+          "output_i": "-14.41",
+          "output_tp": "-1.50",
+          "output_lra": "1.00",
+          "output_thresh": "-25.01",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.59"
+        },
+        "ebur128_integrated_lufs": -14.8
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.56,
+        "transcript": "Sản phẩm kiểm thử 16, mẻ hai mươi video, mô tả dòng 16, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.56,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.04,
+          "whisper_end_s": 0.2,
+          "ass_start_s": 0.84,
+          "ass_end_s": 1.0,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.24,
+          "whisper_end_s": 0.49,
+          "ass_start_s": 1.04,
+          "ass_end_s": 1.29,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.49,
+          "whisper_end_s": 0.75,
+          "ass_start_s": 1.29,
+          "ass_end_s": 1.55,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.76,
+          "whisper_end_s": 0.99,
+          "ass_start_s": 1.56,
+          "ass_end_s": 1.79,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "16,",
+          "whisper_start_s": 0.99,
+          "whisper_end_s": 1.41,
+          "ass_start_s": 1.79,
+          "ass_end_s": 2.21,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "mẻ",
+          "whisper_start_s": 1.45,
+          "whisper_end_s": 1.59,
+          "ass_start_s": 2.25,
+          "ass_end_s": 2.39,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.59,
+          "whisper_end_s": 1.73,
+          "ass_start_s": 2.39,
+          "ass_end_s": 2.53,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "mươi",
+          "whisper_start_s": 1.73,
+          "whisper_end_s": 1.99,
+          "ass_start_s": 2.53,
+          "ass_end_s": 2.79,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 1.99,
+          "whisper_end_s": 2.23,
+          "ass_start_s": 2.79,
+          "ass_end_s": 3.03,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.35,
+          "whisper_end_s": 2.45,
+          "ass_start_s": 3.15,
+          "ass_end_s": 3.25,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.45,
+          "whisper_end_s": 2.63,
+          "ass_start_s": 3.25,
+          "ass_end_s": 3.43,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 2.63,
+          "whisper_end_s": 2.85,
+          "ass_start_s": 3.43,
+          "ass_end_s": 3.65,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 13,
+          "word": "16,",
+          "whisper_start_s": 2.99,
+          "whisper_end_s": 3.22,
+          "ass_start_s": 3.79,
+          "ass_end_s": 4.02,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.22,
+          "whisper_end_s": 3.49,
+          "ass_start_s": 4.02,
+          "ass_end_s": 4.29,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.49,
+          "whisper_end_s": 3.81,
+          "ass_start_s": 4.29,
+          "ass_end_s": 4.61,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 3.81,
+          "whisper_end_s": 4.13,
+          "ass_start_s": 4.61,
+          "ass_end_s": 4.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.13,
+          "whisper_end_s": 4.55,
+          "ass_start_s": 4.93,
+          "ass_end_s": 5.35,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/016-san-pham-kiem-thu-16-text_video.karaoke.ass",
+        "timings": "timings/016-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 17,
+      "title": "Sản phẩm kiểm thử 17",
+      "file": "017-san-pham-kiem-thu-17-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/017-san-pham-kiem-thu-17-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.89,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.89",
+          "input_tp": "-1.50",
+          "input_lra": "0.90",
+          "input_thresh": "-25.30",
+          "output_i": "-14.85",
+          "output_tp": "-1.79",
+          "output_lra": "0.80",
+          "output_thresh": "-25.55",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.15"
+        },
+        "ebur128_integrated_lufs": -14.7
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.48,
+        "transcript": "Sàng phẩm kiếm thử 17. Mẻ 20 video, mô tả dòng 17, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.48,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sàng",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.35,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.15,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.35,
+          "whisper_end_s": 0.77,
+          "ass_start_s": 1.15,
+          "ass_end_s": 1.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiếm",
+          "whisper_start_s": 0.77,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.57,
+          "ass_end_s": 1.99,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.33,
+          "whisper_end_s": 1.54,
+          "ass_start_s": 2.13,
+          "ass_end_s": 2.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "17.",
+          "whisper_start_s": 1.57,
+          "whisper_end_s": 2.11,
+          "ass_start_s": 2.37,
+          "ass_end_s": 2.91,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 2.11,
+          "whisper_end_s": 2.21,
+          "ass_start_s": 2.91,
+          "ass_end_s": 3.01,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 2.46,
+          "whisper_end_s": 2.47,
+          "ass_start_s": 3.26,
+          "ass_end_s": 3.27,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 2.47,
+          "whisper_end_s": 2.72,
+          "ass_start_s": 3.27,
+          "ass_end_s": 3.52,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.72,
+          "whisper_end_s": 2.81,
+          "ass_start_s": 3.52,
+          "ass_end_s": 3.61,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 2.82,
+          "whisper_end_s": 2.96,
+          "ass_start_s": 3.62,
+          "ass_end_s": 3.76,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 2.96,
+          "whisper_end_s": 3.13,
+          "ass_start_s": 3.76,
+          "ass_end_s": 3.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "17,",
+          "whisper_start_s": 3.13,
+          "whisper_end_s": 3.42,
+          "ass_start_s": 3.93,
+          "ass_end_s": 4.22,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.45,
+          "whisper_end_s": 3.63,
+          "ass_start_s": 4.25,
+          "ass_end_s": 4.43,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 3.63,
+          "whisper_end_s": 3.88,
+          "ass_start_s": 4.43,
+          "ass_end_s": 4.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.88,
+          "whisper_end_s": 4.13,
+          "ass_start_s": 4.68,
+          "ass_end_s": 4.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.13,
+          "whisper_end_s": 4.44,
+          "ass_start_s": 4.93,
+          "ass_end_s": 5.24,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/017-san-pham-kiem-thu-17-text_video.karaoke.ass",
+        "timings": "timings/017-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 18,
+      "title": "Sản phẩm kiểm thử 18",
+      "file": "018-san-pham-kiem-thu-18-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/018-san-pham-kiem-thu-18-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.0,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.93,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.93",
+          "input_tp": "-0.95",
+          "input_lra": "0.70",
+          "input_thresh": "-25.34",
+          "output_i": "-14.92",
+          "output_tp": "-1.50",
+          "output_lra": "0.60",
+          "output_thresh": "-25.61",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.08"
+        },
+        "ebur128_integrated_lufs": -14.9
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.48,
+        "transcript": "Sản phẩm kiểm thử 18. Mẻ hai momnia video, mô tả dòng 18, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.48,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.34,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.14,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.38,
+          "whisper_end_s": 0.76,
+          "ass_start_s": 1.18,
+          "ass_end_s": 1.56,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.84,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.64,
+          "ass_end_s": 1.99,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.33,
+          "whisper_end_s": 1.54,
+          "ass_start_s": 2.13,
+          "ass_end_s": 2.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "18.",
+          "whisper_start_s": 1.54,
+          "whisper_end_s": 2.07,
+          "ass_start_s": 2.34,
+          "ass_end_s": 2.87,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 2.07,
+          "whisper_end_s": 2.16,
+          "ass_start_s": 2.87,
+          "ass_end_s": 2.96,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 2.16,
+          "whisper_end_s": 2.2,
+          "ass_start_s": 2.96,
+          "ass_end_s": 3.0,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "momnia",
+          "whisper_start_s": 2.25,
+          "whisper_end_s": 2.36,
+          "ass_start_s": 3.05,
+          "ass_end_s": 3.16,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.5,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 3.3,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.58,
+          "whisper_end_s": 2.65,
+          "ass_start_s": 3.38,
+          "ass_end_s": 3.45,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.7,
+          "whisper_end_s": 2.81,
+          "ass_start_s": 3.5,
+          "ass_end_s": 3.61,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 2.89,
+          "whisper_end_s": 3.06,
+          "ass_start_s": 3.69,
+          "ass_end_s": 3.86,
+          "start_error_ms": -0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 13,
+          "word": "18,",
+          "whisper_start_s": 3.06,
+          "whisper_end_s": 3.38,
+          "ass_start_s": 3.86,
+          "ass_end_s": 4.18,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.38,
+          "whisper_end_s": 3.62,
+          "ass_start_s": 4.18,
+          "ass_end_s": 4.42,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 3.62,
+          "whisper_end_s": 3.9,
+          "ass_start_s": 4.42,
+          "ass_end_s": 4.7,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 3.9,
+          "whisper_end_s": 4.18,
+          "ass_start_s": 4.7,
+          "ass_end_s": 4.98,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.18,
+          "whisper_end_s": 4.4,
+          "ass_start_s": 4.98,
+          "ass_end_s": 5.2,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/018-san-pham-kiem-thu-18-text_video.karaoke.ass",
+        "timings": "timings/018-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 19,
+      "title": "Sản phẩm kiểm thử 19",
+      "file": "019-san-pham-kiem-thu-19-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/019-san-pham-kiem-thu-19-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.1,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -14.99,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-14.99",
+          "input_tp": "-1.40",
+          "input_lra": "1.60",
+          "input_thresh": "-25.39",
+          "output_i": "-14.79",
+          "output_tp": "-1.50",
+          "output_lra": "1.50",
+          "output_thresh": "-25.36",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.21"
+        },
+        "ebur128_integrated_lufs": -14.9
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.8,
+        "transcript": "Sản phẩm kiểm thử 19. Mẻ hai maphrags video, mô tả dòng 19, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 17,
+      "ass_event_count": 17,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.8,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.05,
+          "whisper_end_s": 0.26,
+          "ass_start_s": 0.85,
+          "ass_end_s": 1.06,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.26,
+          "whisper_end_s": 0.57,
+          "ass_start_s": 1.06,
+          "ass_end_s": 1.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.58,
+          "whisper_end_s": 0.88,
+          "ass_start_s": 1.38,
+          "ass_end_s": 1.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 0.88,
+          "whisper_end_s": 1.14,
+          "ass_start_s": 1.68,
+          "ass_end_s": 1.94,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "19.",
+          "whisper_start_s": 1.14,
+          "whisper_end_s": 1.64,
+          "ass_start_s": 1.94,
+          "ass_end_s": 2.44,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 1.64,
+          "whisper_end_s": 1.77,
+          "ass_start_s": 2.44,
+          "ass_end_s": 2.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 7,
+          "word": "hai",
+          "whisper_start_s": 1.82,
+          "whisper_end_s": 1.92,
+          "ass_start_s": 2.62,
+          "ass_end_s": 2.72,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "maphrags",
+          "whisper_start_s": 1.92,
+          "whisper_end_s": 2.25,
+          "ass_start_s": 2.72,
+          "ass_end_s": 3.05,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "video,",
+          "whisper_start_s": 2.25,
+          "whisper_end_s": 2.58,
+          "ass_start_s": 3.05,
+          "ass_end_s": 3.38,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "mô",
+          "whisper_start_s": 2.65,
+          "whisper_end_s": 2.79,
+          "ass_start_s": 3.45,
+          "ass_end_s": 3.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 11,
+          "word": "tả",
+          "whisper_start_s": 2.79,
+          "whisper_end_s": 3.02,
+          "ass_start_s": 3.59,
+          "ass_end_s": 3.82,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 12,
+          "word": "dòng",
+          "whisper_start_s": 3.14,
+          "whisper_end_s": 3.37,
+          "ass_start_s": 3.94,
+          "ass_end_s": 4.17,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "19,",
+          "whisper_start_s": 3.42,
+          "whisper_end_s": 3.94,
+          "ass_start_s": 4.22,
+          "ass_end_s": 4.74,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "lồng",
+          "whisper_start_s": 3.97,
+          "whisper_end_s": 4.12,
+          "ass_start_s": 4.77,
+          "ass_end_s": 4.92,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.12,
+          "whisper_end_s": 4.3,
+          "ass_start_s": 4.92,
+          "ass_end_s": 5.1,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "tiếng",
+          "whisper_start_s": 4.34,
+          "whisper_end_s": 4.54,
+          "ass_start_s": 5.14,
+          "ass_end_s": 5.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 17,
+          "word": "Việt",
+          "whisper_start_s": 4.54,
+          "whisper_end_s": 4.76,
+          "ass_start_s": 5.34,
+          "ass_end_s": 5.56,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/019-san-pham-kiem-thu-19-text_video.karaoke.ass",
+        "timings": "timings/019-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    },
+    {
+      "index": 20,
+      "title": "Sản phẩm kiểm thử 20",
+      "file": "020-san-pham-kiem-thu-20-text_video.mp4",
+      "ffprobe": {
+        "file": "/home/ubuntu/video-hang-loat-stage2/reports/stage3-batch20/videos/020-san-pham-kiem-thu-20-text_video.mp4",
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "width": 1080,
+        "height": 1920,
+        "audio_rate": "48000",
+        "audio_channels": 2,
+        "duration_seconds": 5.013,
+        "stream_count": 2,
+        "has_video_and_audio": true,
+        "integrated_lufs": -15.38,
+        "loudness_method": "FFmpeg loudnorm input_i measurement on final AAC stream",
+        "loudnorm_measurement": {
+          "input_i": "-15.38",
+          "input_tp": "-1.70",
+          "input_lra": "0.90",
+          "input_thresh": "-25.80",
+          "output_i": "-14.86",
+          "output_tp": "-1.50",
+          "output_lra": "1.10",
+          "output_thresh": "-25.54",
+          "normalization_type": "dynamic",
+          "target_offset": "-0.14"
+        },
+        "ebur128_integrated_lufs": -15.1
+      },
+      "lufs_in_range": true,
+      "tts_script_matches_csv": true,
+      "whisper": {
+        "provider": "whisper.cpp",
+        "version": "v1.9.0",
+        "model": "small",
+        "model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5",
+        "language": "vi",
+        "audio_seconds": 4.8,
+        "transcript": "Sản phẩm kiểm thử 20. Mẻ 20 video, mô tả dòng 20, lồng tiếng tiếng Việt",
+        "encoding_retry": null,
+        "command": "whisper-cli -l vi --max-len 1 --split-on-word --output-json-full --dtw small --prompt <TTS script>"
+      },
+      "subtitle_method": "whisper.cpp",
+      "subtitle_word_count": 16,
+      "ass_event_count": 16,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0,
+      "intro_seconds": 0.8,
+      "outro_seconds": 0.8,
+      "voice_duration_seconds": 4.8,
+      "word_boundary_checks": [
+        {
+          "word_index": 1,
+          "word": "Sản",
+          "whisper_start_s": 0.07,
+          "whisper_end_s": 0.35,
+          "ass_start_s": 0.87,
+          "ass_end_s": 1.15,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 2,
+          "word": "phẩm",
+          "whisper_start_s": 0.35,
+          "whisper_end_s": 0.77,
+          "ass_start_s": 1.15,
+          "ass_end_s": 1.57,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 3,
+          "word": "kiểm",
+          "whisper_start_s": 0.77,
+          "whisper_end_s": 1.19,
+          "ass_start_s": 1.57,
+          "ass_end_s": 1.99,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 4,
+          "word": "thử",
+          "whisper_start_s": 1.19,
+          "whisper_end_s": 1.54,
+          "ass_start_s": 1.99,
+          "ass_end_s": 2.34,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 5,
+          "word": "20.",
+          "whisper_start_s": 1.61,
+          "whisper_end_s": 2.13,
+          "ass_start_s": 2.41,
+          "ass_end_s": 2.93,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 6,
+          "word": "Mẻ",
+          "whisper_start_s": 2.13,
+          "whisper_end_s": 2.3,
+          "ass_start_s": 2.93,
+          "ass_end_s": 3.1,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 7,
+          "word": "20",
+          "whisper_start_s": 2.3,
+          "whisper_end_s": 2.57,
+          "ass_start_s": 3.1,
+          "ass_end_s": 3.37,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 8,
+          "word": "video,",
+          "whisper_start_s": 2.57,
+          "whisper_end_s": 2.88,
+          "ass_start_s": 3.37,
+          "ass_end_s": 3.68,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 9,
+          "word": "mô",
+          "whisper_start_s": 2.88,
+          "whisper_end_s": 3.0,
+          "ass_start_s": 3.68,
+          "ass_end_s": 3.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 10,
+          "word": "tả",
+          "whisper_start_s": 3.01,
+          "whisper_end_s": 3.18,
+          "ass_start_s": 3.81,
+          "ass_end_s": 3.98,
+          "start_error_ms": 0.0,
+          "end_error_ms": -0.0
+        },
+        {
+          "word_index": 11,
+          "word": "dòng",
+          "whisper_start_s": 3.18,
+          "whisper_end_s": 3.4,
+          "ass_start_s": 3.98,
+          "ass_end_s": 4.2,
+          "start_error_ms": -0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 12,
+          "word": "20,",
+          "whisper_start_s": 3.4,
+          "whisper_end_s": 3.79,
+          "ass_start_s": 4.2,
+          "ass_end_s": 4.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 13,
+          "word": "lồng",
+          "whisper_start_s": 3.82,
+          "whisper_end_s": 4.0,
+          "ass_start_s": 4.62,
+          "ass_end_s": 4.8,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 14,
+          "word": "tiếng",
+          "whisper_start_s": 4.0,
+          "whisper_end_s": 4.23,
+          "ass_start_s": 4.8,
+          "ass_end_s": 5.03,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 15,
+          "word": "tiếng",
+          "whisper_start_s": 4.28,
+          "whisper_end_s": 4.5,
+          "ass_start_s": 5.08,
+          "ass_end_s": 5.3,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        },
+        {
+          "word_index": 16,
+          "word": "Việt",
+          "whisper_start_s": 4.5,
+          "whisper_end_s": 4.79,
+          "ass_start_s": 5.3,
+          "ass_end_s": 5.59,
+          "start_error_ms": 0.0,
+          "end_error_ms": 0.0
+        }
+      ],
+      "audit_files": {
+        "ass": "captions/020-san-pham-kiem-thu-20-text_video.karaoke.ass",
+        "timings": "timings/020-word-timings.json"
+      },
+      "batch_number": 2,
+      "loudnorm_application_passes": 1
+    }
+  ]
+}

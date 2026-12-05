@@ -1,0 +1,57 @@
+{
+  "stage": 4,
+  "status": "PASS",
+  "test_environment": "Manus sandbox only; no real VPS touched",
+  "repository": "https://github.com/Ligosusu/video-hang-loat",
+  "tested_commit": "87719c1",
+  "source_archive": {
+    "path_at_test_time": "/home/ubuntu/video-hang-loat-stage3.zip",
+    "sha256": "bf9781552086ad3ff3a1a26893b9cf98f48a84595f3f1f10c92b9c04ed052fbe",
+    "archive_entries": 209
+  },
+  "installation": {
+    "method": "fresh public GitHub clone followed by scripts/install-ubuntu.sh",
+    "packages": {
+      "ffmpeg": "apt-installed; ffprobe available",
+      "vieneu": "3.8.6",
+      "whisper_cpp_commit": "86c40c3bd6fc86f1187fb751d111b49e0fc18e84",
+      "whisper_model": "ggml-small.bin",
+      "whisper_model_sha1": "55356645c2b361a969dfd0ef2c5a50d530afd8d5"
+    },
+    "idempotent_rerun": "PASS; repeated install preserved .env SHA-256 b184de666fbfd95cf3a475a01ca0577d920d0ae249730bc8e69c4e95559d0498 and left tracked worktree clean",
+    "health_endpoint": "GET /healthz returned {\"status\":\"ok\"}"
+  },
+  "sample_render": {
+    "route": "POST /api/previews on the installed FastAPI/Uvicorn application",
+    "preview_id": "d7f82fb284b74483b1bc3a5c0368ea56",
+    "input_csv": "reports/gd35-integration/smoke-input.csv",
+    "tts_column": "loi_thoai",
+    "tts_script_matches_csv": true,
+    "duration_seconds": 7.44,
+    "ffprobe": {
+      "stream_count": 2,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "width": 1080,
+      "height": 1920,
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2
+    },
+    "loudness": {
+      "measurement": "FFmpeg loudnorm input_i on final AAC stream",
+      "integrated_lufs": -15.09,
+      "acceptance_range_lufs": [-16, -14],
+      "ebur128_cross_check_lufs": -15.0
+    },
+    "subtitle_timing": {
+      "provider": "whisper.cpp",
+      "whisper_version": "v1.9.0",
+      "language": "vi",
+      "word_count": 30,
+      "ass_event_count": 30,
+      "mean_absolute_boundary_drift_ms": 0.0,
+      "max_absolute_boundary_drift_ms": 0.0
+    }
+  },
+  "media_policy": "Generated MP4, ASS and word-timing JSON were used in the sandbox audit only, then removed from the repository checkout; no smoke-test media is committed."
+}

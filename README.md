@@ -27,6 +27,10 @@ scripts/background-app.sh status
 
 Dừng ứng dụng bằng `scripts/background-app.sh stop`. Nếu `supervise.sh` hoặc process keeper khác quản lý vòng đời, dùng lệnh foreground `scripts/background-app.sh run`. Ứng dụng mặc định bind `127.0.0.1:8000`; không cần systemd hoặc cron. Xem hướng dẫn [Cloudflare Tunnel](docs/cloudflare-tunnel.md) để ánh xạ hostname công khai an toàn. Có thể chạy `scripts/install-ubuntu.sh` từ bản clone đã có; dùng `VIDEO_APP_DIR` để chọn thư mục cài khác.
 
+## Bằng chứng kiểm chứng Stage 4
+
+Installer được chạy lại trên bản clone sạch; app được khởi động trong sandbox và render một preview thực. Số đo `ffprobe`, FFmpeg `loudnorm` và đối chiếu phụ đề Whisper nằm trong [báo cáo Stage 4](reports/stage4-clean-install/verification.md) cùng [JSON đo máy đọc](reports/stage4-clean-install/verification.json). MP4, ASS và JSON timing sinh ra không được commit.
+
 ## TTS được chọn
 
 Mặc định dùng **VieNeu-TTS v3 Turbo (ONNX/CPU)**, voice preset `Minh Quân`. Mô hình có thể tự lưu/cache ở lần đầu, sau đó tổng hợp tại máy, không cần gọi API cho mỗi video và không có phí theo lượt. Dự án pin SDK `vieneu==3.8.6` trong `requirements-tts.txt`. Trang model nêu license Apache-2.0 cho model, voice preset và audio sinh ra; model chạy CPU/ONNX, hỗ trợ tiếng Việt và 48 kHz. [Model card](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) [SDK](https://github.com/pnnbao97/VieNeu-TTS)

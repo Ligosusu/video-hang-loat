@@ -93,7 +93,7 @@ fi
 chmod 600 "$APP_DIR/.env"
 mkdir -p "$APP_DIR/.video-hang-loat-data"
 chown -R "$APP_USER:$APP_GROUP" "$APP_DIR/.venv" "$APP_DIR/.local" "$APP_DIR/.video-hang-loat-data" "$APP_DIR/.env"
-chmod +x "$APP_DIR/scripts/run-app.sh" "$APP_DIR/scripts/background-app.sh" "$APP_DIR/scripts/setup-whisper.sh"
+chmod +x "$APP_DIR/scripts/run-app.sh" "$APP_DIR/scripts/background-app.sh"
 
 printf '\nCài đặt hoàn tất.\nMã nguồn: %s\nTài khoản chạy: %s\n\n' "$APP_DIR" "$APP_USER"
 printf 'Tiếp theo: chỉnh VIDEO_APP_PASSWORD trong %s/.env (bắt buộc nếu công khai qua Tunnel), rồi chạy:\n' "$APP_DIR"

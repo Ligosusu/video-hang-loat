@@ -8,6 +8,20 @@ Video Hàng Loạt là ứng dụng Python/FastAPI tự host để tạo video h
 
 ![Studio Video Hàng Loạt trên điện thoại](reports/stage3-batch20/ui-evidence/studio-mobile.png)
 
+### Bản giao diện iOS glassmorphism — 06/12/2026
+
+Lớp trình bày được làm mới bằng CSS theo phong cách business/iOS kính mờ; không thay đổi template, JavaScript, API, engine render hay dữ liệu. Ảnh dưới đây là ảnh chụp thực tế trước/sau tại viewport điện thoại 390px và desktop 1440px.
+
+**Điện thoại — 390px (trước / sau)**
+
+<p align="center"><img src="reports/ui-glassmorphism-2026-12-06/before-mobile-390.png" width="48%" alt="Trước: UI mobile 390px"><img src="reports/ui-glassmorphism-2026-12-06/after-mobile-390.png" width="48%" alt="Sau: UI iOS glassmorphism mobile 390px"></p>
+
+**Desktop — 1440px (trước / sau)**
+
+<p align="center"><img src="reports/ui-glassmorphism-2026-12-06/before-desktop-1440.png" width="48%" alt="Trước: UI desktop 1440px"><img src="reports/ui-glassmorphism-2026-12-06/after-desktop-1440.png" width="48%" alt="Sau: UI iOS glassmorphism desktop 1440px"></p>
+
+Ảnh trang Bản quyền & Nguồn tài nguyên sau cập nhật: [390px](reports/ui-glassmorphism-2026-12-06/after-credits-mobile-390.png) · [1440px](reports/ui-glassmorphism-2026-12-06/after-credits-desktop-1440.png). Ảnh kiểm tra tràn ngang ở 320px: [mobile 320px](reports/ui-glassmorphism-2026-12-06/after-mobile-320.png).
+
 ## Cài nhanh trên Ubuntu
 
 Trên Ubuntu có quyền `sudo`, chạy một lệnh để tải mã nguồn, cài FFmpeg, tạo Python virtualenv, cài VieNeu-TTS, biên dịch whisper.cpp và tải model đã xác minh checksum:

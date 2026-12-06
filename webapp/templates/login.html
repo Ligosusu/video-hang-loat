@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eef1f6">
+  <script>(()=>{let saved=null;try{saved=localStorage.getItem('vhl-theme')}catch(_){}const theme=saved==='light'||saved==='dark'?saved:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme})()</script>
   <title>Đăng nhập · Video Hàng Loạt</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <style>
@@ -13,8 +14,14 @@
     @media(max-width:480px){body{padding:16px 13px calc(16px + env(safe-area-inset-bottom))}.login-card{padding:25px 21px;border-radius:25px}.login-brand{margin-bottom:27px}.login-card h1{font-size:27px}.description{font-size:12px;margin-bottom:22px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="/static/theme.css">
+  <script src="/static/theme.js" defer></script>
 </head>
 <body>
+  <button class="theme-toggle login-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Chuyển sang chế độ tối" title="Chuyển sang chế độ tối">
+    <svg data-theme-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg data-theme-icon="moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8a8.9 8.9 0 1 0 11.5 11.5Z"/><path d="m16.7 3.5.4 1.4 1.4.4-1.4.4-.4 1.4-.4-1.4-1.4-.4 1.4-.4.4-1.4Z"/></svg>
+  </button>
   <main class="login-wrap">
     <section class="login-card" aria-labelledby="login-title">
       <div class="login-brand">

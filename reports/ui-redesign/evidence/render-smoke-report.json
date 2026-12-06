@@ -1,6 +1,10 @@
 {
   "result": "PASS",
-  "video_artifact": "One smoke MP4 generated outside the repository; not committed",
+  "captured_at_utc": "2026-12-06T02:45:01+00:00",
+  "command": "python3 -m engine.cli --config config.example.json render --template product_card --csv assets/demo/products.csv --images assets/demo/images --music assets/demo/background-demo.wav --output /tmp/vhl-dark-theme-render --preset 9:16 --limit 1 --no-narration",
+  "video_artifact": "/tmp/vhl-dark-theme-render/001-binh-giu-nhiet-moc-product_card.mp4 (outside repository; not committed)",
+  "template": "product_card",
+  "preset": "9:16",
   "duration_seconds": 5.0,
   "streams": {
     "video": {"codec": "h264", "width": 1080, "height": 1920, "fps": "30/1"},

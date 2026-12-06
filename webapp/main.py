@@ -746,7 +746,8 @@ async def _cleanup_loop() -> None:
 @app.middleware("http")
 async def protect_and_limit(request: Request, call_next):
     path = request.url.path
-    if path not in {"/healthz", "/login"} and not _valid_session_token(request.cookies.get(SESSION_COOKIE)):
+    public_theme_assets = {"/static/theme.css", "/static/theme.js"}
+    if path not in {"/healthz", "/login", *public_theme_assets} and not _valid_session_token(request.cookies.get(SESSION_COOKIE)):
         if path.startswith("/api/"):
             return JSONResponse({"detail": "Phiên đăng nhập không hợp lệ hoặc đã hết hạn."}, status_code=401)
         requested = path + (f"?{request.url.query}" if request.url.query else "")

@@ -6,21 +6,27 @@ Video Hàng Loạt là ứng dụng Python/FastAPI tự host để tạo video h
 
 Giao diện được thiết kế lại theo cấu trúc workspace SaaS: điều hướng/phân cấp rõ, lưới desktop, thao tác mobile một tay, hệ thống kiểu chữ và trạng thái tương tác nhất quán. Trang đăng nhập riêng dùng cùng ngôn ngữ hình ảnh; `app.js`, API nghiệp vụ, engine render và dữ liệu được giữ nguyên; session đăng nhập và tùy chọn journal SQLite được cập nhật riêng theo yêu cầu. Ảnh chụp mới được ghi trực tiếp từ Chromium ở viewport **390×844** và **1440×1000**.
 
+Giao diện hỗ trợ chế độ **Sáng/Tối** trên đăng nhập, studio, thư viện, tiến độ, giới thiệu, hướng dẫn và bản quyền. Lựa chọn được lưu trong trình duyệt; lần đầu dùng thiết lập giao diện hệ thống. Theme tối giữ chất liệu kính mờ, màu nhấn tím và chữ chính có tương phản WCAG AA trở lên.
+
 **Đăng nhập**
 
 <p align="center"><img src="reports/ui-redesign/evidence/login-390.png" width="28%" alt="Đăng nhập mobile 390px"><img src="reports/ui-redesign/evidence/login-1440.png" width="68%" alt="Đăng nhập desktop 1440px"></p>
+<p align="center"><img src="reports/ui-redesign/evidence/login-390-dark.png" width="28%" alt="Đăng nhập tối mobile 390px"><img src="reports/ui-redesign/evidence/login-1440-dark.png" width="68%" alt="Đăng nhập tối desktop 1440px"></p>
 
 **Tạo video — dữ liệu, thiết lập và preview**
 
 <p align="center"><img src="reports/ui-redesign/evidence/studio-390.png" width="28%" alt="Studio mobile 390px"><img src="reports/ui-redesign/evidence/studio-1440.png" width="68%" alt="Studio desktop 1440px"></p>
+<p align="center"><img src="reports/ui-redesign/evidence/studio-390-dark.png" width="28%" alt="Studio tối mobile 390px"><img src="reports/ui-redesign/evidence/studio-1440-dark.png" width="68%" alt="Studio tối desktop 1440px"></p>
 
 **Thư viện prompt & skill**
 
 <p align="center"><img src="reports/ui-redesign/evidence/library-390.png" width="28%" alt="Thư viện mobile 390px"><img src="reports/ui-redesign/evidence/library-1440.png" width="68%" alt="Thư viện desktop 1440px"></p>
+<p align="center"><img src="reports/ui-redesign/evidence/library-390-dark.png" width="28%" alt="Thư viện tối mobile 390px"><img src="reports/ui-redesign/evidence/library-1440-dark.png" width="68%" alt="Thư viện tối desktop 1440px"></p>
 
 **Tiến độ và kết quả mẻ**
 
 <p align="center"><img src="reports/ui-redesign/evidence/progress-390.png" width="28%" alt="Tiến độ mobile 390px"><img src="reports/ui-redesign/evidence/progress-1440.png" width="68%" alt="Tiến độ desktop 1440px"></p>
+<p align="center"><img src="reports/ui-redesign/evidence/progress-390-dark.png" width="28%" alt="Tiến độ tối mobile 390px"><img src="reports/ui-redesign/evidence/progress-1440-dark.png" width="68%" alt="Tiến độ tối desktop 1440px"></p>
 
 Ảnh tiến độ minh họa chỉ trạng thái giao diện qua preview/job API mock của browser QA; **không** được coi là render regression. Render smoke thật (một video H.264/AAC 1080×1920, 30 fps, −15.01 LUFS-I; không bật TTS) có báo cáo tại [`reports/ui-redesign/evidence/render-smoke-report.json`](reports/ui-redesign/evidence/render-smoke-report.json); kết quả đăng nhập, thư viện và responsive nằm trong [`browser-observations.json`](reports/ui-redesign/evidence/browser-observations.json).
 

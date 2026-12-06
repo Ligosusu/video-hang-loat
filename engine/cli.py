@@ -23,7 +23,7 @@ from .speech import script_for_row, synthesize_batch
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("video_hang_loat")
 REQUIRED_COLUMNS = {"tieu_de", "mo_ta", "gia"}
-TEMPLATES = {"slideshow", "product_card", "text_video"}
+TEMPLATES = {"slideshow", "product_card", "text_video", "phong_canh"}
 
 
 def read_rows(csv_path: Path) -> list[dict[str, str]]:
@@ -74,7 +74,7 @@ def run_batch(rows: list[dict[str, str]], template: str, config: dict[str, Any],
 
     # Heavy speech model is initialized once in the parent and used serially. Render
     # processes receive ready WAVs; they never load a model or multiply its RAM use.
-    if config.get("narration", {}).get("enabled", False):
+    if config.get("narration", {}).get("enabled", False) and template != "phong_canh":
         tts_started = time.perf_counter()
         with tempfile.TemporaryDirectory(prefix="batch-tts-", dir=temp_root) as batch_dir:
             try:
@@ -297,6 +297,23 @@ def verify_video(path: Path) -> dict[str, Any]:
 def command_render(args: argparse.Namespace) -> int:
     config = load_config(args.config)
     config["preset"] = args.preset or config["preset"]
+    music_path = Path(args.music).resolve() if args.music else ROOT / "assets" / "demo" / "landscape-music-generated.wav"
+    if args.template == "phong_canh":
+        if args.workers not in (None, 1):
+            raise ValueError("Mẫu phong_canh dùng một worker để giữ tải CPU/RAM thấp.")
+        config.update({"duration_seconds": args.duration if args.duration is not None else 30.0,
+                       "fps": args.fps if args.fps is not None else 24,
+                       "audio_lufs": -15.0, "audio_true_peak_db": -1.5, "audio_lra": 11.0,
+                       "landscape_max_dimension": 960, "workers": 1})
+        config.setdefault("narration", {})["enabled"] = False
+        config.setdefault("subtitles", {})["enabled"] = False
+    else:
+        if not args.music:
+            raise ValueError("Mẫu này cần --music; chỉ phong_canh tự tạo nhạc offline.")
+        if args.duration is not None:
+            config["duration_seconds"] = args.duration
+        if args.fps is not None:
+            config["fps"] = args.fps
     if args.narration is not None:
         config["narration"]["enabled"] = args.narration
     if args.voice:
@@ -304,8 +321,9 @@ def command_render(args: argparse.Namespace) -> int:
     rows = read_rows(Path(args.csv).resolve())
     if args.limit:
         rows = rows[:args.limit]
+    render_workers = 1 if args.template == "phong_canh" else args.workers
     results, stats = run_batch(rows, args.template, config, Path(args.images).resolve() if args.images else None,
-                               Path(args.music).resolve(), Path(args.output).resolve(), args.workers)
+                               music_path, Path(args.output).resolve(), render_workers)
     summary = {"results": results, "run": stats}
     (Path(args.output).resolve() / "render-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(stats, ensure_ascii=False, indent=2))
@@ -485,10 +503,12 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--template", choices=sorted(TEMPLATES), required=True)
     render.add_argument("--csv", required=True)
     render.add_argument("--images", help="Thư mục ảnh (cần cho slideshow/thẻ sản phẩm)")
-    render.add_argument("--music", required=True)
+    render.add_argument("--music", help="Tệp nhạc đầu vào (không cần cho phong_canh)")
     render.add_argument("--output", required=True)
     render.add_argument("--preset", choices=sorted(PRESETS))
     render.add_argument("--workers", type=int)
+    render.add_argument("--duration", type=float, help="Thời lượng giây; mặc định phong_canh là 30")
+    render.add_argument("--fps", type=int, help="FPS; mặc định phong_canh là 24")
     render.add_argument("--limit", type=int)
     render.add_argument("--narration", action=argparse.BooleanOptionalAction, default=None,
                         help="Bật/tắt TTS theo cấu hình; --no-narration giữ nhánh Stage1")

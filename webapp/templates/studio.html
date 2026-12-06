@@ -125,20 +125,20 @@
                 </label><p class="file-meta" id="csv-file-meta" aria-live="polite">Chưa chọn tệp</p>
               </div>
               <div class="field-block field-wide">
-                <label class="field-label" for="images-file">Ảnh sản phẩm <span class="required-mark">Bắt buộc</span></label>
+                <label class="field-label" for="images-file">Ảnh nguồn <span class="required-mark">Bắt buộc</span></label>
                 <label class="dropzone" for="images-file" id="images-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả nhiều ảnh sản phẩm">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 4.5-4.5 3 3 2-2L20 19"/></svg></span>
                   <span class="dropzone-copy"><strong>Thả ảnh vào đây hoặc <span>chọn nhiều ảnh</span></strong><small id="images-hint">Đang tải giới hạn…</small></span><span class="upload-trailing">JPG · PNG · WEBP</span>
                   <input id="images-file" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="images-hint images-file-meta">
                 </label><p class="file-meta" id="images-file-meta" aria-live="polite">Chưa chọn ảnh</p>
               </div>
-              <div class="field-block">
+              <div class="field-block" id="music-field">
                 <label class="field-label" for="music-file">Nhạc nền <span class="optional-mark">Tùy chọn</span></label>
                 <label class="dropzone dropzone-small" for="music-file" id="music-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả nhạc nền">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3h3m11 0a3 3 0 1 1-3-3h3"/></svg></span><span class="dropzone-copy"><strong>Thêm tệp nhạc</strong><small id="music-hint">Đang tải giới hạn…</small></span><input id="music-file" name="music" type="file" accept=".wav,.mp3,.aac,.m4a,.ogg,.flac" aria-describedby="music-hint music-file-meta">
                 </label><p class="file-meta" id="music-file-meta" aria-live="polite">Chưa chọn tệp</p>
               </div>
-              <div class="field-block">
+              <div class="field-block" id="logo-field">
                 <label class="field-label" for="logo-file">Logo thương hiệu <span class="optional-mark">Tùy chọn</span></label>
                 <label class="dropzone dropzone-small" for="logo-file" id="logo-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả logo">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5.1 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></span><span class="dropzone-copy"><strong>Tải logo lên</strong><small id="logo-hint">Đang tải giới hạn…</small></span><input id="logo-file" name="logo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="logo-hint logo-file-meta">
@@ -156,11 +156,12 @@
                 <div class="field-block"><label class="field-label" for="template">Mẫu video</label><div class="select-wrap"><select class="form-control" id="template" name="template" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="template-description">Mô tả mẫu sẽ hiển thị tại đây.</p></div>
               </div>
               <div class="form-row">
-                <div class="field-block"><label class="field-label" for="platform">Nền tảng đăng</label><div class="select-wrap"><select class="form-control" id="platform" name="platform" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="platform-description"></p></div>
-                <div class="field-block"><label class="field-label" for="hook-mode">Cách mở đầu video</label><div class="select-wrap"><select class="form-control" id="hook-mode" name="hook_mode" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="hook-description">Phần mở đầu giúp thu hút sự chú ý trong những giây đầu.</p></div>
+                <div class="field-block" id="platform-field"><label class="field-label" for="platform">Nền tảng đăng</label><div class="select-wrap"><select class="form-control" id="platform" name="platform" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="platform-description"></p></div>
+                <div class="field-block" id="hook-field"><label class="field-label" for="hook-mode">Cách mở đầu video</label><div class="select-wrap"><select class="form-control" id="hook-mode" name="hook_mode" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="hook-description">Phần mở đầu giúp thu hút sự chú ý trong những giây đầu.</p></div>
               </div>
               <div class="field-row" id="hook-text-wrap" hidden><label class="field-label" for="hook-text">Lời mở đầu tùy chỉnh <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="hook-text" name="hook_text" type="text" maxlength="240" placeholder="Nhập câu mở đầu bạn muốn dùng"><p class="field-help">Chỉ sử dụng khi lựa chọn cách mở đầu tùy chỉnh.</p></div>
-              <div class="field-row"><label class="field-label" for="subtitle-preset">Kiểu phụ đề</label><div class="select-wrap"><select class="form-control" id="subtitle-preset" name="subtitle_preset" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="subtitle-description"></p></div>
+              <div class="field-row" id="subtitle-field"><label class="field-label" for="subtitle-preset">Kiểu phụ đề</label><div class="select-wrap"><select class="form-control" id="subtitle-preset" name="subtitle_preset" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="subtitle-description"></p></div>
+              <p class="field-help" id="landscape-mode-note" hidden>Phong cảnh: cần đúng một ảnh; khung 9:16/16:9 theo chiều ảnh, độ dài 30 giây, nhạc ballad không lời tự tạo offline. Ảnh CSV và nhạc tải lên không được chèn vào hình/âm thanh.</p>
               <section class="batch-settings" aria-labelledby="batch-settings-heading">
                 <div class="batch-settings-heading"><div><p class="eyebrow">HÀNG ĐỢI</p><h3 id="batch-settings-heading">Chạy theo từng đợt</h3></div><span class="batch-save-note">Tự lưu trên thiết bị này</span></div>
                 <div class="batch-presets" role="group" aria-label="Mức cài sẵn">
@@ -171,11 +172,11 @@
                 <p class="field-help" id="batch-machine-note">Mức gợi ý dựa trên CPU/RAM khả dụng và cấu hình QA Stage3.</p>
                 <div class="form-row batch-number-fields">
                   <div class="field-block"><label class="field-label" for="batch-size">Video mỗi đợt</label><input class="form-control" id="batch-size" name="batch_size" type="number" min="1" max="500" step="1" value="10" required></div>
-                  <div class="field-block"><label class="field-label" for="workers">Luồng render/đợt</label><input class="form-control" id="workers" name="workers" type="number" min="1" max="6" step="1" value="2" required><p class="field-help" id="workers-help">Số luồng được tự giới hạn theo CPU/RAM của máy.</p></div>
+                  <div class="field-block" id="workers-field"><label class="field-label" for="workers">Luồng render/đợt</label><input class="form-control" id="workers" name="workers" type="number" min="1" max="6" step="1" value="2" required><p class="field-help" id="workers-help">Số luồng được tự giới hạn theo CPU/RAM của máy.</p></div>
                 </div>
                 <div class="batch-estimate" id="batch-estimate" aria-live="polite">Nạp CSV để xem số đợt và ước tính thời gian hoàn thành.</div>
               </section>
-              <details class="advanced-panel"><summary>Tùy chọn nâng cao</summary><div class="advanced-inner"><div><label class="field-label" for="voice">Giọng đọc <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="voice" name="voice" type="text" placeholder="Để trống dùng mặc định"></div></div></details>
+              <details class="advanced-panel" id="voice-panel"><summary>Tùy chọn nâng cao</summary><div class="advanced-inner"><div><label class="field-label" for="voice">Giọng đọc <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="voice" name="voice" type="text" placeholder="Để trống dùng mặc định"></div></div></details>
             </div>
           </section>
 

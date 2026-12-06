@@ -61,11 +61,13 @@ Không chọn `edge-tts` làm mặc định: thư viện chỉ là client LGPL-3
 
 ## Cài đặt
 
-Yêu cầu Python 3.10+ và FFmpeg/ffprobe có `libx264`, AAC, `loudnorm`, `ass`/libass. Mã core chỉ cần Python standard library; cài TTS khi cần lồng tiếng:
+Yêu cầu Python 3.10+ và FFmpeg/ffprobe có `libx264`, AAC, `loudnorm`, `ass`/libass. Engine core dùng NumPy và Pillow ngoài Python standard library; mẫu `phong_canh` không cần SciPy. Cài phần lõi, rồi cài thêm TTS nếu cần lồng tiếng:
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
+pip install -r requirements-core.txt
+# Tùy chọn: chỉ cài thêm nếu cần lồng tiếng
 pip install -r requirements-tts.txt
 python -m engine.cli credits
 python -m engine.cli qa20 --workers 4
@@ -195,3 +197,34 @@ Bài thử dùng VieNeu voiceover, whisper.cpp `small`, profile 1080×1920/30 fp
 
 
 Sau khi batch QA Stage3 và báo cáo QA GĐ3.5 cùng browser/smoke evidence đạt, chạy `bash scripts/package-stage3.sh` để tạo `/home/ubuntu/video-hang-loat-stage3.zip`. Gate kiểm tra số lượng thư viện, Chromium responsive, 12 regression, H.264/AAC 1080×1920, LUFS, Whisper/ASS và hash Stage2; script chạy `zip -T`, giữ README/license/knowledge-pack và loại virtualenv, build Whisper/model, cấu hình `.env` thật, uploads/exports, MP4 QA batch và toàn bộ `reports/gd35-integration/smoke-media/`.
+
+## Mẫu `phong_canh` — chuyển động ảnh phong cảnh cục bộ
+
+Chọn ngành **Phong cảnh & điểm đến** hoặc mẫu **Phong cảnh chuyển động**. Mẫu chỉ nhận đúng một ảnh. Ảnh dọc xuất khung 9:16, ảnh ngang xuất 16:9; mặc định 30 giây ở 24 fps. Nhánh này không dùng title/CSV thành chữ trong hình, không tạo voiceover/phụ đề, không dùng nhạc hay logo tải lên. Engine tự tổng hợp nhạc nền ballad không lời offline, sau đó đo và chuẩn hóa AAC đầu ra về −15 LUFS (dung sai nghiệm thu −14…−16 LUFS).
+
+Chuyển động dùng NumPy/Pillow và FFmpeg, không nạp model, không gọi API/dịch vụ AI bên ngoài, không yêu cầu SciPy. Bộ ước lượng nhẹ tìm đường chân trời và ranh giới bờ theo biến đổi texture/màu; mask bảo vệ các vùng tương phản như thân thuyền/công trình được giãn trước khi áp sóng. Mặt nước nhận gợn 2D nhỏ và vệt phản chiếu lấp lánh; texture mây trôi chậm; dolly-in/pan toàn khung hình rất nhẹ tạo cảm giác máy quay tiến tới. Engine không tạo vật thể hay pixel mới theo ngữ nghĩa như diffusion model. Đây là biến đổi/lấy mẫu lại ảnh tĩnh: mask heuristic có thể nhầm ở cảnh phức tạp, mây/nước không thực sự được tái dựng 3D, và camera move là một phép biến đổi toàn cảnh. Cần xem preview trên ảnh đầu vào thực tế, nhất là nơi có nhà, cây, đường bờ hoặc nhiều vật thể trong vùng nước.
+
+Với bản clone repo, có thể tạo CSV một dòng và render không cần `--music`:
+
+```bash
+printf 'tieu_de,mo_ta,gia\nPhong cảnh,,\n' > input.csv
+python3 -m engine.cli render \
+  --template phong_canh \
+  --csv input.csv \
+  --images ./one-landscape-photo \
+  --output ./landscape-output
+```
+
+Demo thật được render từ ảnh fixture trong repo: [`assets/demo/landscape-sunset.mp4`](assets/demo/landscape-sunset.mp4); script tái lập và JSON số đo ở [`scripts/benchmark_landscape.py`](scripts/benchmark_landscape.py) và [`assets/demo/landscape-sunset-benchmark.json`](assets/demo/landscape-sunset-benchmark.json).
+
+### Benchmark thực tế của template
+
+Lần chạy đầy đủ trên sandbox mất **84,012 giây trong `run_batch`** (84,496 giây wall time), với một worker, affinity giới hạn ở hai CPU logic `[0,1]`, 540×960, 24 fps, 30 giây, H.264 `ultrafast` CRF 21. Tiến trình cha và các tiến trình con có **RSS cộng lớn nhất quan sát được 323,98 MiB**, lấy mẫu mỗi 100 ms trong 842 mẫu; cách cộng RSS tính lặp shared pages và có thể bỏ sót đỉnh ngắn hơn khoảng lấy mẫu. Clip thật dài 30,016 giây, 7.729.590 byte, H.264/AAC stereo 48 kHz, không voice/subtitle; loudness đo trên AAC cuối là **−15,01 LUFS-I**. Trong hai frame tại 0,3 giây và 2,3 giây, sai khác tuyệt đối RGB trung bình bên trong water mask là **2,91/255**, so với **0,52/255** ở vùng trời làm đối chứng. Ở ảnh fixture, mask phân loại 11,67% pixel khung là vùng nước có thể chuyển động và giữ cố định 36,71% của dải nước phát hiện được để bảo vệ vật thể/texture tương phản.
+
+Đây là đo đạc thật trong Manus cloud sandbox Linux aarch64/Python 3.12.3, thấy 6 CPU logic và khoảng 6,45 GiB RAM khả dụng khi render; không tìm thấy cgroup memory cap, GPU hay node NVIDIA và `/dev/shm` ở sandbox là khoảng 1,92 GiB. Affinity hai CPU không tái tạo được CPU chia sẻ quá tải, trần RAM 6 GB, overlay/no-mmap hoặc `/dev/shm` 64 MiB của VPS đích. Vì vậy **84,012 giây và 323,98 MiB là số sandbox, không phải cam kết benchmark VPS**; trên VPS thời gian có thể dài hơn. JSON ghi cả giới hạn đo và điều kiện tái lập.
+
+### Model image-to-video mã nguồn mở
+
+Không có model I2V nào trong task này được chứng minh là chạy thực tế trên cấu hình mục tiêu chỉ CPU, 2 vCPU chia sẻ và RAM 6 GB. Không benchmark SVD, Wan hay LTX trực tiếp trên VPS, nên cũng không khẳng định bằng đo đạc rằng mọi bản lượng tử hóa cộng đồng đều tuyệt đối không thể chạy. Tài liệu chính thức của Stable Video Diffusion XT mô tả 25 frame 576×1024 và khoảng 180 giây trên A100 80 GB; metadata checkpoint chính thức liệt kê U-Net FP16 3.05 GB, image encoder FP16 1.26 GB, VAE FP16 0.20 GB (tổng khoảng 4.20 GiB cho ba thành phần này, chưa tính runtime và working memory). [Model card](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt) [Metadata checkpoint](https://huggingface.co/api/models/stabilityai/stable-video-diffusion-img2vid-xt?blobs=true)
+
+README của Wan2.1 đưa mức 8.19 GB VRAM cho T2V-1.3B và khoảng 4 phút cho 5 giây 480p trên RTX 4090; I2V example dùng checkpoint Wan2.1-I2V-14B, còn bảng benchmark chính thức dựa trên GPU. README của LTX-Video có các model 2B/13B và biến thể FP8, nhưng quy trình inference được tài liệu mô tả với CUDA; không có số liệu CPU-only 2 vCPU/6 GB trong các nguồn này. Các mốc GPU/VRAM đó không được diễn giải thành kết quả benchmark CPU của repo. [Wan2.1 README](https://github.com/Wan-Video/Wan2.1) [LTX-Video README](https://github.com/Lightricks/LTX-Video)

@@ -137,6 +137,9 @@ class Stage3Tests(unittest.TestCase):
         catalog = self.client.get("/api/catalog").json()
         self.assertEqual(catalog["limits"]["csv_mb"], 10)
         self.assertEqual(catalog["limits"]["total_images_mb"], 200)
+        landscape_industry = next(item for item in catalog["industries"] if item["id"] == "landscape")
+        self.assertEqual(landscape_industry["template"], "phong_canh")
+        self.assertIn("phong_canh", {item["id"] for item in catalog["templates"]})
         credits = self.client.get("/api/credits").json()["sources"]
         self.assertTrue(any("whisper.cpp" in str(source).lower() for source in credits))
         self.assertTrue(any("Roboto" in str(source) for source in credits))
@@ -146,6 +149,22 @@ class Stage3Tests(unittest.TestCase):
                          [("light", 5), ("standard", 10), ("maximum", 20)])
         self.assertLessEqual(batch["presets"][2]["workers"], batch["machine"]["max_workers"])
         self.assertEqual(batch["presets"][2]["workers"], min(4, batch["machine"]["max_workers"]))
+
+    def test_landscape_preview_config_is_offline_silent_text_free_and_thirty_seconds(self) -> None:
+        base = Path(self.tmp.name)
+        settings = {"template": "phong_canh", "platform": "youtube", "workers": None}
+        config = main._engine_config(settings, base / "uploads", base / "work")
+        self.assertEqual(config["duration_seconds"], 30)
+        self.assertEqual(config["fps"], 24)
+        self.assertEqual(config["audio_lufs"], -15.0)
+        self.assertFalse(config["narration"]["enabled"])
+        self.assertFalse(config["subtitles"]["enabled"])
+        self.assertIsNone(config["logo_file"])
+        self.assertEqual(config["workers"], 1)
+        self.assertFalse(Path(config["_music_path"]).exists())
+        rows = main._prepare_rows([{"_index": "1", "tieu_de": "No overlay"}],
+                                  {"template": "phong_canh", "hook_mode": "custom", "hook_text": ""})
+        self.assertEqual(rows[0]["_hook_text"], "")
 
     def test_gd35_library_counts_qa_stable_ids_variables_and_special_assets(self) -> None:
         library = load_video_library()

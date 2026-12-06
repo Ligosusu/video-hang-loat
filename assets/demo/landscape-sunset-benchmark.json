@@ -1,0 +1,91 @@
+{
+  "measurement_timestamp_utc": "2026-12-06T04:34:01.671777+00:00",
+  "measurement_scope": "Manus cloud sandbox; NOT the user's target VPS",
+  "host": {
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "python": "3.12.3",
+    "logical_cpus_visible": 6,
+    "allowed_affinity_before_limit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "render_affinity_cpus": [
+      0,
+      1
+    ],
+    "host_mem_total_kib": 8222344,
+    "cgroup_memory": {
+      "status": "cgroup memory limit/peak files unavailable"
+    },
+    "nvidia_smi_available": false,
+    "nvidia_device_nodes": [],
+    "dev_shm_bytes": 2062356480
+  },
+  "benchmark": {
+    "template": "phong_canh",
+    "duration_requested_seconds": 30,
+    "fps_requested": 24,
+    "max_dimension": 960,
+    "workers": 1,
+    "video_crf": 21,
+    "x264_preset": "ultrafast",
+    "elapsed_run_batch_seconds": 84.012,
+    "elapsed_parent_wall_seconds": 84.496,
+    "run_stats": {
+      "cpu_count": 6,
+      "available_ram_gb": 6.45,
+      "ram_reserve_gb": 1.25,
+      "ram_per_worker_gb": 1.5,
+      "ram_cap_workers": 3,
+      "requested_workers": 1,
+      "effective_workers": 1,
+      "elapsed_seconds": 84.012,
+      "jobs": 1,
+      "rendered_jobs": 1,
+      "errors": [],
+      "queue_design": "VieNeu TTS serial parent preflight -> bounded ProcessPoolExecutor for per-video FFmpeg render"
+    },
+    "process_tree_peak_sampled_rss_bytes": 339714048,
+    "process_tree_peak_sampled_rss_mib": 323.98,
+    "rss_sampling_interval_seconds": 0.1,
+    "rss_samples": 842,
+    "rss_method": "sum of process RSS from /proc/<pid>/statm for worker and descendants; periodic samples, may miss sub-100ms spikes and counts shared pages per process",
+    "limitations": [
+      "Affinity limits the job to two logical CPUs but does not reproduce shared-host contention.",
+      "The sandbox has no observable cgroup memory limit here; this does not simulate a 6 GB VPS cap.",
+      "The sandbox filesystem, mmap behavior, /dev/shm size, memory, and CPU scheduling can differ from the target VPS.",
+      "No diffusion image-to-video model was downloaded or benchmarked."
+    ]
+  },
+  "output": {
+    "path": "assets/demo/landscape-sunset.mp4",
+    "file_size_bytes": 7729590,
+    "width": 540,
+    "height": 960,
+    "fps": "24/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": "48000",
+    "audio_channels": 2,
+    "duration_seconds": 30.016,
+    "integrated_lufs_measured_on_aac": -15.01,
+    "loudnorm_target_lufs": -15.0,
+    "no_narration": true,
+    "no_subtitles": true,
+    "water_fraction": 0.1167,
+    "protected_water_fraction": 0.3671,
+    "horizon_y": 543,
+    "shore_y": 732,
+    "water_motion_sample": {
+      "sample_interval_seconds": 2.0,
+      "water_mask_fraction": 0.1166917438271605,
+      "mean_absolute_water_delta_rgb_0_255": 2.9084577560424805,
+      "mean_absolute_sky_control_delta_rgb_0_255": 0.5203204154968262
+    }
+  },
+  "input_fixture": "tests/fixtures-landscape-sunset.jpg"
+}

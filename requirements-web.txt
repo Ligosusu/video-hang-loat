@@ -1,4 +1,5 @@
 # Self-hosted Vietnamese web UI; versions smoke-tested on Python 3.12
+-r requirements-core.txt
 fastapi==0.165.2
 uvicorn[standard]==0.55.0
 python-multipart==0.0.34

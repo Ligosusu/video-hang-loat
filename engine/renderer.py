@@ -13,7 +13,10 @@ import time
 from pathlib import Path
 from typing import Any
 
+from PIL import Image, ImageOps
+
 from .config import PRESETS
+from .landscape import render_landscape_video, write_ballad_track
 from .speech import wav_duration, write_karaoke_ass
 
 LOG = logging.getLogger("video_hang_loat")
@@ -66,6 +69,7 @@ def _run(cmd: list[str], *, progress_label: str | None = None) -> tuple[int, str
                 print(f"{progress_label} | {ts} | tốc độ {speed}", flush=True)
                 last_print = now
     code = proc.wait()
+    proc.stdout.close()
     return code, "\n".join(captured)
 
 
@@ -86,6 +90,14 @@ def _make_visual(row: dict[str, str], images: list[Path], template: str, config:
                  project_root: Path, work: Path, output: Path, dims: tuple[int, int],
                  fps: int, duration: float, label: str) -> Path:
     width, height = dims
+    if template == "phong_canh":
+        if not images:
+            raise ValueError("Mẫu phong_canh cần đúng một ảnh phong cảnh.")
+        info = render_landscape_video(images[0], work / "visual.mp4", duration=duration, fps=fps,
+                                      max_dimension=int(config.get("landscape_max_dimension", 960)),
+                                      crf=int(config.get("video_crf", 21)), label=label)
+        config["_landscape_render"] = info
+        return Path(info["path"])
     font = Path(config["font_file"])
     if not font.is_absolute():
         font = project_root / font
@@ -414,14 +426,27 @@ def render_one(job: dict[str, Any]) -> dict[str, Any]:
     images = sorted(Path(job["images_dir"]).resolve().glob("*")) if job.get("images_dir") else []
     images = [p for p in images if p.suffix.lower() in IMAGE_EXTS]
     music = Path(job["music"]).resolve()
-    if not music.is_file():
+    if template != "phong_canh" and not music.is_file():
         raise FileNotFoundError(f"Không thấy nhạc nền: {music}")
+    if template == "phong_canh" and len(images) != 1:
+        raise ValueError("Mẫu phong_canh chỉ nhận đúng một ảnh nguồn.")
     index = int(row.get("_index", "1"))
     title = row.get("tieu_de", "")
     outfile = output_dir / f"{index:03d}-{_safe_name(title)}-{template}.mp4"
     label = f"[{index:02d}] {outfile.name}"
     preset = config["_dimensions"]
     width, height = int(preset["width"]), int(preset["height"])
+    if template == "phong_canh":
+        with Image.open(images[0]) as source_image:
+            oriented = ImageOps.exif_transpose(source_image)
+            source_w, source_h = oriented.size
+        max_dimension = int(config.get("landscape_max_dimension", 960))
+        if source_h > source_w:
+            width, height = round(max_dimension * 9 / 16), max_dimension
+        else:
+            width, height = max_dimension, round(max_dimension * 9 / 16)
+        width -= width % 2
+        height -= height % 2
     fps = int(config["fps"])
     requested_duration = float(config["duration_seconds"])
     work_root = Path(config["temp_dir"])
@@ -438,6 +463,24 @@ def render_one(job: dict[str, Any]) -> dict[str, Any]:
         visual = _make_visual(row, images, template, visual_config, root, work, outfile,
                               (width, height), fps, requested_duration, label)
         visual_duration = float(config["slide_seconds"]) * len(images) if template == "slideshow" else requested_duration
+        if template == "phong_canh":
+            landscape_info = dict(visual_config.get("_landscape_render") or {})
+            # The renderer derives the exact portrait/landscape canvas from the source image.
+            width, height = int(landscape_info.get("width", width)), int(landscape_info.get("height", height))
+            visual_duration = float(landscape_info.get("duration_seconds", visual_duration))
+            track = write_ballad_track(work / "landscape-ballad.wav", visual_duration)
+            _ffmpeg(["ffmpeg", "-y", "-i", str(visual), "-i", str(track), "-t", f"{visual_duration:.3f}",
+                     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                     "-ar", "48000", "-movflags", "+faststart", str(outfile)], label)
+            measured, passes, loudnorm_log = _two_pass_loudnorm_video(
+                outfile, work, visual_duration, float(config.get("audio_lufs", -15.0)),
+                float(config.get("audio_true_peak_db", -1.5)), float(config.get("audio_lra", 11.0)), label)
+            return {"index": index, "title": "", "template": template, "path": str(outfile),
+                    "width": width, "height": height, "duration": round(visual_duration, 3),
+                    "target_lufs": float(config.get("audio_lufs", -15.0)), "analysis": measured,
+                    "loudnorm_passes": passes, "has_narration": False, "has_subtitles": False,
+                    "audio_style": "offline-instrumental-ballad", "motion_engine": "numpy-image-warp",
+                    "landscape": landscape_info, "ffmpeg_audio_log": loudnorm_log[-1600:]}
         if narration:
             voice_path = Path(narration["path"]).resolve()
             duration_from_file = wav_duration(voice_path)

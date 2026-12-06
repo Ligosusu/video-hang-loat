@@ -455,6 +455,12 @@
     }
     function updateBatchEstimate() {
       if (!batchEstimate) return;
+      if ($('#template')?.value === 'phong_canh') {
+        batchEstimate.textContent = csvDataRows === null
+          ? 'Mẫu phong_canh xuất mặc định 30 giây/video; thời gian render phụ thuộc CPU và ảnh nguồn.'
+          : `${csvDataRows} video. Mẫu phong_canh xuất 30 giây/video mặc định, chạy tuần tự một worker; thời gian thực phụ thuộc CPU và ảnh nguồn.`;
+        return;
+      }
       if (csvDataRows === null) {
         batchEstimate.textContent = 'Nạp CSV để xem số đợt và ước tính thời gian hoàn thành.';
         return;
@@ -540,6 +546,35 @@
       const selected = Array.from(select.options).find((option) => option.value === preferred) || select.options[1];
       if (selected) select.value = selected.value;
     }
+    function toggleLandscapeMode() {
+      const active = $('#template')?.value === 'phong_canh';
+      [['music-field', active], ['logo-field', active], ['hook-field', active],
+       ['platform-field', active], ['subtitle-field', active], ['workers-field', active], ['voice-panel', active]].forEach(([id, hidden]) => {
+        const element = document.getElementById(id);
+        if (element) element.hidden = hidden;
+      });
+      const workers = $('#workers');
+      if (workers) {
+        if (active && !workers.disabled) {
+          workers.dataset.preLandscapeValue = workers.value;
+          workers.value = '1';
+          workers.disabled = true;
+        } else if (!active && workers.disabled) {
+          workers.disabled = false;
+          workers.value = workers.dataset.preLandscapeValue || workers.value;
+        }
+      }
+      const note = $('#landscape-mode-note');
+      if (note) note.hidden = !active;
+      const imagesHint = $('#images-hint');
+      if (imagesHint) {
+        imagesHint.dataset.defaultText ||= imagesHint.textContent;
+        imagesHint.textContent = active
+          ? 'Phong cảnh cần đúng một ảnh · ảnh dọc/ngang quyết định khung hình.'
+          : imagesHint.dataset.defaultText;
+      }
+      updateBatchEstimate();
+    }
     function updateTemplate() {
       const industry = $('#industry');
       const template = $('#template');
@@ -550,6 +585,7 @@
       const option = template.options[template.selectedIndex];
       const help = $('#template-description');
       if (help) help.textContent = option?.dataset.description || selected?.description || 'Chọn mẫu video phù hợp với sản phẩm.';
+      toggleLandscapeMode();
     }
     function updateDescription(selectId, targetId, items) {
       const select = document.getElementById(selectId);
@@ -574,7 +610,11 @@
       const logo = fileSpecs.logo.input?.files?.[0];
       if (!csv) errors.push(['csv', 'Vui lòng chọn tệp CSV.']);
       if (csv && !csv.name.toLowerCase().endsWith('.csv') && csv.type !== 'text/csv') errors.push(['csv', 'Tệp dữ liệu cần có định dạng CSV.']);
-      if (!images.length) errors.push(['images', 'Vui lòng chọn ít nhất một ảnh sản phẩm.']);
+      if (!images.length) errors.push(['images', $('#template')?.value === 'phong_canh'
+        ? 'Vui lòng chọn đúng một ảnh phong cảnh.' : 'Vui lòng chọn ít nhất một ảnh sản phẩm.']);
+      if ($('#template')?.value === 'phong_canh' && images.length !== 1) {
+        errors.push(['images', 'Mẫu phong_canh chỉ nhận đúng một ảnh nguồn.']);
+      }
       const checks = [
         ['csv', csv, 'csv_mb', 'CSV'],
         ['music', music, 'music_mb', 'Nhạc nền'],
@@ -682,7 +722,18 @@
         updateTemplate();
         updateDescription('industry', 'industry-description', catalog.industries);
       });
-      $('#template')?.addEventListener('change', updateTemplate);
+      $('#template')?.addEventListener('change', () => {
+        const selectedTemplate = $('#template')?.value;
+        const selectedIndustry = (catalog.industries || []).find((item) => item.template === selectedTemplate);
+        if (selectedIndustry && industry) {
+          industry.value = selectedIndustry.id;
+          updateDescription('industry', 'industry-description', catalog.industries);
+        }
+        const option = $('#template').options[$('#template').selectedIndex];
+        const help = $('#template-description');
+        if (help) help.textContent = option?.dataset.description || selectedIndustry?.description || 'Chọn mẫu video phù hợp.';
+        toggleLandscapeMode();
+      });
       $('#platform')?.addEventListener('change', () => updateDescription('platform', 'platform-description', catalog.platforms));
       $('#hook-mode')?.addEventListener('change', () => updateDescription('hook-mode', 'hook-description', catalog.hooks));
       $('#subtitle-preset')?.addEventListener('change', () => updateDescription('subtitle-preset', 'subtitle-description', catalog.subtitles));
@@ -750,6 +801,9 @@
         const data = new FormData(form);
         data.delete('images');
         Array.from(fileSpecs.images.input.files).forEach((file) => data.append('images', file));
+        if ($('#template')?.value === 'phong_canh') {
+          ['music', 'logo', 'hook_text', 'voice'].forEach((name) => data.delete(name));
+        }
         const result = await apiRequest('/api/previews', { method: 'POST', body: data });
         if (!result.preview_id || !result.video_url) throw new Error('Phản hồi preview thiếu mã hoặc đường dẫn video.');
         const videoUrl = safeUrl(result.video_url);

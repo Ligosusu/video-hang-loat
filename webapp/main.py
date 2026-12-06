@@ -66,6 +66,7 @@ TEMPLATES = [
     {"id": "product_card", "label": "Thẻ sản phẩm", "description": "Một ảnh sản phẩm, tên/mô tả/giá và logo; phù hợp giới thiệu một mặt hàng."},
     {"id": "slideshow", "label": "Trình chiếu ảnh", "description": "Chuyển động nhẹ trên chuỗi ảnh; phù hợp kể câu chuyện hoặc giới thiệu nhiều góc."},
     {"id": "text_video", "label": "Thông điệp chữ", "description": "Nền đồ họa chữ, không phụ thuộc bố cục ảnh sản phẩm."},
+    {"id": "phong_canh", "label": "Phong cảnh chuyển động", "description": "Từ một ảnh duy nhất: gợn nước, mây trôi nhẹ, dolly chậm và nhạc ballad không lời 30 giây; không chữ, không voiceover. Khung dọc/ngang theo ảnh."},
 ]
 INDUSTRIES = [
     {"id": "retail", "label": "Bán lẻ & sản phẩm", "template": "product_card", "description": "Bố cục thẻ sản phẩm. Lựa chọn của ứng dụng dựa trên pipeline video ngắn trong knowledge-pack; nhãn ngành là ánh xạ nội bộ."},
@@ -75,6 +76,7 @@ INDUSTRIES = [
     {"id": "home", "label": "Nhà cửa & phong cách sống", "template": "slideshow", "description": "Trình chiếu không gian/sản phẩm theo thứ tự ảnh đã nạp."},
     {"id": "education", "label": "Giáo dục & dịch vụ", "template": "text_video", "description": "Thông điệp chữ dùng tiêu đề, mô tả và giá/dòng phí trong CSV."},
     {"id": "travel", "label": "Du lịch & lưu trú", "template": "slideshow", "description": "Trình chiếu điểm đến/phòng nghỉ; sử dụng hình ảnh và thông tin được cấp quyền."},
+    {"id": "landscape", "label": "Phong cảnh & điểm đến", "template": "phong_canh", "description": "Một ảnh phong cảnh; chuyển động thuật toán cục bộ, nhạc ballad không lời, 30 giây mặc định."},
 ]
 HOOKS = [
     {"id": "curiosity", "label": "Gợi tò mò", "description": "Mở đầu bằng câu hỏi trung tính về sản phẩm; mô-típ từ khung hook trong knowledge-pack."},
@@ -418,7 +420,7 @@ def _prepare_rows(rows: list[dict[str, str]], settings: dict[str, Any]) -> list[
     result = []
     for row in rows:
         item = dict(row)
-        item["_hook_text"] = _make_hook(item, settings)
+        item["_hook_text"] = "" if settings.get("template") == "phong_canh" else _make_hook(item, settings)
         result.append(item)
     return result
 
@@ -430,7 +432,9 @@ def _engine_config(settings: dict[str, Any], upload_dir: Path, work_dir: Path) -
     preset, width, height = PLATFORM_MAP[platform]
     config = load_config(ROOT / "config.example.json")
     logo_path = next((str(p) for p in upload_dir.glob("logo.*") if p.is_file()), None)
-    config.update({"preset": preset, "fps": 30, "duration_seconds": 5, "audio_lufs": -15.0,
+    landscape_mode = settings.get("template") == "phong_canh"
+    config.update({"preset": preset, "fps": 24 if landscape_mode else 30,
+                   "duration_seconds": 30 if landscape_mode else 5, "audio_lufs": -15.0,
                    "audio_true_peak_db": -1.5, "audio_lra": 11.0,
                    "font_file": str(ROOT / "assets/fonts/Roboto-Regular.ttf"),
                    "brand_name": "Cờ Đầu", "logo_file": logo_path,
@@ -438,25 +442,30 @@ def _engine_config(settings: dict[str, Any], upload_dir: Path, work_dir: Path) -
     voice = str(settings.get("voice") or "Minh Quân").strip()
     if len(voice) > 100:
         raise HTTPException(422, "Tên giọng đọc quá dài.")
-    config["narration"].update({"enabled": True, "provider": "vieneu", "mode": "v3turbo", "voice": voice,
+    config["narration"].update({"enabled": not landscape_mode, "provider": "vieneu", "mode": "v3turbo", "voice": voice,
                                 "include_title": True, "include_description": True, "include_price": False})
     style = next((item for item in SUBTITLES if item["id"] == settings.get("subtitle_preset")), SUBTITLES[0])
-    config["subtitles"].update({"enabled": True, "timing_provider": "whisper.cpp",
+    config["subtitles"].update({"enabled": not landscape_mode, "timing_provider": "whisper.cpp",
                                 "highlight_hex": style["highlight_hex"], "primary_hex": style["primary_hex"],
                                 "outline_hex": style["outline_hex"], "font_height_divisor": style["font_height_divisor"],
                                 "margin_v": max(50, height // 14)})
     config["whisper"] = {"threads": 4, "dtw": True}
-    config["workers"] = int(settings.get("workers") or 0) or None
+    config["workers"] = 1 if landscape_mode else (int(settings.get("workers") or 0) or None)
     config["slide_seconds"] = 2.5
-    music = upload_dir / "music" / "background"
+    config["logo_file"] = None if landscape_mode else logo_path
+    config["x264_preset"] = "ultrafast" if landscape_mode else config["x264_preset"]
+    config["landscape_max_dimension"] = 960
+    music = work_dir / "landscape-ballad-is-synthesized-at-render.wav" if landscape_mode else upload_dir / "music" / "background"
     music_files = list((upload_dir / "music").glob("background.*"))
-    if music_files:
+    if landscape_mode:
+        pass
+    elif music_files:
         music = music_files[0]
     else:
         music = upload_dir / "music" / "silence.wav"
         if not music.is_file():
             _make_silent_audio(music)
-    if not music.is_file():
+    if not landscape_mode and not music.is_file():
         raise HTTPException(422, "Không có nhạc nền hoặc không thể tạo track im lặng.")
     config["_music_path"] = str(music)
     return config
@@ -907,11 +916,11 @@ async def create_preview(
             image_total += await _store_upload(image, target, LIMITS["image_mb"] * 1024 * 1024, kind="image")
         if image_total > LIMITS["total_images_mb"] * 1024 * 1024:
             raise HTTPException(413, f"Tổng dung lượng ảnh vượt {LIMITS['total_images_mb']} MiB; đã từ chối cả đợt nạp.")
-        if music:
+        if music and template != "phong_canh":
             original = Path((music.filename or "music.wav").replace("\\", "/")).name
             await _store_upload(music, upload_dir / "music" / f"background{Path(original).suffix.lower()}",
                                 LIMITS["music_mb"] * 1024 * 1024, kind="audio")
-        if logo:
+        if logo and template != "phong_canh":
             original = Path((logo.filename or "logo.png").replace("\\", "/")).name
             ext = Path(original).suffix.lower()
             if ext not in ALLOWED_IMAGES:
@@ -925,7 +934,9 @@ async def create_preview(
             raise HTTPException(422, f"CSV tối đa {MAX_CSV_ROWS} dòng dữ liệu cho mỗi mẻ.")
         if template in {"product_card", "slideshow"} and not list(image_dir.glob("*")):
             raise HTTPException(422, "Mẫu này cần ít nhất một ảnh.")
-        worker_count = int(workers) if workers else None
+        if template == "phong_canh" and len(list(image_dir.glob("*"))) != 1:
+            raise HTTPException(422, "Mẫu phong_canh chỉ nhận đúng một ảnh nguồn.")
+        worker_count = 1 if template == "phong_canh" else (int(workers) if workers else None)
         settings = {"industry": industry, "template": template, "platform": platform, "hook_mode": hook_mode,
                     "hook_text": hook_text.strip(), "subtitle_preset": subtitle_preset,
                     "voice": voice.strip(), "workers": worker_count,
@@ -949,8 +960,9 @@ async def create_preview(
                           str(upload_dir), str(output_dir), str(video_path), prepared[0].get("tieu_de", "Preview"), len(rows)))
         return {"preview_id": preview_id, "video_url": f"/files/previews/{preview_id}/preview.mp4",
                 "expires_at": _iso(expires), "row_title": prepared[0].get("tieu_de", "Preview"),
-                "settings": {"template": template, "platform": platform, "width": config["_dimensions"]["width"],
-                             "height": config["_dimensions"]["height"], "subtitle_preset": subtitle_preset,
+                "settings": {"template": template, "platform": platform, "width": int(results[0]["width"]),
+                             "height": int(results[0]["height"]), "duration_seconds": float(results[0]["duration"]),
+                             "subtitle_preset": subtitle_preset,
                              "batch_size": int(batch_size), "workers": worker_count}}
     except HTTPException:
         _safe_remove(str(upload_dir))

@@ -1,2 +1,3 @@
 # Optional local Vietnamese TTS backend (CPU/ONNX supported)
+-r requirements-core.txt
 vieneu==3.8.6

@@ -2,25 +2,27 @@
 
 Video Hàng Loạt là ứng dụng Python/FastAPI tự host để tạo video hàng loạt từ CSV, ảnh và âm thanh. Engine có hàng đợi nhiều worker, VieNeu TTS tiếng Việt, phụ đề karaoke căn theo timestamp Whisper, ducking nhạc, logo/intro/outro; Web UI có xem trước và duyệt, tiến độ theo đợt, tải từng video hoặc ZIP, Telegram tùy chọn, giới hạn tệp và tự dọn dữ liệu sau 24 giờ. Dự án chạy local hoặc trên Ubuntu/VPS do chủ máy quản lý.
 
-### Ảnh giao diện
+### Redesign SaaS business — 06/12/2026
 
-![Studio Video Hàng Loạt trên máy tính](reports/stage3-batch20/ui-evidence/studio-desktop.png)
+Giao diện được thiết kế lại theo cấu trúc workspace SaaS: điều hướng/phân cấp rõ, lưới desktop, thao tác mobile một tay, hệ thống kiểu chữ và trạng thái tương tác nhất quán. Trang đăng nhập riêng dùng cùng ngôn ngữ hình ảnh; `app.js`, API nghiệp vụ, engine render và dữ liệu được giữ nguyên; session đăng nhập và tùy chọn journal SQLite được cập nhật riêng theo yêu cầu. Ảnh chụp mới được ghi trực tiếp từ Chromium ở viewport **390×844** và **1440×1000**.
 
-![Studio Video Hàng Loạt trên điện thoại](reports/stage3-batch20/ui-evidence/studio-mobile.png)
+**Đăng nhập**
 
-### Bản giao diện iOS glassmorphism — 06/12/2026
+<p align="center"><img src="reports/ui-redesign/evidence/login-390.png" width="28%" alt="Đăng nhập mobile 390px"><img src="reports/ui-redesign/evidence/login-1440.png" width="68%" alt="Đăng nhập desktop 1440px"></p>
 
-Lớp trình bày được làm mới bằng CSS theo phong cách business/iOS kính mờ; không thay đổi template, JavaScript, API, engine render hay dữ liệu. Ảnh dưới đây là ảnh chụp thực tế trước/sau tại viewport điện thoại 390px và desktop 1440px.
+**Tạo video — dữ liệu, thiết lập và preview**
 
-**Điện thoại — 390px (trước / sau)**
+<p align="center"><img src="reports/ui-redesign/evidence/studio-390.png" width="28%" alt="Studio mobile 390px"><img src="reports/ui-redesign/evidence/studio-1440.png" width="68%" alt="Studio desktop 1440px"></p>
 
-<p align="center"><img src="reports/ui-glassmorphism-2026-12-06/before-mobile-390.png" width="48%" alt="Trước: UI mobile 390px"><img src="reports/ui-glassmorphism-2026-12-06/after-mobile-390.png" width="48%" alt="Sau: UI iOS glassmorphism mobile 390px"></p>
+**Thư viện prompt & skill**
 
-**Desktop — 1440px (trước / sau)**
+<p align="center"><img src="reports/ui-redesign/evidence/library-390.png" width="28%" alt="Thư viện mobile 390px"><img src="reports/ui-redesign/evidence/library-1440.png" width="68%" alt="Thư viện desktop 1440px"></p>
 
-<p align="center"><img src="reports/ui-glassmorphism-2026-12-06/before-desktop-1440.png" width="48%" alt="Trước: UI desktop 1440px"><img src="reports/ui-glassmorphism-2026-12-06/after-desktop-1440.png" width="48%" alt="Sau: UI iOS glassmorphism desktop 1440px"></p>
+**Tiến độ và kết quả mẻ**
 
-Ảnh trang Bản quyền & Nguồn tài nguyên sau cập nhật: [390px](reports/ui-glassmorphism-2026-12-06/after-credits-mobile-390.png) · [1440px](reports/ui-glassmorphism-2026-12-06/after-credits-desktop-1440.png). Ảnh kiểm tra tràn ngang ở 320px: [mobile 320px](reports/ui-glassmorphism-2026-12-06/after-mobile-320.png).
+<p align="center"><img src="reports/ui-redesign/evidence/progress-390.png" width="28%" alt="Tiến độ mobile 390px"><img src="reports/ui-redesign/evidence/progress-1440.png" width="68%" alt="Tiến độ desktop 1440px"></p>
+
+Ảnh tiến độ minh họa chỉ trạng thái giao diện qua preview/job API mock của browser QA; **không** được coi là render regression. Render smoke thật (một video H.264/AAC 1080×1920, 30 fps, −15.01 LUFS-I; không bật TTS) có báo cáo tại [`reports/ui-redesign/evidence/render-smoke-report.json`](reports/ui-redesign/evidence/render-smoke-report.json); kết quả đăng nhập, thư viện và responsive nằm trong [`browser-observations.json`](reports/ui-redesign/evidence/browser-observations.json).
 
 ## Cài nhanh trên Ubuntu
 
@@ -125,14 +127,14 @@ Mở `http://127.0.0.1:8000`. Installer lấy whisper.cpp v1.9.0 ở commit `86c
 
 ### VPS và bảo vệ truy cập
 
-Mặc định server chỉ bind `127.0.0.1`. Muốn bind ra mạng, bắt buộc đặt mật khẩu Basic Auth và dùng TLS/reverse proxy:
+Mặc định server bind `127.0.0.1` và luôn yêu cầu `VIDEO_APP_PASSWORD`, kể cả khi chạy local. Ứng dụng hiển thị trang đăng nhập riêng; mật khẩu hợp lệ tạo cookie phiên HMAC `HttpOnly`, `SameSite=Strict`, tự hết hạn sau 12 giờ. Mọi route trừ `/healthz` và `/login` đều cần phiên hợp lệ; trình duyệt không còn hiện hộp thoại Basic Auth. Khi mở ra mạng, vẫn phải dùng TLS/reverse proxy:
 
 ```bash
 export VIDEO_APP_PASSWORD='thay-bang-chuoi-bi-mat-dai-ngau-nhien'
 .venv/bin/python run_web.py --host 0.0.0.0 --port 8000
 ```
 
-Không mở cổng public khi chưa có HTTPS/firewall phù hợp; mẫu biến môi trường là `.env.example` (không chứa credential). Có thể đặt `VIDEO_APP_DATA_DIR` tới ổ đĩa bền vững riêng. Chạy một Uvicorn worker để tránh nhiều bản tiến trình cùng nhận job; app tuần tra xóa dữ liệu mỗi 15 phút. Dữ liệu upload, preview, video xuất và ZIP hết hạn sau 24 giờ; preview đang chạy không bị dọn giữa chừng.
+Không mở cổng public khi chưa có HTTPS/firewall phù hợp; mẫu biến môi trường là `.env.example` (không chứa credential). `VIDEO_DB_JOURNAL` nhận `WAL` hoặc `DELETE`, mặc định thử `WAL` và tự fallback sang `DELETE` nếu WAL không được filesystem hỗ trợ. Có thể đặt `VIDEO_DB_JOURNAL=DELETE` để ép chế độ tương thích hoặc đặt `VIDEO_APP_DATA_DIR` tới ổ đĩa bền vững riêng. Chạy một Uvicorn worker để tránh nhiều bản tiến trình cùng nhận job; app tuần tra xóa dữ liệu mỗi 15 phút. Dữ liệu upload, preview, video xuất và ZIP hết hạn sau 24 giờ; preview đang chạy không bị dọn giữa chừng.
 
 ### Luồng dùng và tính năng
 

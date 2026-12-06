@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -37,6 +38,9 @@ class FakeUpload:
 class Stage3Tests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory(prefix="stage3-web-test-")
+        self.env_patch = patch.dict(os.environ, {"VIDEO_APP_PASSWORD": "stage3-test-password",
+                                                "VIDEO_DB_JOURNAL": "WAL"})
+        self.env_patch.start()
         base = Path(self.tmp.name)
         self.patches = [
             patch.object(main, "DATA", base / "data"),
@@ -50,12 +54,63 @@ class Stage3Tests(unittest.TestCase):
             item.start()
         self.client = TestClient(main.app)
         self.client.__enter__()
+        login = self.client.post("/login", data={"password": "stage3-test-password"}, follow_redirects=False)
+        if login.status_code != 303:
+            raise AssertionError(f"Stage3 test setup login failed: HTTP {login.status_code}")
 
     def tearDown(self) -> None:
         self.client.__exit__(None, None, None)
         for item in reversed(self.patches):
             item.stop()
+        self.env_patch.stop()
         self.tmp.cleanup()
+
+    def test_login_cookie_wrong_password_logout_and_protected_routes(self) -> None:
+        self.client.cookies.clear()
+        denied_page = self.client.get("/", follow_redirects=False)
+        self.assertEqual(denied_page.status_code, 303)
+        self.assertTrue(denied_page.headers["location"].startswith("/login?"))
+        self.assertEqual(self.client.get("/healthz").status_code, 200)
+        self.assertEqual(self.client.get("/login").status_code, 200)
+
+        denied_api = self.client.get("/api/catalog", follow_redirects=False)
+        self.assertEqual(denied_api.status_code, 401)
+        self.assertIn("Phiên đăng nhập", denied_api.json()["detail"])
+        denied_static = self.client.get("/static/app.css", follow_redirects=False)
+        self.assertEqual(denied_static.status_code, 303)
+
+        wrong = self.client.post("/login", data={"password": "incorrect"}, follow_redirects=False)
+        self.assertEqual(wrong.status_code, 401)
+        self.assertIn("Mật khẩu chưa chính xác", wrong.text)
+        self.assertIsNone(self.client.cookies.get(main.SESSION_COOKIE))
+
+        accepted = self.client.post("/login", data={"password": "stage3-test-password", "next": "/guide"},
+                                    follow_redirects=False)
+        self.assertEqual(accepted.status_code, 303)
+        self.assertEqual(accepted.headers["location"], "/guide")
+        cookie_header = accepted.headers.get("set-cookie", "")
+        self.assertIn("httponly", cookie_header.lower())
+        self.assertIn("samesite=strict", cookie_header.lower())
+        token = self.client.cookies.get(main.SESSION_COOKIE)
+        self.assertTrue(main._valid_session_token(token))
+        self.assertEqual(self.client.get("/api/catalog").status_code, 200)
+
+        logout = self.client.post("/logout", follow_redirects=False)
+        self.assertEqual(logout.status_code, 303)
+        self.assertEqual(logout.headers["location"], "/login?signed_out=1")
+        self.assertIsNone(self.client.cookies.get(main.SESSION_COOKIE))
+        self.assertEqual(self.client.get("/", follow_redirects=False).status_code, 303)
+        self.assertIn("Bạn đã đăng xuất an toàn", self.client.get("/login?signed_out=1").text)
+
+    def test_sqlite_delete_journal_override(self) -> None:
+        isolated_db = main.DATA / "delete-journal.sqlite3"
+        with patch.object(main, "DB", isolated_db), patch.dict(os.environ, {"VIDEO_DB_JOURNAL": "DELETE"}):
+            conn = main._db()
+            try:
+                mode = str(conn.execute("PRAGMA journal_mode").fetchone()[0]).upper()
+            finally:
+                conn.close()
+        self.assertEqual(mode, "DELETE")
 
     def _preview_row(self) -> tuple[str, Path]:
         preview_id = "a" * 32

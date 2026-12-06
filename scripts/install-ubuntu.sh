@@ -96,7 +96,7 @@ chown -R "$APP_USER:$APP_GROUP" "$APP_DIR/.venv" "$APP_DIR/.local" "$APP_DIR/.vi
 chmod +x "$APP_DIR/scripts/run-app.sh" "$APP_DIR/scripts/background-app.sh"
 
 printf '\nCài đặt hoàn tất.\nMã nguồn: %s\nTài khoản chạy: %s\n\n' "$APP_DIR" "$APP_USER"
-printf 'Tiếp theo: chỉnh VIDEO_APP_PASSWORD trong %s/.env (bắt buộc nếu công khai qua Tunnel), rồi chạy:\n' "$APP_DIR"
+printf 'Tiếp theo: đặt VIDEO_APP_PASSWORD trong %s/.env (bắt buộc để khởi chạy trang đăng nhập), rồi chạy:\n' "$APP_DIR"
 printf '  cd %q && scripts/background-app.sh start\n' "$APP_DIR"
 printf 'Kiểm tra: scripts/background-app.sh status | dừng: scripts/background-app.sh stop\n'
 printf 'Không cài systemd service hoặc cron job.\n'

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef1f6">
+  <title>Đăng nhập · Video Hàng Loạt</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <style>
+    :root{color-scheme:light;--ink:#17202d;--muted:#667386;--line:rgba(38,55,80,.12);--accent:#5b63d9;--accent-strong:#474fc1;--red:#b4384d;--red-soft:#fff0f1;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}html,body{min-width:320px;min-height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(ellipse at 15% 8%,rgba(207,216,248,.8),transparent 28rem),radial-gradient(ellipse at 92% 88%,rgba(209,231,225,.65),transparent 25rem),linear-gradient(145deg,#f8f9fb,#edf1f6 58%,#f6f7f9)}
+    button,input{font:inherit}button{-webkit-tap-highlight-color:transparent}.login-wrap{width:min(100%,430px)}.login-card{position:relative;overflow:hidden;padding:34px;border:1px solid rgba(255,255,255,.96);border-radius:30px;background:rgba(255,255,255,.78);box-shadow:0 2px 8px rgba(25,39,62,.04),0 25px 65px rgba(35,51,78,.13),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(24px) saturate(145%);backdrop-filter:blur(24px) saturate(145%)}.login-card:before{position:absolute;top:-90px;right:-65px;width:210px;height:210px;border-radius:50%;background:rgba(121,131,223,.09);filter:blur(34px);content:"";pointer-events:none}.login-card>*{position:relative}.login-brand{display:flex;align-items:center;gap:11px;margin-bottom:34px}.brand-mark{display:grid;width:42px;height:42px;place-items:center;border:1px solid rgba(255,255,255,.98);border-radius:14px;color:var(--accent);background:linear-gradient(145deg,#fff,#eff0ff);box-shadow:0 5px 14px rgba(57,67,134,.1),inset 0 1px 0 #fff}.brand-mark svg{width:28px;height:28px}.brand-name{color:#303a4b;font-size:14px;font-weight:650;letter-spacing:-.25px}.brand-name strong{color:var(--ink);font-weight:790}.eyebrow{margin:0 0 8px;color:#718096;font-size:10px;font-weight:780;letter-spacing:1px;text-transform:uppercase}.login-card h1{margin:0 0 9px;font-size:29px;font-weight:760;letter-spacing:-1px;line-height:1.15}.description{margin:0 0 25px;color:var(--muted);font-size:13px;line-height:1.65}.login-form{display:grid;gap:12px}.field-label{display:block;margin:0 0 7px;color:#3b485c;font-size:12px;font-weight:720}.password-wrap{position:relative}.password-input{display:block;width:100%;min-height:52px;padding:0 56px 0 14px;border:1px solid rgba(46,65,90,.16);border-radius:14px;color:var(--ink);background:rgba(255,255,255,.92);font-size:14px;transition:border-color .16s,box-shadow .16s}.password-input::placeholder{color:#a0a9b6}.password-input:focus{border-color:rgba(91,99,217,.68);outline:0;box-shadow:0 0 0 4px rgba(91,99,217,.11)}.password-toggle{position:absolute;top:4px;right:4px;display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:11px;color:#707d8e;background:transparent;cursor:pointer}.password-toggle:hover{color:var(--accent-strong);background:#f1f2ff}.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.submit-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin-top:4px;padding:0 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;background:linear-gradient(135deg,#636be1,#535bcf);box-shadow:0 8px 19px rgba(77,85,195,.2),inset 0 1px 0 rgba(255,255,255,.22);font-size:13px;font-weight:740;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s}.submit-button:hover{transform:translateY(-1px);background:linear-gradient(135deg,#5962d4,#474fc1);box-shadow:0 11px 23px rgba(77,85,195,.23)}.submit-button:active{transform:translateY(0)}.submit-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.login-error{margin:0;padding:11px 12px;border:1px solid rgba(180,56,77,.13);border-radius:12px;color:var(--red);background:var(--red-soft);font-size:12px;line-height:1.5}.login-message{margin:0;padding:10px 12px;border:1px solid rgba(24,124,99,.12);border-radius:12px;color:#28765f;background:#edf8f3;font-size:11px;line-height:1.5}.login-footer{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px 0 0;color:#7a8797;font-size:10px}.login-footer svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.login-error[hidden],.login-message[hidden]{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}:focus-visible{outline:3px solid rgba(91,99,217,.5);outline-offset:3px}
+    @media(max-width:480px){body{padding:16px 13px calc(16px + env(safe-area-inset-bottom))}.login-card{padding:25px 21px;border-radius:25px}.login-brand{margin-bottom:27px}.login-card h1{font-size:27px}.description{font-size:12px;margin-bottom:22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="login-wrap">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="19" height="22" rx="6" fill="currentColor" opacity=".13"/><path d="M12 10.5a1 1 0 0 1 1.5-.87l9 5.2a1.35 1.35 0 0 1 0 2.34l-9 5.2a1 1 0 0 1-1.5-.87z" fill="currentColor"/><path d="M24 9.5h2.2a2.8 2.8 0 0 1 2.8 2.8v7.4a2.8 2.8 0 0 1-2.8 2.8H24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Video <strong>Hàng Loạt</strong></span>
+      </div>
+      <p class="eyebrow">KHÔNG GIAN LÀM VIỆC RIÊNG</p>
+      <h1 id="login-title">Đăng nhập</h1>
+      <p class="description">Nhập mật khẩu workspace để tiếp tục đến studio tạo video của bạn.</p>
+      {% if error %}<p class="login-error" role="alert">{{ error|e }}</p>{% endif %}
+      {% if message %}<p class="login-message" role="status">{{ message|e }}</p>{% endif %}
+      <form class="login-form" action="/login" method="post">
+        <input type="hidden" name="next" value="{{ next|e }}">
+        <div>
+          <label class="field-label" for="login-password">Mật khẩu workspace</label>
+          <div class="password-wrap">
+            <input class="password-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required autofocus>
+            <button class="password-toggle" id="toggle-password" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-open><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" data-eye-closed hidden><path d="m3 3 18 18M10.6 5.7c.5-.1.9-.2 1.4-.2 6.1 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 6.5C3.8 8.1 2.5 12 2.5 12S5.9 18.5 12 18.5c1.1 0 2.1-.2 3-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="submit-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg>Vào workspace</button>
+      </form>
+      <p class="login-footer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Phiên đăng nhập được bảo vệ và tự hết hạn sau 12 giờ.</p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const input = document.getElementById('login-password');
+      const button = document.getElementById('toggle-password');
+      const shown = button.querySelector('[data-eye-open]');
+      const hidden = button.querySelector('[data-eye-closed]');
+      button.addEventListener('click', () => {
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(reveal));
+        button.setAttribute('aria-label', reveal ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+        shown.hidden = reveal;
+        hidden.hidden = !reveal;
+      });
+    })();
+  </script>
+</body>
+</html>

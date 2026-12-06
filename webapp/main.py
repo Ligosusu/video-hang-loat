@@ -5,6 +5,8 @@ import asyncio
 import base64
 import csv
 import html
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -25,7 +27,7 @@ from uuid import uuid4
 
 import markdown
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -42,6 +44,8 @@ OUTPUTS = DATA / "outputs"
 TEMP = DATA / "tmp"
 DB = DATA / "jobs.sqlite3"
 TTL_SECONDS = 24 * 60 * 60
+SESSION_COOKIE = "vhl_session"
+SESSION_TTL_SECONDS = 12 * 60 * 60
 MAX_CSV_ROWS = 500
 QA_REFERENCE_SECONDS = 335.062
 QA_REFERENCE_VIDEOS = 20
@@ -99,6 +103,48 @@ app.mount("/static", StaticFiles(directory=str(ROOT / "webapp" / "static")), nam
 app.mount("/video-library/assets", StaticFiles(directory=str(ROOT / "knowledge" / "video-library" / "v1" / "references")), name="video-library-assets")
 
 
+def _session_signing_key(password: str | None = None) -> bytes:
+    configured = os.getenv("VIDEO_APP_PASSWORD", "") if password is None else password
+    return hashlib.sha256(b"video-hang-loat/session-cookie/v1/" + configured.encode("utf-8")).digest()
+
+
+def _create_session_token() -> str:
+    password = os.getenv("VIDEO_APP_PASSWORD", "")
+    if not password:
+        raise RuntimeError("Cần cấu hình VIDEO_APP_PASSWORD trước khi đăng nhập.")
+    payload = f"{int(time.time()) + SESSION_TTL_SECONDS}.{secrets.token_urlsafe(18)}"
+    encoded = base64.urlsafe_b64encode(payload.encode("utf-8")).rstrip(b"=").decode("ascii")
+    signature = hmac.new(_session_signing_key(password), encoded.encode("ascii"), hashlib.sha256).digest()
+    signed = base64.urlsafe_b64encode(signature).rstrip(b"=").decode("ascii")
+    return f"{encoded}.{signed}"
+
+
+def _valid_session_token(token: str | None) -> bool:
+    password = os.getenv("VIDEO_APP_PASSWORD", "")
+    if not password or not token or len(token) > 512:
+        return False
+    try:
+        encoded, supplied_signature = token.split(".", 1)
+        expected = base64.urlsafe_b64encode(
+            hmac.new(_session_signing_key(password), encoded.encode("ascii"), hashlib.sha256).digest()
+        ).rstrip(b"=").decode("ascii")
+        if not hmac.compare_digest(supplied_signature, expected):
+            return False
+        padding = "=" * (-len(encoded) % 4)
+        expiry, nonce = base64.urlsafe_b64decode(encoded + padding).decode("utf-8").split(".", 1)
+        return bool(nonce) and int(expiry) >= int(time.time())
+    except (ValueError, UnicodeError, TypeError):
+        return False
+
+
+def _safe_next(value: str | None) -> str:
+    candidate = str(value or "/")
+    parsed = urllib.parse.urlsplit(candidate)
+    if candidate.startswith("/") and not candidate.startswith("//") and not parsed.scheme and not parsed.netloc and "\\" not in candidate:
+        return candidate
+    return "/"
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -115,7 +161,31 @@ def _db() -> sqlite3.Connection:
     DATA.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB, timeout=30)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
+    requested = os.getenv("VIDEO_DB_JOURNAL", "WAL").strip().upper()
+    if requested not in {"WAL", "DELETE"}:
+        conn.close()
+        raise ValueError("VIDEO_DB_JOURNAL chỉ nhận WAL hoặc DELETE.")
+    if requested == "DELETE":
+        try:
+            actual = str(conn.execute("PRAGMA journal_mode=DELETE").fetchone()[0]).upper()
+            if actual != "DELETE":
+                raise sqlite3.OperationalError(f"Không áp dụng được journal_mode=DELETE (nhận {actual}).")
+        except sqlite3.Error:
+            conn.close()
+            raise
+    else:
+        try:
+            actual = str(conn.execute("PRAGMA journal_mode=WAL").fetchone()[0]).upper()
+            if actual != "WAL":
+                raise sqlite3.OperationalError(f"SQLite trả journal mode {actual} thay vì WAL.")
+        except sqlite3.Error:
+            try:
+                fallback = str(conn.execute("PRAGMA journal_mode=DELETE").fetchone()[0]).upper()
+                if fallback != "DELETE":
+                    raise sqlite3.OperationalError(f"Không áp dụng được journal_mode=DELETE (nhận {fallback}).")
+            except sqlite3.Error:
+                conn.close()
+                raise
     return conn
 
 
@@ -648,6 +718,8 @@ async def _background_job(job_id: str, preview_id: str, token: str, chat_id: str
 
 @app.on_event("startup")
 async def startup() -> None:
+    if not os.getenv("VIDEO_APP_PASSWORD"):
+        raise RuntimeError("Cần đặt VIDEO_APP_PASSWORD để bật trang đăng nhập an toàn.")
     _init_db()
     app.state.batch_semaphore = asyncio.Semaphore(1)
     app.state.job_tasks = set()
@@ -673,21 +745,13 @@ async def _cleanup_loop() -> None:
 
 @app.middleware("http")
 async def protect_and_limit(request: Request, call_next):
-    if request.url.path == "/healthz":
-        return await call_next(request)
-    password = os.getenv("VIDEO_APP_PASSWORD", "")
-    if password:
-        auth = request.headers.get("authorization", "")
-        valid = False
-        try:
-            scheme, encoded = auth.split(" ", 1)
-            user, supplied = base64.b64decode(encoded).decode("utf-8").split(":", 1)
-            valid = scheme.lower() == "basic" and bool(user) and secrets.compare_digest(supplied, password)
-        except Exception:
-            valid = False
-        if not valid:
-            return HTMLResponse("Đăng nhập để dùng Video Hàng Loạt.", status_code=401,
-                                headers={"WWW-Authenticate": 'Basic realm="Video Hang Loat"'})
+    path = request.url.path
+    if path not in {"/healthz", "/login"} and not _valid_session_token(request.cookies.get(SESSION_COOKIE)):
+        if path.startswith("/api/"):
+            return JSONResponse({"detail": "Phiên đăng nhập không hợp lệ hoặc đã hết hạn."}, status_code=401)
+        requested = path + (f"?{request.url.query}" if request.url.query else "")
+        location = "/login?" + urllib.parse.urlencode({"next": requested})
+        return RedirectResponse(location, status_code=303)
     if request.url.path == "/api/previews":
         try:
             declared = int(request.headers.get("content-length", "0"))
@@ -699,12 +763,58 @@ async def protect_and_limit(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
     response.headers.setdefault("Referrer-Policy", "no-referrer")
+    if path == "/login":
+        response.headers.setdefault("Cache-Control", "no-store")
     return response
 
 
 @app.get("/healthz")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request, next: str = "/", signed_out: str = ""):
+    if _valid_session_token(request.cookies.get(SESSION_COOKIE)):
+        return RedirectResponse(_safe_next(next), status_code=303)
+    message = "Bạn đã đăng xuất an toàn." if signed_out == "1" else ""
+    return templates.TemplateResponse(request=request, name="login.html",
+                                      context={"next": _safe_next(next), "error": "", "message": message})
+
+
+@app.post("/login", response_class=HTMLResponse)
+async def login_submit(request: Request):
+    password = os.getenv("VIDEO_APP_PASSWORD", "")
+    try:
+        form = await request.form()
+        supplied = str(form.get("password", ""))
+        next_url = _safe_next(str(form.get("next", "/")))
+    except Exception:
+        supplied, next_url = "", "/"
+    if not password:
+        return templates.TemplateResponse(request=request, name="login.html",
+                                          context={"next": next_url, "error": "Máy chủ chưa cấu hình mật khẩu truy cập.", "message": ""},
+                                          status_code=503)
+    if len(supplied) > 1024 or not hmac.compare_digest(supplied.encode("utf-8"), password.encode("utf-8")):
+        return templates.TemplateResponse(request=request, name="login.html",
+                                          context={"next": next_url, "error": "Mật khẩu chưa chính xác. Hãy thử lại.", "message": ""},
+                                          status_code=401)
+    response = RedirectResponse(next_url, status_code=303)
+    forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",", 1)[0].strip().lower()
+    secure_cookie = request.url.scheme == "https" or forwarded_proto == "https"
+    response.set_cookie(SESSION_COOKIE, _create_session_token(), max_age=SESSION_TTL_SECONDS,
+                        httponly=True, secure=secure_cookie, samesite="strict", path="/")
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.post("/logout")
+def logout(request: Request):
+    forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",", 1)[0].strip().lower()
+    secure_cookie = request.url.scheme == "https" or forwarded_proto == "https"
+    response = RedirectResponse("/login?signed_out=1", status_code=303)
+    response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, secure=secure_cookie, samesite="strict")
+    return response
 
 
 def _render_page(request: Request, page: str) -> HTMLResponse:
@@ -1006,10 +1116,9 @@ def api_health() -> dict[str, str]:
     return {"status": "ok", "mode": "local/VPS"}
 
 
-# Basic Auth applies when VIDEO_APP_PASSWORD is set. Bind to loopback unless the
-# operator deliberately configures a password for public/VPS access.
+# A password is required for the signed-cookie login, even on loopback.
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     import uvicorn
-    if host not in {"127.0.0.1", "localhost", "::1"} and not os.getenv("VIDEO_APP_PASSWORD"):
-        raise SystemExit("Từ chối bind ra mạng: hãy đặt VIDEO_APP_PASSWORD trước khi chạy trên VPS.")
+    if not os.getenv("VIDEO_APP_PASSWORD"):
+        raise SystemExit("Cần đặt VIDEO_APP_PASSWORD trong môi trường/.env trước khi chạy ứng dụng.")
     uvicorn.run("webapp.main:app", host=host, port=port, reload=False, workers=1)

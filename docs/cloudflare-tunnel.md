@@ -45,7 +45,7 @@ Giữ token riêng tư: không ghi vào repository hoặc log chia sẻ. Nếu d
 
 ## 4. Kiểm tra và xử lý sự cố
 
-Mở `https://video.example.com`. Trình duyệt phải yêu cầu xác thực ứng dụng trước khi vào Studio. Kiểm tra lần lượt ứng dụng local (`curl -fsS http://127.0.0.1:8000/healthz`), trạng thái Tunnel là Healthy trong Dashboard, hostname route trỏ đúng `http://localhost:8000`, và máy chủ cho phép kết nối đi tới Cloudflare. Nếu firewall đầu ra bị giới hạn, Cloudflare nêu cổng 7844 cho lưu lượng Tunnel. [Tài liệu tạo Tunnel quản lý cục bộ](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/)
+Mở `https://video.example.com`. Ứng dụng hiển thị trang đăng nhập riêng; sau khi nhập đúng mật khẩu, phiên được giữ bằng cookie ký HMAC `HttpOnly` và `SameSite=Strict` (tối đa 12 giờ). Bật TLS ở phía ngoài để cookie được gắn thuộc tính `Secure` khi proxy chuyển tiếp `X-Forwarded-Proto: https`. Kiểm tra lần lượt ứng dụng local (`curl -fsS http://127.0.0.1:8000/healthz`), trạng thái Tunnel là Healthy trong Dashboard, hostname route trỏ đúng `http://localhost:8000`, và máy chủ cho phép kết nối đi tới Cloudflare. Nếu firewall đầu ra bị giới hạn, Cloudflare nêu cổng 7844 cho lưu lượng Tunnel. [Tài liệu tạo Tunnel quản lý cục bộ](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/)
 
 Quick Tunnel phù hợp thử nghiệm tạm thời, không thay thế hostname ổn định cho vận hành. Cấu hình Access, tên miền và token do chủ tài khoản Cloudflare quản lý; hướng dẫn này không đăng nhập hoặc thay đổi tài khoản thay bạn.
 

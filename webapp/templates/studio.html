@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7fb">
-  <title>{% if page == 'intro' %}Giới thiệu{% elif page == 'guide' %}Hướng dẫn{% elif page == 'credits' %}Bản quyền{% else %}Studio video hàng loạt{% endif %} · Lô Video</title>
+  <meta name="theme-color" content="#f3f5f8">
+  <title>{% if page == 'intro' %}Giới thiệu{% elif page == 'guide' %}Hướng dẫn{% elif page == 'credits' %}Bản quyền{% else %}Studio video hàng loạt{% endif %} · Video Hàng Loạt</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/app.js" defer></script>
 </head>
@@ -12,80 +13,107 @@
   <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="/" aria-label="Lô Video — về trang tạo video">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="19" height="22" rx="6" fill="currentColor" opacity=".18"/><path d="M12 10.5a1 1 0 0 1 1.5-.87l9 5.2a1.35 1.35 0 0 1 0 2.34l-9 5.2a1 1 0 0 1-1.5-.87z" fill="currentColor"/><path d="M24 9.5h2.2a2.8 2.8 0 0 1 2.8 2.8v7.4a2.8 2.8 0 0 1-2.8 2.8H24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="brand-name">lô<span>video</span></span>
+      <a class="brand" href="/" aria-label="Video Hàng Loạt — về trang tạo video">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="19" height="22" rx="6" fill="currentColor" opacity=".13"/><path d="M12 10.5a1 1 0 0 1 1.5-.87l9 5.2a1.35 1.35 0 0 1 0 2.34l-9 5.2a1 1 0 0 1-1.5-.87z" fill="currentColor"/><path d="M24 9.5h2.2a2.8 2.8 0 0 1 2.8 2.8v7.4a2.8 2.8 0 0 1-2.8 2.8H24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Video <strong>Hàng Loạt</strong></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
         <a href="/" {% if page not in ['intro','guide','credits'] %}aria-current="page"{% endif %}>Tạo video</a>
+        <a href="/#library-panel">Thư viện</a>
         <a href="/intro" {% if page == 'intro' %}aria-current="page"{% endif %}>Giới thiệu</a>
         <a href="/guide" {% if page == 'guide' %}aria-current="page"{% endif %}>Hướng dẫn</a>
         <a href="/credits" {% if page == 'credits' %}aria-current="page"{% endif %}>Bản quyền</a>
+        <form class="logout-form" action="/logout" method="post"><button class="nav-logout" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg>Đăng xuất</button></form>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="page-shell">
     {% if page == 'intro' %}
-    <section class="subpage-hero">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Studio video cho người bán hàng</p>
-      <h1>Một bảng dữ liệu.<br><span class="text-accent">Cả lô video sẵn sàng.</span></h1>
-      <p class="hero-copy">Biến danh sách sản phẩm thành video giới thiệu có lời dẫn, phụ đề và nhạc nền. Xem trước một sản phẩm, duyệt nội dung rồi mới chạy cả mẻ.</p>
-      <a class="button button-primary" href="/">Bắt đầu tạo video <span aria-hidden="true">→</span></a>
+    <section class="subpage-hero intro-hero">
+      <div class="subpage-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> WORKSPACE · VIDEO HÀNG LOẠT</p>
+        <h1>Một quy trình rõ ràng.<br><span class="text-accent">Cả lô video sẵn sàng.</span></h1>
+        <p class="hero-copy">Biến bảng sản phẩm thành video có lời dẫn, phụ đề và nhạc nền. Xem trước một sản phẩm, duyệt nội dung rồi mới chạy cả mẻ.</p>
+        <div class="hero-actions"><a class="button button-primary" href="/">Mở studio <span aria-hidden="true">→</span></a><a class="button button-secondary" href="/guide">Xem hướng dẫn</a></div>
+      </div>
+      <aside class="intro-summary" aria-label="Tóm tắt quy trình">
+        <div class="summary-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6m-6 3h6m-6 3h3"/></svg></div>
+        <p class="summary-label">TỪ DỮ LIỆU ĐẾN VIDEO</p>
+        <strong>CSV <span>→</span> Preview <span>→</span> Batch</strong>
+        <small>Kiểm soát từng bước trước khi xuất tệp.</small>
+      </aside>
     </section>
-    <section class="info-grid" aria-label="Điểm nổi bật">
-      <article class="info-card"><span class="card-kicker">01 · Chuẩn bị</span><h2>Đưa dữ liệu vào</h2><p>Tải CSV sản phẩm cùng ảnh minh họa, nhạc nền và logo nếu có. Mỗi dòng CSV tạo thành một video.</p></article>
-      <article class="info-card"><span class="card-kicker">02 · Tinh chỉnh</span><h2>Chọn phong cách</h2><p>Chọn ngành hàng, mẫu video, nền tảng đăng, cách mở đầu và kiểu phụ đề theo mục tiêu của bạn.</p></article>
-      <article class="info-card"><span class="card-kicker">03 · Duyệt & xuất</span><h2>Kiểm tra trước khi chạy</h2><p>Xem video preview, duyệt rồi theo dõi từng đợt và từng video. ZIP của đợt đã xong tải được ngay, không cần chờ cả mẻ.</p></article>
+    <section class="info-grid" aria-label="Quy trình làm việc">
+      <article class="info-card"><span class="card-kicker">01 · NGUỒN VÀO</span><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/></svg></span><h2>Nạp tư liệu một lần</h2><p>Đưa bảng CSV, ảnh sản phẩm cùng nhạc nền hoặc logo tùy chọn vào workspace. Mỗi dòng dữ liệu tương ứng một video.</p></article>
+      <article class="info-card"><span class="card-kicker">02 · THIẾT LẬP</span><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M8 14v6"/></svg></span><h2>Điều chỉnh theo mục tiêu</h2><p>Chọn ngành hàng, mẫu video, nền tảng, lời mở đầu và phụ đề; chia mẻ để cân bằng tốc độ với tài nguyên máy.</p></article>
+      <article class="info-card"><span class="card-kicker">03 · KIỂM SOÁT</span><span class="info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg></span><h2>Duyệt trước khi xuất</h2><p>Phát hết preview rồi xác nhận duyệt. Theo dõi tiến độ từng video và tải ZIP theo đợt ngay khi hoàn tất.</p></article>
     </section>
     {% elif page == 'guide' %}
     <section class="subpage-hero compact-hero">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Bắt đầu trong vài bước</p>
-      <h1>Hướng dẫn sử dụng</h1>
-      <p class="hero-copy">Chuẩn bị dữ liệu tốt giúp video ra đúng ý ngay từ lần preview đầu tiên.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> HƯỚNG DẪN · 4 BƯỚC</p>
+      <h1>Chuẩn bị tốt.<br><span class="text-accent">Render tự tin.</span></h1>
+      <p class="hero-copy">Thực hiện lần lượt từ dữ liệu đến duyệt preview. Các thiết lập và nội dung được xác thực lại ở máy chủ trước khi render.</p>
     </section>
     <section class="guide-layout">
-      <article class="guide-step"><span class="step-number">1</span><div><h2>Chuẩn bị CSV</h2><p>Mỗi dòng là một sản phẩm. CSV cần có tiêu đề cột và thông tin sản phẩm phù hợp với mẫu đã chọn. Dùng cùng bộ mã hóa UTF-8 để giữ nguyên tiếng Việt.</p></div></article>
-      <article class="guide-step"><span class="step-number">2</span><div><h2>Tải ảnh và chọn thiết lập</h2><p>Chọn một hoặc nhiều ảnh sản phẩm; có thể thêm nhạc nền và logo. Các giới hạn dung lượng hiện ngay cạnh từng ô tải lên. Kiểm tra lại ngành hàng, mẫu video, nền tảng và phụ đề.</p></div></article>
-      <article class="guide-step"><span class="step-number">3</span><div><h2>Tạo và duyệt preview</h2><p>Preview giúp bạn xem thử video đầu tiên trước khi chạy mẻ. Phát video để kiểm tra hình ảnh, lời dẫn và phụ đề; chỉ đánh dấu duyệt khi bạn đã hài lòng.</p></div></article>
-      <article class="guide-step"><span class="step-number">4</span><div><h2>Chọn đợt chạy và tải kết quả sớm</h2><p>Chọn số video trong mỗi đợt và số luồng render; có thể dùng mức Nhẹ, Chuẩn, Tối đa hoặc nhập tùy chỉnh. Các đợt chạy tuần tự; khi một đợt hoàn tất, ZIP của đợt đó tải được ngay trong khi đợt sau tiếp tục.</p></div></article>
-      <aside class="notice-card"><strong>Gửi thông báo Telegram (không bắt buộc)</strong><p>Để trống nếu không cần. Nếu muốn nhận thông báo, hãy điền cả Bot Token và Chat ID. Không chia sẻ thông tin này với người khác.</p></aside>
+      <div class="guide-steps">
+        <article class="guide-step"><span class="step-number">01</span><div><p class="step-kicker">DỮ LIỆU</p><h2>Chuẩn bị CSV UTF-8</h2><p>Mỗi dòng là một sản phẩm. CSV cần tiêu đề cột và thông tin phù hợp mẫu đã chọn; cột `loi_thoai` tùy chọn để cung cấp lời đọc chính xác. Dùng UTF-8 để giữ nguyên tiếng Việt.</p></div></article>
+        <article class="guide-step"><span class="step-number">02</span><div><p class="step-kicker">TƯ LIỆU & THIẾT LẬP</p><h2>Tải ảnh và chọn cấu hình</h2><p>Chọn ít nhất một ảnh sản phẩm; nhạc nền và logo là tùy chọn. Kiểm tra ngành hàng, mẫu video, tỷ lệ khung, lời mở đầu và phụ đề trước khi tiếp tục.</p></div></article>
+        <article class="guide-step"><span class="step-number">03</span><div><p class="step-kicker">KIỂM TRA</p><h2>Tạo và duyệt preview</h2><p>Phát hết preview để kiểm tra hình ảnh, lời dẫn và phụ đề. Chỉ sau khi đánh dấu xác nhận, nút chạy mẻ mới được mở; thay đổi tệp hoặc thiết lập sẽ yêu cầu preview mới.</p></div></article>
+        <article class="guide-step"><span class="step-number">04</span><div><p class="step-kicker">XUẤT VIDEO</p><h2>Chia đợt, theo dõi, tải sớm</h2><p>Chọn số video mỗi đợt và số luồng render. Các đợt chạy tuần tự; ZIP của đợt đã xong có thể tải trong khi đợt tiếp theo còn chờ hoặc đang chạy.</p></div></article>
+      </div>
+      <aside class="guide-aside">
+        <div class="aside-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18m9-9H3"/></svg></div>
+        <p class="aside-kicker">LƯU Ý VẬN HÀNH</p>
+        <h2>Thông báo Telegram là tùy chọn</h2>
+        <p>Để trống nếu không cần. Nếu muốn nhận thông báo, hãy điền cả Bot Token và Chat ID. Không chia sẻ token và chỉ dùng bot bạn có quyền quản lý.</p>
+        <a class="button button-secondary button-full" href="/">Mở trang tạo video</a>
+      </aside>
     </section>
     {% elif page == 'credits' %}
     <section class="subpage-hero compact-hero">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Minh bạch nguồn sử dụng</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> MINH BẠCH NGUỒN SỬ DỤNG</p>
       <h1>Bản quyền & Nguồn tài nguyên</h1>
-      <p class="hero-copy">Thông tin giấy phép và ghi nhận tài nguyên được ứng dụng sử dụng. <a href="/credits/licenses.md">Đọc LICENSES.md</a> · <a href="/credits/credits.md">Đọc CREDITS.md</a>.</p>
+      <p class="hero-copy">Giấy phép và ghi nhận thành phần được ứng dụng sử dụng. Tài liệu nguồn có thể đọc trực tiếp hoặc mở trong bảng tổng hợp bên dưới.</p>
+      <div class="hero-actions"><a class="button button-secondary" href="/credits/licenses.md">Mở LICENSES.md</a><a class="button button-secondary" href="/credits/credits.md">Mở CREDITS.md</a></div>
     </section>
-    <section class="credits-panel">
-      <div class="section-heading"><div><p class="eyebrow">Tài nguyên</p><h2>Nguồn và giấy phép</h2></div></div>
+    <section class="credits-panel" aria-labelledby="credits-heading">
+      <div class="section-heading"><div><p class="eyebrow">TÀI NGUYÊN</p><h2 id="credits-heading">Nguồn và giấy phép</h2></div><span class="status-indicator"><i></i> Đang đồng bộ từ tài liệu</span></div>
       <div id="credits-content" class="credits-content" aria-live="polite"><div class="loading-line"><span class="spinner" aria-hidden="true"></span> Đang tải thông tin bản quyền…</div></div>
       <p id="credits-error" class="form-error" role="alert" hidden></p>
     </section>
     {% else %}
-    <section class="studio-intro">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Studio sáng tạo · Tạo video theo lô</p>
-        <h1>Tạo video sản phẩm,<br><span class="text-accent">theo lô thật dễ.</span></h1>
-        <p class="hero-copy">Từ bảng CSV đến video sẵn sàng đăng. Bắt đầu với dữ liệu, tinh chỉnh một preview rồi mới chạy cả mẻ.</p>
+    <section class="studio-heading">
+      <div class="studio-heading-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> WORKSPACE <span class="eyebrow-divider">/</span> VIDEO PRODUCTION</p>
+        <h1>Tạo video theo lô</h1>
+        <p class="hero-copy">Nạp dữ liệu, tinh chỉnh một preview và duyệt trước khi xuất cả mẻ.</p>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><span class="art-play"><svg viewBox="0 0 24 24"><path d="M8 5.8a1 1 0 0 1 1.5-.86l9 5.2a1 1 0 0 1 0 1.72l-9 5.2a1 1 0 0 1-1.5-.86z"/></svg></span><span class="art-bars"><i></i><i></i><i></i></span></div><span class="art-spark spark-a" aria-hidden="true"></span><span class="art-spark spark-b" aria-hidden="true"></span></div>
+      <div class="workspace-status"><span class="status-indicator"><i></i> Workspace sẵn sàng</span><span class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Xử lý trên máy chủ của bạn</span></div>
     </section>
+
+    <nav class="workflow-nav" aria-label="Các bước trong quy trình">
+      <a href="#files-panel"><span class="workflow-index">01</span><span><small>BƯỚC 1</small><strong>Tư liệu</strong></span></a>
+      <a href="#style-panel"><span class="workflow-index">02</span><span><small>BƯỚC 2</small><strong>Thiết lập</strong></span></a>
+      <a href="#library-panel"><span class="workflow-index">03</span><span><small>THƯ VIỆN</small><strong>Prompt & skill</strong></span></a>
+      <a href="#preview-panel"><span class="workflow-index">04</span><span><small>BƯỚC 3</small><strong>Preview</strong></span></a>
+      <a href="#results-panel"><span class="workflow-index">05</span><span><small>BƯỚC 4</small><strong>Tiến độ</strong></span></a>
+    </nav>
 
     <div class="studio-grid">
       <div class="workflow-column">
         <form id="studio-form" novalidate>
-          <section class="panel" aria-labelledby="files-heading">
-            <div class="section-heading"><div><p class="eyebrow">Bước 1 · Tư liệu</p><h2 id="files-heading">Thêm nội dung của bạn</h2></div><span class="step-chip">01</span></div>
+          <section class="panel" id="files-panel" aria-labelledby="files-heading">
+            <div class="section-heading"><div><p class="eyebrow">BƯỚC 1 · TƯ LIỆU ĐẦU VÀO</p><h2 id="files-heading">Thêm nội dung của bạn</h2><p class="section-subtitle">Bắt đầu với dữ liệu sản phẩm và các tệp media liên quan.</p></div><span class="step-chip">01</span></div>
             <div class="upload-grid">
               <div class="field-block field-wide">
                 <label class="field-label" for="csv-file">Bảng dữ liệu CSV <span class="required-mark">Bắt buộc</span></label>
                 <label class="dropzone dropzone-compact" for="csv-file" id="csv-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả tệp CSV">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span>
-                  <span class="dropzone-copy"><strong>Kéo thả tệp CSV hoặc <span>chọn tệp</span></strong><small id="csv-hint">Đang tải giới hạn…</small></span>
+                  <span class="dropzone-copy"><strong>Kéo thả tệp CSV hoặc <span>chọn tệp</span></strong><small id="csv-hint">Đang tải giới hạn…</small></span><span class="upload-trailing">.CSV</span>
                   <input id="csv-file" name="csv" type="file" accept=".csv,text/csv" required aria-describedby="csv-hint csv-file-meta">
                 </label><p class="file-meta" id="csv-file-meta" aria-live="polite">Chưa chọn tệp</p>
               </div>
@@ -93,45 +121,47 @@
                 <label class="field-label" for="images-file">Ảnh sản phẩm <span class="required-mark">Bắt buộc</span></label>
                 <label class="dropzone" for="images-file" id="images-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả nhiều ảnh sản phẩm">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 4.5-4.5 3 3 2-2L20 19"/></svg></span>
-                  <span class="dropzone-copy"><strong>Thả ảnh vào đây hoặc <span>chọn nhiều ảnh</span></strong><small id="images-hint">Đang tải giới hạn…</small></span>
+                  <span class="dropzone-copy"><strong>Thả ảnh vào đây hoặc <span>chọn nhiều ảnh</span></strong><small id="images-hint">Đang tải giới hạn…</small></span><span class="upload-trailing">JPG · PNG · WEBP</span>
                   <input id="images-file" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="images-hint images-file-meta">
                 </label><p class="file-meta" id="images-file-meta" aria-live="polite">Chưa chọn ảnh</p>
               </div>
               <div class="field-block">
-                <label class="field-label" for="music-file">Nhạc nền <span class="optional-mark">Không bắt buộc</span></label>
+                <label class="field-label" for="music-file">Nhạc nền <span class="optional-mark">Tùy chọn</span></label>
                 <label class="dropzone dropzone-small" for="music-file" id="music-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả nhạc nền">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3h3m11 0a3 3 0 1 1-3-3h3"/></svg></span><span class="dropzone-copy"><strong>Thêm tệp nhạc</strong><small id="music-hint">Đang tải giới hạn…</small></span><input id="music-file" name="music" type="file" accept=".wav,.mp3,.aac,.m4a,.ogg,.flac" aria-describedby="music-hint music-file-meta">
                 </label><p class="file-meta" id="music-file-meta" aria-live="polite">Chưa chọn tệp</p>
               </div>
               <div class="field-block">
-                <label class="field-label" for="logo-file">Logo thương hiệu <span class="optional-mark">Không bắt buộc</span></label>
+                <label class="field-label" for="logo-file">Logo thương hiệu <span class="optional-mark">Tùy chọn</span></label>
                 <label class="dropzone dropzone-small" for="logo-file" id="logo-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc thả logo">
                   <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5.1 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></span><span class="dropzone-copy"><strong>Tải logo lên</strong><small id="logo-hint">Đang tải giới hạn…</small></span><input id="logo-file" name="logo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="logo-hint logo-file-meta">
                 </label><p class="file-meta" id="logo-file-meta" aria-live="polite">Chưa chọn tệp</p>
               </div>
             </div>
-            <p class="field-help">Giới hạn được kiểm tra sơ bộ trên trình duyệt; máy chủ sẽ xác thực lại và là nơi quyết định cuối cùng.</p>
+            <p class="field-help">Giới hạn được kiểm tra sơ bộ trên trình duyệt; máy chủ xác thực lại và là nơi quyết định cuối cùng.</p>
           </section>
 
-          <section class="panel" aria-labelledby="style-heading">
-            <div class="section-heading"><div><p class="eyebrow">Bước 2 · Phong cách</p><h2 id="style-heading">Thiết lập video</h2></div><span class="step-chip">02</span></div>
+          <section class="panel" id="style-panel" aria-labelledby="style-heading">
+            <div class="section-heading"><div><p class="eyebrow">BƯỚC 2 · THIẾT LẬP</p><h2 id="style-heading">Định hình video</h2><p class="section-subtitle">Các lựa chọn được lưu trong bản nháp của trình duyệt này.</p></div><span class="step-chip">02</span></div>
             <div class="choice-section">
               <div class="form-row">
                 <div class="field-block"><label class="field-label" for="industry">Ngành hàng</label><div class="select-wrap"><select class="form-control" id="industry" name="industry" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="industry-description"></p></div>
                 <div class="field-block"><label class="field-label" for="template">Mẫu video</label><div class="select-wrap"><select class="form-control" id="template" name="template" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="template-description">Mô tả mẫu sẽ hiển thị tại đây.</p></div>
               </div>
-              <div class="field-row"><label class="field-label" for="platform">Nền tảng đăng</label><div class="select-wrap"><select class="form-control" id="platform" name="platform" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="platform-description"></p></div>
-              <div class="field-row"><label class="field-label" for="hook-mode">Cách mở đầu video</label><div class="select-wrap"><select class="form-control" id="hook-mode" name="hook_mode" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="hook-description">Phần mở đầu giúp thu hút sự chú ý ngay từ những giây đầu.</p></div>
-              <div class="field-row" id="hook-text-wrap" hidden><label class="field-label" for="hook-text">Lời mở đầu tùy chỉnh <span class="optional-mark">Không bắt buộc</span></label><input class="form-control" id="hook-text" name="hook_text" type="text" maxlength="240" placeholder="Nhập câu mở đầu bạn muốn dùng"><p class="field-help">Chỉ sử dụng khi lựa chọn cách mở đầu tùy chỉnh.</p></div>
+              <div class="form-row">
+                <div class="field-block"><label class="field-label" for="platform">Nền tảng đăng</label><div class="select-wrap"><select class="form-control" id="platform" name="platform" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="platform-description"></p></div>
+                <div class="field-block"><label class="field-label" for="hook-mode">Cách mở đầu video</label><div class="select-wrap"><select class="form-control" id="hook-mode" name="hook_mode" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="hook-description">Phần mở đầu giúp thu hút sự chú ý trong những giây đầu.</p></div>
+              </div>
+              <div class="field-row" id="hook-text-wrap" hidden><label class="field-label" for="hook-text">Lời mở đầu tùy chỉnh <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="hook-text" name="hook_text" type="text" maxlength="240" placeholder="Nhập câu mở đầu bạn muốn dùng"><p class="field-help">Chỉ sử dụng khi lựa chọn cách mở đầu tùy chỉnh.</p></div>
               <div class="field-row"><label class="field-label" for="subtitle-preset">Kiểu phụ đề</label><div class="select-wrap"><select class="form-control" id="subtitle-preset" name="subtitle_preset" required><option value="">Đang tải danh mục…</option></select></div><p class="field-help" id="subtitle-description"></p></div>
               <section class="batch-settings" aria-labelledby="batch-settings-heading">
-                <div class="batch-settings-heading"><div><p class="eyebrow">Cấu hình hàng đợi</p><h3 id="batch-settings-heading">Chạy theo từng đợt</h3></div><span class="batch-save-note">Tự lưu trên trình duyệt này</span></div>
+                <div class="batch-settings-heading"><div><p class="eyebrow">HÀNG ĐỢI</p><h3 id="batch-settings-heading">Chạy theo từng đợt</h3></div><span class="batch-save-note">Tự lưu trên thiết bị này</span></div>
                 <div class="batch-presets" role="group" aria-label="Mức cài sẵn">
-                  <button class="batch-preset" type="button" data-batch-preset="light"><strong>Nhẹ</strong><small id="preset-light-label">5 video · 1 luồng</small></button>
-                  <button class="batch-preset is-selected" type="button" data-batch-preset="standard"><strong>Chuẩn</strong><small id="preset-standard-label">10 video · 2 luồng</small></button>
-                  <button class="batch-preset" type="button" data-batch-preset="maximum"><strong>Tối đa</strong><small id="preset-maximum-label">20 video · 4 luồng</small></button>
+                  <button class="batch-preset" type="button" data-batch-preset="light" aria-pressed="false"><strong>Nhẹ</strong><small id="preset-light-label">5 video · 1 luồng</small></button>
+                  <button class="batch-preset is-selected" type="button" data-batch-preset="standard" aria-pressed="true"><strong>Chuẩn</strong><small id="preset-standard-label">10 video · 2 luồng</small></button>
+                  <button class="batch-preset" type="button" data-batch-preset="maximum" aria-pressed="false"><strong>Tối đa</strong><small id="preset-maximum-label">20 video · 4 luồng</small></button>
                 </div>
-                <p class="field-help" id="batch-machine-note">Mức gợi ý sẽ dựa trên CPU/RAM khả dụng và cấu hình QA Stage3.</p>
+                <p class="field-help" id="batch-machine-note">Mức gợi ý dựa trên CPU/RAM khả dụng và cấu hình QA Stage3.</p>
                 <div class="form-row batch-number-fields">
                   <div class="field-block"><label class="field-label" for="batch-size">Video mỗi đợt</label><input class="form-control" id="batch-size" name="batch_size" type="number" min="1" max="500" step="1" value="10" required></div>
                   <div class="field-block"><label class="field-label" for="workers">Luồng render/đợt</label><input class="form-control" id="workers" name="workers" type="number" min="1" max="6" step="1" value="2" required><p class="field-help" id="workers-help">Số luồng được tự giới hạn theo CPU/RAM của máy.</p></div>
@@ -141,9 +171,10 @@
               <details class="advanced-panel"><summary>Tùy chọn nâng cao</summary><div class="advanced-inner"><div><label class="field-label" for="voice">Giọng đọc <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="voice" name="voice" type="text" placeholder="Để trống dùng mặc định"></div></div></details>
             </div>
           </section>
-          <section class="panel library-panel" aria-labelledby="library-heading">
-            <div class="section-heading"><div><p class="eyebrow">Thư viện tiếng Việt · GĐ3.5</p><h2 id="library-heading">Chọn prompt mẫu</h2></div><span class="step-chip" aria-hidden="true">85</span></div>
-            <p class="library-intro">Tìm theo ngành hoặc mục đích, xem biến và ví dụ, rồi chèn nội dung vào ô soạn thảo bên dưới. Thư viện gồm 85 prompt, 18 skill/checklist và 16 nhóm.</p>
+
+          <section class="panel library-panel" id="library-panel" aria-labelledby="library-heading">
+            <div class="section-heading"><div><p class="eyebrow">THƯ VIỆN TIẾNG VIỆT · GĐ3.5</p><h2 id="library-heading">Prompt & skill tham khảo</h2><p class="section-subtitle">Tìm mẫu, điền biến và chèn vào bản nháp nội dung.</p></div><span class="library-count-badge"><strong>85</strong><small>prompt</small></span></div>
+            <p class="library-intro">Thư viện gồm 16 nhóm, 85 prompt và 18 skill/checklist. Nội dung là tư liệu soạn thảo, không tự gọi mô hình và không được phát thành voiceover.</p>
             <div class="library-toolbar">
               <label class="field-block"><span class="field-label">Tìm kiếm</span><input class="form-control" id="library-search" type="search" placeholder="Tên prompt, ngành hoặc mục đích" autocomplete="off"></label>
               <label class="field-block"><span class="field-label">Nhóm</span><span class="select-wrap"><select class="form-control" id="library-group"><option value="">Tất cả 16 nhóm</option></select></span></label>
@@ -168,44 +199,44 @@
             <div class="field-row library-content-row">
               <label class="field-label" for="library-video-content">Nội dung video / prompt soạn thảo</label>
               <textarea class="form-control library-textarea" id="library-video-content" rows="8" placeholder="Chọn một prompt ở trên để chèn nội dung, hoặc soạn thảo tại đây."></textarea>
-              <p class="field-help" id="library-content-help">Prompt này là tư liệu soạn thảo, không tự gọi mô hình ngôn ngữ và không được phát thành voiceover. Engine lấy lời thoại từ cột <code>loi_thoai</code> trong CSV; hãy đưa kịch bản cuối vào CSV trước khi render.</p>
+              <p class="field-help" id="library-content-help">Prompt là tư liệu soạn thảo; engine lấy lời thoại từ cột <code>loi_thoai</code> trong CSV. Hãy đưa kịch bản cuối vào CSV trước khi render.</p>
             </div>
-            <p class="library-engine-note"><strong>Giới hạn engine:</strong> Ảnh Linh An trong thư viện chỉ là ảnh tham chiếu để xem; engine hiện không gắn ảnh này vào quy trình tạo video và không bảo đảm đồng nhất danh tính. Bảng thời lượng lip-sync chỉ là ước lượng biên tập; mốc Whisper không phải viseme, vì vậy luôn xem và duyệt preview.</p>
+            <p class="library-engine-note"><strong>Giới hạn engine:</strong> Ảnh Linh An trong thư viện chỉ là ảnh tham chiếu để xem; engine hiện không gắn ảnh này vào pipeline và không bảo đảm đồng nhất danh tính. Bảng thời lượng lip-sync là ước lượng biên tập; Whisper không tạo viseme, vì vậy luôn xem và duyệt preview.</p>
           </section>
           <div class="panel panel-action"><button class="button button-primary button-full" id="create-preview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Tạo preview để xem trước</button><p id="form-status" class="form-status" role="alert" aria-live="assertive" hidden></p></div>
         </form>
       </div>
 
       <aside class="results-column" aria-label="Preview và kết quả video">
-        <section class="preview-panel" aria-labelledby="preview-heading">
-          <div class="section-heading"><div><p class="eyebrow">Bước 3 · Kiểm tra</p><h2 id="preview-heading">Preview video</h2></div><span class="step-chip">03</span></div>
+        <section class="preview-panel" id="preview-panel" aria-labelledby="preview-heading">
+          <div class="section-heading"><div><p class="eyebrow">BƯỚC 3 · KIỂM TRA</p><h2 id="preview-heading">Preview video</h2></div><span class="step-chip">03</span></div>
           <div class="preview-stage">
-            <div class="preview-placeholder" id="preview-placeholder"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9"/><path d="m17 14 10 6-10 6z"/></svg><strong>Video xem trước sẽ xuất hiện ở đây</strong><p>Tạo preview sau khi tải tư liệu và chọn thiết lập.</p></div>
+            <div class="preview-placeholder" id="preview-placeholder"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9"/><path d="m17 14 10 6-10 6z"/></svg><strong>Video xem trước sẽ xuất hiện ở đây</strong><p>Tải tư liệu và chọn thiết lập để tạo video xem trước.</p></div>
             <video id="preview-video" controls playsinline preload="metadata" hidden aria-label="Video preview sản phẩm"></video>
           </div>
           <div class="preview-caption"><strong id="preview-title">Chưa có preview</strong><span id="preview-expiry"></span></div>
-          <label class="approval-check" id="approval-wrap" for="preview-approved" hidden><input id="preview-approved" type="checkbox"><span><strong>Tôi đã xem và duyệt preview này</strong>Chỉ khi đánh dấu xác nhận, nút chạy mẻ mới được mở.</span></label>
+          <label class="approval-check" id="approval-wrap" for="preview-approved" hidden><input id="preview-approved" type="checkbox"><span><strong>Tôi đã xem và duyệt preview này</strong><small>Chỉ khi xác nhận, nút chạy mẻ mới được mở.</small></span></label>
           <button class="button button-primary button-full" id="start-job" type="button" disabled>Chạy mẻ video</button>
-          <p class="preview-note">Bạn luôn có thể tạo preview mới nếu muốn điều chỉnh thiết lập.</p>
+          <p class="preview-note">Bạn có thể tạo preview mới nếu cần điều chỉnh thiết lập.</p>
         </section>
 
-        <section class="panel" aria-labelledby="notification-heading">
-          <div class="section-heading"><div><p class="eyebrow">Tùy chọn · Thông báo</p><h2 id="notification-heading">Telegram</h2></div></div>
-          <p class="telegram-warning">Chỉ điền khi muốn nhận thông báo: cần có đủ cả Bot Token và Chat ID. Để trống cả hai nếu không dùng.</p>
+        <section class="panel telegram-panel" aria-labelledby="notification-heading">
+          <div class="section-heading"><div><p class="eyebrow">TÙY CHỌN · THÔNG BÁO</p><h2 id="notification-heading">Telegram</h2></div><span class="optional-mark">Không bắt buộc</span></div>
+          <p class="telegram-warning">Chỉ điền khi muốn nhận thông báo: cần có đủ Bot Token và Chat ID. Để trống cả hai nếu không dùng.</p>
           <div class="telegram-fields">
-            <div><label class="field-label" for="telegram-bot-token">Bot Token <span class="optional-mark">Không bắt buộc</span></label><input class="form-control" id="telegram-bot-token" type="password" autocomplete="off" placeholder="Để trống nếu không dùng"></div>
-            <div><label class="field-label" for="telegram-chat-id">Chat ID <span class="optional-mark">Không bắt buộc</span></label><input class="form-control" id="telegram-chat-id" type="password" autocomplete="off" placeholder="Để trống nếu không dùng"></div>
+            <div><label class="field-label" for="telegram-bot-token">Bot Token <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="telegram-bot-token" type="password" autocomplete="off" placeholder="Để trống nếu không dùng"></div>
+            <div><label class="field-label" for="telegram-chat-id">Chat ID <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="telegram-chat-id" type="password" autocomplete="off" placeholder="Để trống nếu không dùng"></div>
           </div>
           <div class="field-divider"></div>
-          <div><label class="field-label" for="public-base-url">Public Base URL <span class="optional-mark">Không bắt buộc</span></label><input class="form-control" id="public-base-url" type="url" inputmode="url" placeholder="https://example.com"><p class="field-hint">Chỉ cần nếu máy chủ tạo link công khai cho thông báo hoặc kết quả; nếu không, hãy để trống.</p></div>
+          <div><label class="field-label" for="public-base-url">Public Base URL <span class="optional-mark">Tùy chọn</span></label><input class="form-control" id="public-base-url" type="url" inputmode="url" placeholder="https://example.com"><p class="field-hint">Chỉ cần nếu máy chủ tạo link công khai cho thông báo hoặc kết quả; nếu không, để trống.</p></div>
           <p class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Thông tin Telegram chỉ được gửi cùng yêu cầu tạo mẻ; giao diện không ghi chúng vào nhật ký.</p>
         </section>
 
         <section class="results-panel" id="results-panel" aria-labelledby="results-heading" hidden>
-          <div class="section-heading"><div><p class="eyebrow">Bước 4 · Tiến độ</p><h2 id="results-heading">Kết quả mẻ video</h2></div><span class="step-chip">04</span></div>
+          <div class="section-heading"><div><p class="eyebrow">BƯỚC 4 · TIẾN ĐỘ</p><h2 id="results-heading">Kết quả mẻ video</h2></div><span class="step-chip">04</span></div>
           <div id="results-empty" class="results-empty"><span class="spinner" aria-hidden="true"></span> Đang khởi tạo mẻ video…</div>
           <div id="results-content" hidden>
-            <div class="results-top"><span class="status-pill" id="job-status">Đang chờ</span><span class="preview-caption" id="job-expiry"></span></div>
+            <div class="results-top"><span class="status-pill" id="job-status">Đang chờ</span><span class="job-expiry" id="job-expiry"></span></div>
             <div class="progress-label"><span id="job-count-text">0 / 0 video</span><strong id="job-progress-text">0%</strong></div>
             <div class="progress-track" role="progressbar" aria-label="Tiến độ xử lý video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="job-progress"></div></div>
             <p class="field-hint" id="job-success-count">0 thành công · 0 lỗi</p>
